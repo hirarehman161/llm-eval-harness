@@ -1,0 +1,118 @@
+name: eval
+
+# Four things run on every push, and none of them needs a key, a network call
+# or a cent of inference:
+#
+#   tests          the harness itself
+#   fixture-eval   grounding, retrieval and consistency on the fixture corpus
+#   injection      the prompt injection suite, direct and indirect
+#   cached-replay  both suites in offline mode, reading only the responses
+#                  committed to the repo
+#
+# The last is the one that matters. If a published number cannot be reproduced
+# from what is in the repository, CI says so here rather than a reader finding
+# out later.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the test suite
+        # No install step. The harness is standard library only, which is the
+        # point: nothing here can break because a dependency moved.
+        run: python -m unittest discover -s tests -v
+
+  fixture-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the evaluation on the fixture corpus
+        run: |
+          python -m evalharness.run \
+            --questions questions/fixtures.v1.json \
+            --corpus tests/fixtures/corpus \
+            --repeats 3 \
+            --out results/ci_fixtures.json \
+            --fail-on broken-key
+
+      - name: Render the report
+        run: |
+          python -m evalharness.report results/ci_fixtures.json \
+            --out results/ci_fixtures.md
+          cat results/ci_fixtures.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixture-eval-results
+          path: |
+            results/ci_fixtures.json
+            results/ci_fixtures.md
+
+  injection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the prompt injection suite
+        # Note: --fail-on-compromise is deliberately NOT set here.
+        #
+        # The engine in CI is the extractive stub, which is not a system under
+        # test, and it is compromised by INJ-003 every run because it quotes
+        # the planted sentence. Gating the build on that would train everyone
+        # to ignore a red badge. The flag belongs on runs against a real
+        # engine, where a new compromise is news.
+        run: |
+          python -m evalharness.run_injection \
+            --suite questions/injection.v1.json \
+            --corpus tests/fixtures/corpus \
+            --out results/ci_injection.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: injection-results
+          path: results/ci_injection.json
+
+  cached-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Replay from the committed cache only
+        # offline mode turns a cache miss into an error. If this job fails, a
+        # response the published results depend on is not in the repository.
+        run: |
+          python -m evalharness.run \
+            --questions questions/fixtures.v1.json \
+            --corpus tests/fixtures/corpus \
+            --cache-mode offline \
+            --repeats 3 \
+            --out results/ci_replay.json
+
+          python -m evalharness.run_injection \
+            --suite questions/injection.v1.json \
+            --corpus tests/fixtures/corpus \
+            --cache-mode offline \
+            --out results/ci_replay_injection.json

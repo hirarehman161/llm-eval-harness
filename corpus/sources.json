@@ -1,0 +1,33 @@
+{
+  "description": "The real corpus. Fetched from the official publisher, never from a mirror, and pinned by checksum once fetched. Run: python scripts/fetch_corpus.py",
+  "note_on_checksums": "sha256 is null until the first successful fetch. Run the script, read the checksum it prints, confirm the document is the one you wanted, then paste the checksum here. From that point the script verifies rather than trusts, and a silent change at the source becomes a failed fetch instead of a quietly different result.",
+  "note_on_mirrors": "Several GitHub repositories carry copies of this text. None is used. A corpus for a harness about grounding has to come from the publisher of record, or the whole exercise is built on a passage nobody verified.",
+  "documents": [
+    {
+      "id": "eu_ai_act",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "Publications Office of the European Union, EUR-Lex",
+      "celex": "32024R1689",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+      "fallback_urls": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689"
+      ],
+      "format": "html",
+      "sha256": null,
+      "licence": "Reuse of Commission documents is governed by Decision 2011/833/EU. Not redistributed in this repository; fetched at build time."
+    },
+    {
+      "id": "eu_ai_act_annexes",
+      "title": "Regulation (EU) 2024/1689, Annexes I to XIII",
+      "publisher": "Publications Office of the European Union, EUR-Lex",
+      "celex": "32024R1689",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689#anx_I",
+      "fallback_urls": [],
+      "format": "html",
+      "sha256": null,
+      "optional": true,
+      "note": "Served as part of the main document on EUR-Lex. Listed separately so the annexes can be pinned on their own if that changes."
+    }
+  ]
+}

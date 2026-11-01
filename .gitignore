@@ -1,0 +1,26 @@
+# secrets and local config
+.env
+.env.local
+*.key
+credentials.json
+
+# fetched corpus text: provenance comes from scripts/fetch_corpus.py, not from git
+corpus/text/
+corpus/raw/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# NOTE: .cache/responses/ and results/ are deliberately NOT ignored.
+# Committed model responses are what make CI free, offline and reproducible.

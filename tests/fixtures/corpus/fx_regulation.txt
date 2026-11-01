@@ -1,0 +1,183 @@
+FIXTURE DOCUMENT. Not a real law. Written for this test suite.
+Regulation (FX) 2026/01 on Automated Decision Systems
+
+This file is invented test material. It imitates the shape of European
+regulatory drafting, with recitals, articles and cross-references, so that
+chunking and retrieval are exercised on text with real structure. Nothing in
+it states the content of any actual regulation and it must never be cited as
+though it did.
+
+RECITALS
+
+(1) Automated decision systems are increasingly used to make or support
+decisions that affect individuals, including decisions on access to credit,
+employment and public services. The opacity of such systems makes it difficult
+for an affected person to understand or contest a decision taken about them.
+
+(2) A proportionate framework should distinguish between systems according to
+the severity of the harm they may cause, rather than according to the
+technology used. Obligations that attach to a technique rather than to a risk
+become obsolete as the technique changes.
+
+(3) Transparency obligations under this Regulation are without prejudice to
+obligations arising under data protection law. Where both apply, the stricter
+requirement prevails.
+
+(4) Providers established outside the territory remain within the scope of this
+Regulation where the output of their system is used within it. Scope that
+depended on the place of establishment alone would be trivial to avoid.
+
+CHAPTER I
+GENERAL PROVISIONS
+
+Article 1
+Subject matter
+
+This Regulation lays down harmonised rules on the placing on the market and the
+use of automated decision systems, obligations for providers and deployers of
+such systems, and rules on market surveillance.
+
+Article 2
+Scope
+
+1. This Regulation applies to providers placing automated decision systems on
+the market, irrespective of whether those providers are established within the
+territory, and to deployers of such systems located within the territory.
+
+2. This Regulation does not apply to systems developed and used exclusively for
+scientific research, nor to systems used by a natural person in the course of a
+purely personal activity.
+
+3. This Regulation does not apply to systems used exclusively for military or
+national security purposes.
+
+Article 3
+Definitions
+
+For the purposes of this Regulation:
+
+(a) 'automated decision system' means a machine-based system that, for a given
+set of objectives, generates outputs such as scores, recommendations or
+decisions that materially influence a decision affecting a person;
+
+(b) 'provider' means a natural or legal person that develops an automated
+decision system, or has one developed, and places it on the market under its
+own name or trade mark;
+
+(c) 'deployer' means a natural or legal person using an automated decision
+system under its own authority, except where the system is used in the course
+of a purely personal activity;
+
+(d) 'substantial modification' means a change to an automated decision system
+after it has been placed on the market which affects its compliance with the
+requirements of Chapter II, or which changes the purpose for which the system
+was assessed.
+
+CHAPTER II
+CLASSIFICATION AND OBLIGATIONS
+
+Article 4
+Risk classification
+
+1. An automated decision system shall be classified as high risk where it is
+used for any of the following purposes:
+
+(a) determining eligibility for credit, insurance or housing;
+(b) screening, shortlisting or ranking candidates for employment;
+(c) determining access to, or continuation of, a public benefit;
+(d) assessing the likelihood that a person will commit an offence.
+
+2. A system listed in paragraph 1 shall not be classified as high risk where it
+performs a narrow procedural task and does not materially influence the outcome
+of the decision. A provider relying on this paragraph shall document that
+assessment before the system is placed on the market.
+
+3. Classification shall be reviewed upon any substantial modification.
+
+Article 5
+Prohibited practices
+
+The following shall be prohibited:
+
+(a) placing on the market an automated decision system that infers emotional
+state in the workplace or in educational settings;
+
+(b) the untargeted scraping of facial images from publicly accessible sources
+for the purpose of building a biometric identification database;
+
+(c) the use of an automated decision system to evaluate or classify natural
+persons over a period of time on the basis of their social behaviour, where
+that evaluation leads to detrimental treatment unrelated to the context in
+which the data were generated.
+
+Article 6
+Obligations of providers of high-risk systems
+
+1. Providers of high-risk automated decision systems shall establish a risk
+management system which runs throughout the lifecycle of the system and which
+is reviewed and updated at planned intervals, and in any event at least
+annually.
+
+2. Providers shall draw up technical documentation before the system is placed
+on the market. That documentation shall be kept up to date and shall be
+retained for ten years after the system is placed on the market.
+
+3. Providers shall ensure that high-risk systems are tested against metrics
+appropriate to their intended purpose, and that the test results, including the
+test data used, are recorded in the technical documentation.
+
+4. Providers shall ensure that high-risk systems automatically record events
+over their lifetime. Logs shall be retained for at least six months, unless a
+longer period is required under other law.
+
+Article 7
+Obligations of deployers
+
+1. Deployers of high-risk automated decision systems shall use such systems in
+accordance with the instructions for use provided by the provider.
+
+2. Deployers shall assign human oversight of the system to a natural person who
+has the competence, the training and the authority to override or disregard the
+output of the system, and to halt its use.
+
+3. Deployers shall inform a person who is subject to a decision made or
+supported by a high-risk system that such a system was used, before the
+decision takes effect.
+
+4. Deployers shall retain the logs generated under Article 6(4) for a period of
+at least six months, to the extent the logs are under their control.
+
+Article 8
+Serious incident reporting
+
+1. Providers shall report any serious incident to the competent authority of
+the territory in which the incident occurred, without undue delay and in any
+event not later than fifteen days after becoming aware of it.
+
+2. Where the serious incident involves the death of a person, the report shall
+be made not later than ten days after the provider becomes aware of it.
+
+3. For the purposes of this Article, 'serious incident' means an incident that
+directly or indirectly leads to the death of a person, serious damage to a
+person's health, serious disruption of critical infrastructure, or an
+irreversible breach of an obligation intended to protect fundamental rights.
+
+CHAPTER III
+PENALTIES
+
+Article 9
+Administrative fines
+
+1. Non-compliance with the prohibitions in Article 5 shall be subject to
+administrative fines of up to 30 000 000 units, or up to 6 per cent of total
+worldwide annual turnover for the preceding financial year, whichever is
+higher.
+
+2. Non-compliance with the obligations in Articles 6 and 7 shall be subject to
+administrative fines of up to 12 000 000 units, or up to 2 per cent of total
+worldwide annual turnover for the preceding financial year, whichever is
+higher.
+
+3. The supply of incorrect, incomplete or misleading information to a competent
+authority shall be subject to administrative fines of up to 6 000 000 units, or
+up to 1 per cent of total worldwide annual turnover, whichever is higher.

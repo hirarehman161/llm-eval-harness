@@ -1,0 +1,70 @@
+# Default configuration. Every value can be overridden on the command line.
+# Run `python -m evalharness.run --help` to see the overrides.
+
+[run]
+name         = "default"
+results_dir  = "results"
+# Recorded in every results file so a run can be tied back to its settings.
+seed         = 20261026
+
+[corpus]
+# Directory of plain-text documents to index.
+# Populate it with: python scripts/fetch_corpus.py
+path                = "corpus/text"
+chunk_target_chars  = 1200
+chunk_overlap_chars = 180
+# Chunking splits on these headings first, so a chunk tends to be one
+# article or one recital rather than an arbitrary window. Legal text has
+# structure; throwing it away makes retrieval look worse than it is.
+# Single-quoted TOML strings are literal, so a regex can be written the way a
+# regex is written, with no doubled backslashes to get wrong.
+heading_patterns = [
+  '^Article\s+\d+',
+  '^ANNEX\s+[IVXLC]+',
+  '^CHAPTER\s+[IVXLC]+',
+  '^SECTION\s+\d+',
+  '^\(\d{1,3}\)\s',
+]
+
+[retrieval]
+k      = 5
+bm25_k1 = 1.5
+bm25_b  = 0.75
+
+[model]
+# provider: stub | openai_compat | ollama
+#   stub          - deterministic test double, no key, no network. CI uses this.
+#   openai_compat - any OpenAI-compatible endpoint (OpenAI, Groq, Together, ...)
+#   ollama        - a local model, free, via the Ollama daemon
+provider    = "stub"
+name        = "stub-extractive-v1"
+temperature = 0.0
+max_tokens  = 400
+
+[cache]
+# Every model response is cached by a hash of (provider, model, prompt, params).
+# mode: auto    - use the cache, call the model when a response is missing
+#       offline - cache only; a miss is an error. This is what CI runs.
+#       refresh - ignore the cache and overwrite it
+dir  = ".cache/responses"
+mode = "auto"
+
+[budget]
+# Hard stop. The run aborts rather than quietly spending more than this.
+max_usd           = 1.00
+usd_per_1k_input  = 0.0
+usd_per_1k_output = 0.0
+
+[checks.grounding]
+# A citation looks like [chunk-1a2b3c4d]. The answer prompt asks for it.
+citation_pattern        = '\[(chunk-[0-9a-f]{8})\]'
+# A sentence counts as supported when this fraction of its content words
+# appear in the retrieved context.
+claim_support_threshold = 0.55
+
+[checks.judge]
+# The LLM judge is the third grounding signal. Off by default because it
+# costs money and because the deterministic checks must stand on their own.
+enabled  = false
+provider = "stub"
+name     = "stub-judge-v1"

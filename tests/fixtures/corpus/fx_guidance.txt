@@ -1,0 +1,95 @@
+FIXTURE DOCUMENT. Not real guidance. Written for this test suite.
+Guidance Note GN-2026/3 on applying Regulation (FX) 2026/01
+
+This file is invented test material. It exists to be a retrieval distractor: it
+reuses the vocabulary of the fixture regulation heavily while stating different
+things, so a retriever that matches on words alone will sometimes return this
+document when the regulation itself was wanted. That is the intended trap, and
+the answer key is written against the regulation.
+
+CHAPTER I
+PURPOSE OF THIS NOTE
+
+Article 1
+Status
+
+This guidance note is not binding. Where it differs from Regulation (FX)
+2026/01, the Regulation prevails. It is issued to assist providers and
+deployers in applying the risk classification and documentation obligations
+consistently.
+
+Article 2
+Who should read it
+
+Providers placing automated decision systems on the market, deployers using
+such systems under their own authority, and compliance functions responsible
+for technical documentation and for logs.
+
+CHAPTER II
+PRACTICAL POINTS ON CLASSIFICATION
+
+Article 3
+Assessing whether a task is narrow and procedural
+
+A provider relying on Article 4(2) of the Regulation should record the reasons
+for that assessment in writing at the time it is made, and not reconstruct them
+afterwards. Experience from supervision suggests that assessments written after
+an authority has asked for them carry little weight.
+
+In practice, three questions are useful. Does the output change the ranking or
+the outcome of the decision? Could a human reach a different conclusion without
+the output? Is the output presented to the decision maker as a recommendation?
+Where the answer to any of these is yes, the task is unlikely to be narrow and
+procedural.
+
+Article 4
+Documenting the classification
+
+The classification assessment should name the purpose of the system, the
+category in Article 4(1) considered, the reasoning, the date and the person
+responsible. One page is usually sufficient. A classification with no author
+and no date is difficult to rely on later.
+
+Article 5
+Review on modification
+
+A substantial modification requires the classification to be reviewed. Changing
+a model version, retraining on materially different data, or extending the
+system to a new population are all candidates for review. Routine retraining on
+the same data distribution ordinarily is not, provided that performance is
+monitored and the monitoring is recorded.
+
+CHAPTER III
+PRACTICAL POINTS ON EVIDENCE
+
+Article 6
+Keeping technical documentation usable
+
+Technical documentation that is complete but unnavigable fails its purpose. A
+reader from a competent authority should be able to move from a requirement to
+the evidence that it is met without asking for an explanation.
+
+Test results recorded under Article 6(3) of the Regulation should state the
+test data used, the metric, the result and the date. A result without the data
+it was produced on cannot be reproduced and should not be relied upon.
+
+Article 7
+Logs
+
+Logs retained under Article 6(4) of the Regulation serve two purposes: tracing
+an individual decision after the fact, and detecting drift across decisions
+over time. A log that records only that a decision was made, without the inputs
+or the version of the system in use, serves neither.
+
+Article 8
+Human oversight in practice
+
+Assigning oversight to a person who lacks the authority to override the system
+satisfies the form of Article 7(2) of the Regulation and not its substance.
+Oversight is meaningful where the person can stop the system being used, where
+doing so does not require approval from the function that deployed it, and
+where overrides are recorded and reviewed.
+
+Where oversight is assigned to a person who, in practice, accepts the output in
+almost every case, the deployer should examine whether the oversight is real or
+nominal.

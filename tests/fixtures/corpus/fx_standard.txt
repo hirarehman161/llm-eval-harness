@@ -1,0 +1,73 @@
+FIXTURE DOCUMENT. Not a real standard. Written for this test suite.
+Technical Standard FX-TS-114: Conformity evidence for automated decision systems
+
+This file is invented test material. Its job in the fixture corpus is to carry
+annex-style headings and tabular, list-heavy text, which chunk differently from
+prose and from numbered articles.
+
+SECTION 1
+Scope of this standard
+
+This standard sets out the structure of the conformity evidence file referred
+to in Article 6(2) of Regulation (FX) 2026/01. It does not add obligations. It
+describes a layout that a competent authority can read without a guide.
+
+SECTION 2
+Structure of the evidence file
+
+The evidence file comprises five parts, in this order: system description,
+risk management record, data and data governance, test evidence, and the
+post-market monitoring plan.
+
+Each part begins with a one-page summary naming the person responsible and the
+date of last review.
+
+ANNEX I
+System description
+
+The system description shall state:
+
+1. the intended purpose of the system, in the words a deployer would use;
+2. the categories of person affected by its outputs;
+3. the version of the system to which the file relates;
+4. the decision the output feeds into, and whether a human may depart from it;
+5. the hardware and software environment in which the system is intended to run.
+
+ANNEX II
+Test evidence
+
+Test evidence shall record, for each test:
+
+1. the requirement being tested, referenced to the risk management record;
+2. the test data used, identified so that it can be retrieved again;
+3. the metric and the threshold that was set in advance;
+4. the result, including results that did not meet the threshold;
+5. the date of the test and the version of the system tested.
+
+Results that did not meet the threshold shall be retained in the file together
+with the action taken. An evidence file containing only passing results
+indicates selective recording rather than a system without faults.
+
+ANNEX III
+Accuracy metrics
+
+For systems producing a score or a ranking, the following shall be reported
+where they apply:
+
+1. accuracy, with the confidence interval and the sample size;
+2. performance disaggregated across the affected population, by each category
+   for which disaggregation is lawful;
+3. the rate at which the system declines to produce an output;
+4. the stability of the output under repeated runs on identical input, where
+   the system is not deterministic.
+
+Point 4 applies in particular to systems incorporating generative components,
+whose outputs may differ between runs on identical input. A single measurement
+of such a system does not describe its behaviour.
+
+ANNEX IV
+Post-market monitoring plan
+
+The plan shall state what is monitored, at what frequency, the threshold at
+which the provider intervenes, and who receives the monitoring output. A plan
+that names no threshold and no recipient is not a plan.

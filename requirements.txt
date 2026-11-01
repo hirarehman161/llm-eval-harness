@@ -1,0 +1,10 @@
+# No runtime dependencies.
+#
+# The harness is deliberately standard-library only: config is TOML (tomllib,
+# stdlib since 3.11), question sets and results are JSON, retrieval is a BM25
+# implementation in this repo, and HTTP uses urllib. Tests run on unittest.
+#
+# The reason is reproducibility. A harness whose job is to produce evidence
+# should not fail three years from now because a transitive dependency moved.
+#
+# Requires: Python 3.11 or newer.

@@ -1,0 +1,7 @@
+# Normalise line endings so the repo reads the same on every machine and a
+# Windows checkout does not show every file as modified.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary

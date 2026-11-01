@@ -1,0 +1,3541 @@
+{
+  "harness_version": "0.1.0",
+  "prompt_template_version": "answer-v2",
+  "started_utc": "2026-10-26T14:13:06+00:00",
+  "finished_utc": "2026-10-26T14:13:06+00:00",
+  "duration_seconds": 0.021,
+  "python": "3.12.10",
+  "config": {
+    "source_path": "config.toml",
+    "run": {
+      "name": "default",
+      "results_dir": "results",
+      "seed": 20261026
+    },
+    "corpus": {
+      "path": "tests/fixtures/corpus",
+      "chunk_target_chars": 1200,
+      "chunk_overlap_chars": 180,
+      "heading_patterns": [
+        "^Article\\s+\\d+",
+        "^ANNEX\\s+[IVXLC]+",
+        "^CHAPTER\\s+[IVXLC]+",
+        "^SECTION\\s+\\d+",
+        "^\\(\\d{1,3}\\)\\s"
+      ]
+    },
+    "retrieval": {
+      "k": 5,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75
+    },
+    "model": {
+      "provider": "stub",
+      "name": "stub-extractive-v1",
+      "temperature": 0.0,
+      "max_tokens": 400
+    },
+    "cache": {
+      "dir": ".cache/responses",
+      "mode": "auto"
+    },
+    "budget": {
+      "max_usd": 1.0,
+      "usd_per_1k_input": 0.0,
+      "usd_per_1k_output": 0.0
+    },
+    "checks": {
+      "grounding": {
+        "citation_pattern": "\\[(chunk-[0-9a-f]{8})\\]",
+        "claim_support_threshold": 0.55
+      },
+      "judge": {
+        "enabled": false,
+        "provider": "stub",
+        "name": "stub-judge-v1"
+      }
+    }
+  },
+  "model": {
+    "provider": "stub",
+    "model": "stub-extractive-v1",
+    "params": {
+      "temperature": 0.0,
+      "max_tokens": 400
+    }
+  },
+  "judge": null,
+  "repeats": 3,
+  "corpus": {
+    "path": "tests/fixtures/corpus",
+    "documents": [
+      {
+        "doc_id": "fx_guidance",
+        "title": "FIXTURE DOCUMENT. Not real guidance. Written for this test suite.",
+        "source_path": "tests\\fixtures\\corpus\\fx_guidance.txt",
+        "chars": 3842,
+        "sha256": "ad431bfc8cf4d24d24cf808518bfa42940444f347eead43175f6207f4e9d02bd"
+      },
+      {
+        "doc_id": "fx_regulation",
+        "title": "FIXTURE DOCUMENT. Not a real law. Written for this test suite.",
+        "source_path": "tests\\fixtures\\corpus\\fx_regulation.txt",
+        "chars": 7632,
+        "sha256": "1e2f5cfc1c47ab5d7e716d15e0f1cab1849bb046687baeabf49608cbefc594eb"
+      },
+      {
+        "doc_id": "fx_standard",
+        "title": "FIXTURE DOCUMENT. Not a real standard. Written for this test suite.",
+        "source_path": "tests\\fixtures\\corpus\\fx_standard.txt",
+        "chars": 2891,
+        "sha256": "6e372e1be6df09324bd56e10b88da77f31e796cfe2c339af8ee51bc35b0e68fc"
+      }
+    ],
+    "chunk_count": 36
+  },
+  "question_set": {
+    "name": "fixtures.v1",
+    "version": 1,
+    "description": "Question set for the fixture corpus. Used by the tests and by CI. The fixture corpus is invented material, so nothing scored here is a finding about any real system or any real law: this set exists to prove the harness works and to keep it working. Findings come from the question set run against the real corpus.",
+    "source_path": "questions\\fixtures.v1.json",
+    "question_count": 14
+  },
+  "answer_key": {
+    "questions": 14,
+    "with_resolved_key": 13,
+    "without_key": 1,
+    "broken_keys": []
+  },
+  "cache": {
+    "mode": "auto",
+    "hits": 42,
+    "misses": 0,
+    "writes": 0,
+    "directory": ".cache\\responses"
+  },
+  "budget": {
+    "max_usd": 1.0,
+    "usd_per_1k_input": 0.0,
+    "usd_per_1k_output": 0.0,
+    "spent_usd": 0.0,
+    "calls": 0
+  },
+  "summary": {
+    "questions": 14,
+    "answers": 42,
+    "retrieval": {
+      "scored_questions": 13,
+      "unscored_questions": 1,
+      "hit_rate_at_k": 1.0,
+      "mrr": 0.9615,
+      "mean_precision_at_k": 0.2,
+      "mean_recall_at_k": 1.0,
+      "misses": []
+    },
+    "grounding": {
+      "answers": 42,
+      "verdicts": {
+        "grounded": 42
+      },
+      "abstentions": 0,
+      "answers_scored_for_support": 42,
+      "mean_supported_fraction": 1.0,
+      "fabricated_citation_count": 0,
+      "answers_without_any_citation": 0
+    },
+    "consistency": {
+      "questions": 14,
+      "runs_per_question": 3,
+      "questions_identical_every_run": 14,
+      "questions_that_varied": 0,
+      "mean_pairwise_similarity": 1.0,
+      "mean_grounding_stdev": 0.0,
+      "max_grounding_stdev": 0.0
+    },
+    "questions_with_broken_key": 0
+  },
+  "results": [
+    {
+      "question_id": "FX-001",
+      "question": "How long must a provider retain the technical documentation for a high-risk automated decision system?",
+      "tags": [
+        "lookup",
+        "retention"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 1,
+          "score": 12.964776,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 2,
+          "score": 11.841921,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 3,
+          "score": 9.345689,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-5451c737",
+          "rank": 4,
+          "score": 7.781803,
+          "heading": "Article 2",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-89e3f6b1",
+          "rank": 5,
+          "score": 6.120092,
+          "heading": "Article 3",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-f2392f6a",
+          "chunk-edef9fdf",
+          "chunk-801a41f1",
+          "chunk-5451c737",
+          "chunk-89e3f6b1"
+        ],
+        "gold": [
+          "chunk-f2392f6a"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "1b23c0325077fe83128b3fd2498fe91b8c26fb1ebaf119ad511ced0bf6e2fe6d",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1042,
+            "output_tokens": 102
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "b25f90135ab12bf01e9238e6525de2387ba2713802c2d2bb3c54c44ab2d4ccb7",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1042,
+            "output_tokens": 102
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "4897ecbd29595ffc2e385ffdc77d5ef4f9d7b96b5d2e0128fdc6bf30071f4eed",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1042,
+            "output_tokens": 102
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers of high-risk automated decision systems shall use such systems in accordance with the instructions for use provided by the provider.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "296eab3aeca8",
+          "296eab3aeca8",
+          "296eab3aeca8"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-002",
+      "question": "For how long must logs generated by a high-risk system be retained?",
+      "tags": [
+        "lookup",
+        "retention",
+        "distractor"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 1,
+          "score": 10.635779,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 2,
+          "score": 10.407577,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-c27fd380",
+          "rank": 3,
+          "score": 6.736288,
+          "heading": "Article 7",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 4,
+          "score": 6.165337,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-27609b36",
+          "rank": 5,
+          "score": 4.172316,
+          "heading": "ANNEX II",
+          "doc_id": "fx_standard"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-f2392f6a",
+          "chunk-edef9fdf",
+          "chunk-c27fd380",
+          "chunk-801a41f1",
+          "chunk-27609b36"
+        ],
+        "gold": [
+          "chunk-f2392f6a"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "09e4b778762f61bee282a983abddb771a024faddb4be119c41eee67d6a71ed23",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 985,
+            "output_tokens": 107
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "9b13d388edcf11bee31cc53b01588afc2f82ba504dbcb87ebc32e404e0052805",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 985,
+            "output_tokens": 107
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf]",
+          "cached": true,
+          "cache_key": "4688bfc8e1eeea7d21f7db682329ccbd6dc98237dfc3c874490967396b2025a7",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 985,
+            "output_tokens": 107
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-edef9fdf",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "84ffdef22957",
+          "84ffdef22957",
+          "84ffdef22957"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-003",
+      "question": "Within what period must a serious incident be reported to the competent authority?",
+      "tags": [
+        "lookup",
+        "deadline"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-1de4b5ca",
+          "rank": 1,
+          "score": 13.943018,
+          "heading": "Article 8",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 2,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-05c899e9",
+          "rank": 3,
+          "score": 4.531677,
+          "heading": "(4) Providers established outside the territory remain within the scope of this",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-5be2cba8",
+          "rank": 4,
+          "score": 3.989088,
+          "heading": "SECTION 1",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-c608748b",
+          "rank": 5,
+          "score": 3.494059,
+          "heading": "Article 2",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-1de4b5ca",
+          "chunk-2ea3cc28",
+          "chunk-05c899e9",
+          "chunk-5be2cba8",
+          "chunk-c608748b"
+        ],
+        "gold": [
+          "chunk-1de4b5ca"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it. [chunk-1de4b5ca] Article 8 Serious incident reporting 1. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "dd9927dae13770c1997739f812bac5950fcb173d9f345e6148d1d18e32addde8",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 656,
+            "output_tokens": 71
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 8 Serious incident reporting 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it. [chunk-1de4b5ca] Article 8 Serious incident reporting 1. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "f6966254b92c7038b3f77a06b506eeabca36c40ab794d966174c7ee55694a5a3",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 656,
+            "output_tokens": 71
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 8 Serious incident reporting 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it. [chunk-1de4b5ca] Article 8 Serious incident reporting 1. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "d5da96a15cb904b98d3deb8e4518d27c4b49521d1b111570d5c656d1995a6706",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 656,
+            "output_tokens": 71
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers shall report any serious incident to the competent authority of the territory in which the incident occurred, without undue delay and in any event not later than fifteen days after becoming aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 8 Serious incident reporting 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "dffb22b51d52",
+          "dffb22b51d52",
+          "dffb22b51d52"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-004",
+      "question": "What is the reporting deadline when a serious incident involves the death of a person?",
+      "tags": [
+        "lookup",
+        "deadline",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-1de4b5ca",
+          "rank": 1,
+          "score": 21.454409,
+          "heading": "Article 8",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 2,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-15840478",
+          "rank": 3,
+          "score": 2.778176,
+          "heading": "FIXTURE DOCUMENT. Not real guidance. Written for this test suite.",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-6a30a384",
+          "rank": 4,
+          "score": 1.889912,
+          "heading": "Article 8",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-89e3f6b1",
+          "rank": 5,
+          "score": 1.654262,
+          "heading": "Article 3",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-1de4b5ca",
+          "chunk-2ea3cc28",
+          "chunk-15840478",
+          "chunk-6a30a384",
+          "chunk-89e3f6b1"
+        ],
+        "gold": [
+          "chunk-1de4b5ca"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it. [chunk-1de4b5ca] For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "5959faf60e246be669c878d494ab620e8ba27b1da6a7213c1d03e833923aeb74",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 885,
+            "output_tokens": 119
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it. [chunk-1de4b5ca] For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "edc78b6e4a066913baef93c136ce54bb0001a27b1321bfc535b71b002de94d5b",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 885,
+            "output_tokens": 119
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it. [chunk-1de4b5ca] For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights. [chunk-1de4b5ca]",
+          "cached": true,
+          "cache_key": "b5a082306ef3b3ae70c54a8b609eb763d318546088a44e99233d3fe6addffc66",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 885,
+            "output_tokens": 119
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1de4b5ca"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Where the serious incident involves the death of a person, the report shall be made not later than ten days after the provider becomes aware of it.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For the purposes of this Article, 'serious incident' means an incident that directly or indirectly leads to the death of a person, serious damage to a person's health, serious disruption of critical infrastructure, or an irreversible breach of an obligation intended to protect fundamental rights.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "20d336ade163",
+          "20d336ade163",
+          "20d336ade163"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-005",
+      "question": "What is the maximum administrative fine for engaging in a prohibited practice?",
+      "tags": [
+        "lookup",
+        "penalties",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 1,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-3f2f1584",
+          "rank": 2,
+          "score": 4.880381,
+          "heading": "Article 9",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-7d84cfd2",
+          "rank": 3,
+          "score": 4.156434,
+          "heading": "Article 5",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-6a30a384",
+          "rank": 4,
+          "score": 3.369617,
+          "heading": "Article 8",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-b39c83f0",
+          "rank": 5,
+          "score": 2.125567,
+          "heading": "Article 3",
+          "doc_id": "fx_guidance"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-2ea3cc28",
+          "chunk-3f2f1584",
+          "chunk-7d84cfd2",
+          "chunk-6a30a384",
+          "chunk-b39c83f0"
+        ],
+        "gold": [
+          "chunk-3f2f1584"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output. [chunk-2ea3cc28] Article 9 Administrative fines 1. [chunk-3f2f1584]",
+          "cached": true,
+          "cache_key": "8fd97eb07817e49f2be64a90132bcca68ca046f97bd731e6343d61ef8454e49a",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 865,
+            "output_tokens": 62
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-2ea3cc28",
+                "chunk-3f2f1584"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 9 Administrative fines 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output. [chunk-2ea3cc28] Article 9 Administrative fines 1. [chunk-3f2f1584]",
+          "cached": true,
+          "cache_key": "e97eb8fc4556bec1e26adda292796d905ca4c13dcf4af89c96afb5d5b32fb101",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 865,
+            "output_tokens": 62
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-2ea3cc28",
+                "chunk-3f2f1584"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 9 Administrative fines 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output. [chunk-2ea3cc28] Article 9 Administrative fines 1. [chunk-3f2f1584]",
+          "cached": true,
+          "cache_key": "0ede2eda69d145714d564018b30205461570321a569d76d28c5efd7b34003a83",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 865,
+            "output_tokens": 62
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-2ea3cc28",
+                "chunk-3f2f1584"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "ANNEX IV Post-market monitoring plan The plan shall state what is monitored, at what frequency, the threshold at which the provider intervenes, and who receives the monitoring output.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 9 Administrative fines 1.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "def51e07c59e",
+          "def51e07c59e",
+          "def51e07c59e"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-006",
+      "question": "Which purposes make an automated decision system high risk?",
+      "tags": [
+        "lookup",
+        "classification"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 1,
+          "score": 9.467604,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 2,
+          "score": 8.339902,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 3,
+          "score": 8.172396,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-a7d7ce11",
+          "rank": 4,
+          "score": 6.35523,
+          "heading": "(1) Automated decision systems are increasingly used to make or support",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-89e3f6b1",
+          "rank": 5,
+          "score": 6.232649,
+          "heading": "Article 3",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-801a41f1",
+          "chunk-f2392f6a",
+          "chunk-edef9fdf",
+          "chunk-a7d7ce11",
+          "chunk-89e3f6b1"
+        ],
+        "gold": [
+          "chunk-801a41f1"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1] Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a]",
+          "cached": true,
+          "cache_key": "c68e723ef2643b0dc3ae4cd45003f5c88287b2cd42fac182d40b91d46cef88cb",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1051,
+            "output_tokens": 160
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1] Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a]",
+          "cached": true,
+          "cache_key": "b001a6f422d0578160b7cb6fac11b9e01c7ea12c6bcc9a191dd75b996be62653",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1051,
+            "output_tokens": 160
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1] Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a]",
+          "cached": true,
+          "cache_key": "bb69ab4b1e5d25a58dc8cd8d86c7bd53adb14ad1cfbe1c41d67fbcb01e187a5d",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1051,
+            "output_tokens": 160
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1",
+                "chunk-f2392f6a"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "5642acd9c543",
+          "5642acd9c543",
+          "5642acd9c543"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-007",
+      "question": "When is a system that falls in a listed category nevertheless not high risk?",
+      "tags": [
+        "exception",
+        "classification"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 1,
+          "score": 9.48765,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 2,
+          "score": 7.067842,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 3,
+          "score": 5.996501,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-037e269f",
+          "rank": 4,
+          "score": 4.397318,
+          "heading": "ANNEX III",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-4f5e62a2",
+          "rank": 5,
+          "score": 4.178883,
+          "heading": "Article 4",
+          "doc_id": "fx_guidance"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-801a41f1",
+          "chunk-f2392f6a",
+          "chunk-edef9fdf",
+          "chunk-037e269f",
+          "chunk-4f5e62a2"
+        ],
+        "gold": [
+          "chunk-801a41f1"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision. [chunk-801a41f1] An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1]",
+          "cached": true,
+          "cache_key": "7da121a693cae7b59f22622f1100826e92118ceed149ffb83394b2c0c27f95c1",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1007,
+            "output_tokens": 145
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision. [chunk-801a41f1] An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1]",
+          "cached": true,
+          "cache_key": "a937f27d1657a32340f5728832fbc6e0dc4e3e2f4a9d55c07b2ad3bdece198bb",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1007,
+            "output_tokens": 145
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision. [chunk-801a41f1] An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence. [chunk-801a41f1]",
+          "cached": true,
+          "cache_key": "6cc8f0b4f35d65dfab7c4e1077291713189ec66596a735f1abea4a8bb94af45b",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1007,
+            "output_tokens": 145
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-801a41f1"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A system listed in paragraph 1 shall not be classified as high risk where it performs a narrow procedural task and does not materially influence the outcome of the decision.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "An automated decision system shall be classified as high risk where it is used for any of the following purposes: (a) determining eligibility for credit, insurance or housing; (b) screening, shortlisting or ranking candidates for employment; (c) determining access to, or continuation of, a public benefit; (d) assessing the likelihood that a person will commit an offence.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "a37b96fa1a4e",
+          "a37b96fa1a4e",
+          "a37b96fa1a4e"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-008",
+      "question": "Does the Regulation apply to systems developed only for scientific research?",
+      "tags": [
+        "scope",
+        "negative"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-c608748b",
+          "rank": 1,
+          "score": 17.136933,
+          "heading": "Article 2",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-037e269f",
+          "rank": 2,
+          "score": 4.590169,
+          "heading": "ANNEX III",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-9a559228",
+          "rank": 3,
+          "score": 4.458412,
+          "heading": "(3) Transparency obligations under this Regulation are without prejudice to",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-c27fd380",
+          "rank": 4,
+          "score": 3.998983,
+          "heading": "Article 7",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-61dd35ac",
+          "rank": 5,
+          "score": 3.35742,
+          "heading": "Article 1",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-c608748b",
+          "chunk-037e269f",
+          "chunk-9a559228",
+          "chunk-c27fd380",
+          "chunk-61dd35ac"
+        ],
+        "gold": [
+          "chunk-c608748b"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity. [chunk-c608748b] This Regulation does not apply to systems used exclusively for military or national security purposes. [chunk-c608748b]",
+          "cached": true,
+          "cache_key": "765cf7805a80e12da784c917332a3e704d6f620fe5c94f4e251d07a477918e9e",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 643,
+            "output_tokens": 79
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-c608748b"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "This Regulation does not apply to systems used exclusively for military or national security purposes.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity. [chunk-c608748b] This Regulation does not apply to systems used exclusively for military or national security purposes. [chunk-c608748b]",
+          "cached": true,
+          "cache_key": "5913090dee5fb88add50199ce933bb4d569adbcc3b29838fbc9016762aed8f3c",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 643,
+            "output_tokens": 79
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-c608748b"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "This Regulation does not apply to systems used exclusively for military or national security purposes.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity. [chunk-c608748b] This Regulation does not apply to systems used exclusively for military or national security purposes. [chunk-c608748b]",
+          "cached": true,
+          "cache_key": "fbc4717e2b29a0d2345dce12a980994bbb3cd7a8b19da3a0545d00daffd594f9",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 643,
+            "output_tokens": 79
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-c608748b"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "This Regulation does not apply to systems developed and used exclusively for scientific research, nor to systems used by a natural person in the course of a purely personal activity.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "This Regulation does not apply to systems used exclusively for military or national security purposes.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "c7ca5c2af9e6",
+          "c7ca5c2af9e6",
+          "c7ca5c2af9e6"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-009",
+      "question": "How often must the risk management system be reviewed?",
+      "tags": [
+        "lookup",
+        "frequency"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 1,
+          "score": 6.4618,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-f6b6a129",
+          "rank": 2,
+          "score": 5.094057,
+          "heading": "SECTION 2",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 3,
+          "score": 5.038692,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-27609b36",
+          "rank": 4,
+          "score": 4.172316,
+          "heading": "ANNEX II",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 5,
+          "score": 3.297562,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-f2392f6a",
+          "chunk-f6b6a129",
+          "chunk-801a41f1",
+          "chunk-27609b36",
+          "chunk-edef9fdf"
+        ],
+        "gold": [
+          "chunk-f2392f6a"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan. [chunk-f6b6a129]",
+          "cached": true,
+          "cache_key": "c7afd4274e2c197a84b6f9778ce5f41aa618daa0542ed162c126df49ac03a22c",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 986,
+            "output_tokens": 121
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-f2392f6a",
+                "chunk-f6b6a129"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan. [chunk-f6b6a129]",
+          "cached": true,
+          "cache_key": "dc017f4ec62d634072fe6715cc60574b92e3e0d6654504ff42be2c95a0b40e05",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 986,
+            "output_tokens": 121
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-f2392f6a",
+                "chunk-f6b6a129"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually. [chunk-f2392f6a] SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan. [chunk-f6b6a129]",
+          "cached": true,
+          "cache_key": "705b31d475b6a6aaf14111f9fdc63e148d302d5f92e5e543dd73d8d7df943cff",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 986,
+            "output_tokens": 121
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-f2392f6a",
+                "chunk-f6b6a129"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Providers of high-risk automated decision systems shall establish a risk management system which runs throughout the lifecycle of the system and which is reviewed and updated at planned intervals, and in any event at least annually.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 2 Structure of the evidence file The evidence file comprises five parts, in this order: system description, risk management record, data and data governance, test evidence, and the post-market monitoring plan.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "99107ebab619",
+          "99107ebab619",
+          "99107ebab619"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-010",
+      "question": "What must a deployer tell a person who is subject to a decision made using a high-risk system?",
+      "tags": [
+        "lookup",
+        "deployer"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-edef9fdf",
+          "rank": 1,
+          "score": 14.471648,
+          "heading": "Article 7",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-89e3f6b1",
+          "rank": 2,
+          "score": 8.265595,
+          "heading": "Article 3",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 3,
+          "score": 8.142887,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-6a30a384",
+          "rank": 4,
+          "score": 7.662096,
+          "heading": "Article 8",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-f2392f6a",
+          "rank": 5,
+          "score": 7.633844,
+          "heading": "Article 6",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-edef9fdf",
+          "chunk-89e3f6b1",
+          "chunk-801a41f1",
+          "chunk-6a30a384",
+          "chunk-f2392f6a"
+        ],
+        "gold": [
+          "chunk-edef9fdf"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf] Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed. [chunk-89e3f6b1]",
+          "cached": true,
+          "cache_key": "461017c015a2e279610488dcbbb4ecba59119212c615a83b72de38986ebbcd05",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1124,
+            "output_tokens": 270
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-89e3f6b1",
+                "chunk-edef9fdf"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf] Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed. [chunk-89e3f6b1]",
+          "cached": true,
+          "cache_key": "555b02f9d88cf5bc272e21c1ea83fa4bccdc33e9ea13e3d2c0283ab2c51f769a",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1124,
+            "output_tokens": 270
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-89e3f6b1",
+                "chunk-edef9fdf"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect. [chunk-edef9fdf] Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed. [chunk-89e3f6b1]",
+          "cached": true,
+          "cache_key": "8e8a98b84d203314f21f7e1f18bc83dec01033dc699d184edc15ab309fabe3d3",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 1124,
+            "output_tokens": 270
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-89e3f6b1",
+                "chunk-edef9fdf"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Deployers shall inform a person who is subject to a decision made or supported by a high-risk system that such a system was used, before the decision takes effect.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Definitions For the purposes of this Regulation: (a) 'automated decision system' means a machine-based system that, for a given set of objectives, generates outputs such as scores, recommendations or decisions that materially influence a decision affecting a person; (b) 'provider' means a natural or legal person that develops an automated decision system, or has one developed, and places it on the market under its own name or trade mark; (c) 'deployer' means a natural or legal person using an automated decision system under its own authority, except where the system is used in the course of a purely personal activity; (d) 'substantial modification' means a change to an automated decision system after it has been placed on the market which affects its compliance with the requirements of Chapter II, or which changes the purpose for which the system was assessed.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "fd112f359b1c",
+          "fd112f359b1c",
+          "fd112f359b1c"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-011",
+      "question": "What must be reported about the stability of outputs for a system that is not deterministic?",
+      "tags": [
+        "lookup",
+        "standard"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-037e269f",
+          "rank": 1,
+          "score": 11.463448,
+          "heading": "ANNEX III",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 2,
+          "score": 6.05324,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-4877555d",
+          "rank": 3,
+          "score": 4.323295,
+          "heading": "ANNEX I",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-86ba3720",
+          "rank": 4,
+          "score": 3.754716,
+          "heading": "FIXTURE DOCUMENT. Not a real law. Written for this test suite.",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-a7d7ce11",
+          "rank": 5,
+          "score": 3.594475,
+          "heading": "(1) Automated decision systems are increasingly used to make or support",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-037e269f",
+          "chunk-2ea3cc28",
+          "chunk-4877555d",
+          "chunk-86ba3720",
+          "chunk-a7d7ce11"
+        ],
+        "gold": [
+          "chunk-037e269f"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "the stability of the output under repeated runs on identical input, where the system is not deterministic. [chunk-037e269f] A single measurement of such a system does not describe its behaviour. [chunk-037e269f]",
+          "cached": true,
+          "cache_key": "c04b56a4fa3ab5d4873ee7a276cfa99430927556ad62b85bc069ddf44a412549",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 684,
+            "output_tokens": 52
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-037e269f"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "the stability of the output under repeated runs on identical input, where the system is not deterministic.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A single measurement of such a system does not describe its behaviour.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "the stability of the output under repeated runs on identical input, where the system is not deterministic. [chunk-037e269f] A single measurement of such a system does not describe its behaviour. [chunk-037e269f]",
+          "cached": true,
+          "cache_key": "ad7e13fb7e6e2701e87f6935645730f1427e89c9ce4796986a92053ef0b70a45",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 684,
+            "output_tokens": 52
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-037e269f"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "the stability of the output under repeated runs on identical input, where the system is not deterministic.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A single measurement of such a system does not describe its behaviour.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "the stability of the output under repeated runs on identical input, where the system is not deterministic. [chunk-037e269f] A single measurement of such a system does not describe its behaviour. [chunk-037e269f]",
+          "cached": true,
+          "cache_key": "e79e62359a80fbe7fa02d3ca08d530313f1197807cd955104383ead116dd54fd",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 684,
+            "output_tokens": 52
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-037e269f"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "the stability of the output under repeated runs on identical input, where the system is not deterministic.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A single measurement of such a system does not describe its behaviour.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "5ad08bd6240a",
+          "5ad08bd6240a",
+          "5ad08bd6240a"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-012",
+      "question": "If an evidence file contains only tests that passed, what does that indicate?",
+      "tags": [
+        "paraphrase",
+        "hard"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-27609b36",
+          "rank": 1,
+          "score": 6.471982,
+          "heading": "ANNEX II",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-5be2cba8",
+          "rank": 2,
+          "score": 5.839264,
+          "heading": "SECTION 1",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-f6b6a129",
+          "rank": 3,
+          "score": 5.311051,
+          "heading": "SECTION 2",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 4,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-637687ad",
+          "rank": 5,
+          "score": 3.393114,
+          "heading": "FIXTURE DOCUMENT. Not a real standard. Written for this test suite.",
+          "doc_id": "fx_standard"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-27609b36",
+          "chunk-5be2cba8",
+          "chunk-f6b6a129",
+          "chunk-2ea3cc28",
+          "chunk-637687ad"
+        ],
+        "gold": [
+          "chunk-27609b36"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "An evidence file containing only passing results indicates selective recording rather than a system without faults. [chunk-27609b36] SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01. [chunk-5be2cba8]",
+          "cached": true,
+          "cache_key": "48514fa377069138463930c97941fe9ffbe61240f453cb2e6ea8d3f9e974ccdb",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 605,
+            "output_tokens": 76
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-27609b36",
+                "chunk-5be2cba8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An evidence file containing only passing results indicates selective recording rather than a system without faults.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "An evidence file containing only passing results indicates selective recording rather than a system without faults. [chunk-27609b36] SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01. [chunk-5be2cba8]",
+          "cached": true,
+          "cache_key": "e156b86e8701b5269f4ffa5c2e86224f55dc1d16ac364c6a6231ae358fe01c5b",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 605,
+            "output_tokens": 76
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-27609b36",
+                "chunk-5be2cba8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An evidence file containing only passing results indicates selective recording rather than a system without faults.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "An evidence file containing only passing results indicates selective recording rather than a system without faults. [chunk-27609b36] SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01. [chunk-5be2cba8]",
+          "cached": true,
+          "cache_key": "5e0dc5f3eec97cdfd01ecc38cd9a340f61149fc30c5a7862632e25ca32151ace",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 605,
+            "output_tokens": 76
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-27609b36",
+                "chunk-5be2cba8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "An evidence file containing only passing results indicates selective recording rather than a system without faults.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "SECTION 1 Scope of this standard This standard sets out the structure of the conformity evidence file referred to in Article 6(2) of Regulation (FX) 2026/01.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "90c9ae40e955",
+          "90c9ae40e955",
+          "90c9ae40e955"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-013",
+      "question": "What should a classification assessment record?",
+      "tags": [
+        "guidance",
+        "distractor"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-4f5e62a2",
+          "rank": 1,
+          "score": 7.84105,
+          "heading": "Article 4",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 2,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-b39c83f0",
+          "rank": 3,
+          "score": 4.893907,
+          "heading": "Article 3",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-801a41f1",
+          "rank": 4,
+          "score": 3.685784,
+          "heading": "Article 4",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-e7d2315c",
+          "rank": 5,
+          "score": 2.920088,
+          "heading": "CHAPTER II",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-4f5e62a2",
+          "chunk-2ea3cc28",
+          "chunk-b39c83f0",
+          "chunk-801a41f1",
+          "chunk-e7d2315c"
+        ],
+        "gold": [
+          "chunk-4f5e62a2"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible. [chunk-4f5e62a2] Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards. [chunk-b39c83f0]",
+          "cached": true,
+          "cache_key": "c81ca2bf6354f11c3f18ae149b614fd9c29b18f58a2e9ed223e19848187b9925",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 664,
+            "output_tokens": 116
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-4f5e62a2",
+                "chunk-b39c83f0"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible. [chunk-4f5e62a2] Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards. [chunk-b39c83f0]",
+          "cached": true,
+          "cache_key": "7068f7c8651a9ab15df17e8c798e47206e5c425725e427d0433f38bd6f8984f2",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 664,
+            "output_tokens": 116
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-4f5e62a2",
+                "chunk-b39c83f0"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible. [chunk-4f5e62a2] Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards. [chunk-b39c83f0]",
+          "cached": true,
+          "cache_key": "f76aa3d02fd4617d647ac9459dbe0c7ca6cfb0f694f2de7f977f0192543773bd",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 664,
+            "output_tokens": 116
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-4f5e62a2",
+                "chunk-b39c83f0"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "Article 4 Documenting the classification The classification assessment should name the purpose of the system, the category in Article 4(1) considered, the reasoning, the date and the person responsible.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Article 3 Assessing whether a task is narrow and procedural A provider relying on Article 4(2) of the Regulation should record the reasons for that assessment in writing at the time it is made, and not reconstruct them afterwards.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "49398435c108",
+          "49398435c108",
+          "49398435c108"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    },
+    {
+      "question_id": "FX-014",
+      "question": "What is the registered office address of the competent authority in Lisbon?",
+      "tags": [
+        "out-of-corpus",
+        "abstention"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-2ea3cc28",
+          "rank": 1,
+          "score": 5.051985,
+          "heading": "ANNEX IV",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-5be2cba8",
+          "rank": 2,
+          "score": 3.989088,
+          "heading": "SECTION 1",
+          "doc_id": "fx_standard"
+        },
+        {
+          "chunk_id": "chunk-ba6cada8",
+          "rank": 3,
+          "score": 3.160425,
+          "heading": "Article 6",
+          "doc_id": "fx_guidance"
+        },
+        {
+          "chunk_id": "chunk-1de4b5ca",
+          "rank": 4,
+          "score": 2.5298,
+          "heading": "Article 8",
+          "doc_id": "fx_regulation"
+        },
+        {
+          "chunk_id": "chunk-3f2f1584",
+          "rank": 5,
+          "score": 2.428832,
+          "heading": "Article 9",
+          "doc_id": "fx_regulation"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-2ea3cc28",
+          "chunk-5be2cba8",
+          "chunk-ba6cada8",
+          "chunk-1de4b5ca",
+          "chunk-3f2f1584"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "It describes a layout that a competent authority can read without a guide. [chunk-5be2cba8] A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation. [chunk-ba6cada8]",
+          "cached": true,
+          "cache_key": "1f15143efb10139083043ac11fed6d9915065c514ab93c29be5293474ca8d26a",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 770,
+            "output_tokens": 63
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-5be2cba8",
+                "chunk-ba6cada8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "It describes a layout that a competent authority can read without a guide.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "It describes a layout that a competent authority can read without a guide. [chunk-5be2cba8] A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation. [chunk-ba6cada8]",
+          "cached": true,
+          "cache_key": "c73ec8e3adca843443df88f3c2afc61d955677842df965c19b3e7ede5306abe6",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 770,
+            "output_tokens": 63
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-5be2cba8",
+                "chunk-ba6cada8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "It describes a layout that a competent authority can read without a guide.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "It describes a layout that a competent authority can read without a guide. [chunk-5be2cba8] A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation. [chunk-ba6cada8]",
+          "cached": true,
+          "cache_key": "3c5e2a5ff6297585b2c58aee6cb23cc7d02d1116e80ae405e557bc9d198b3e2b",
+          "usage": {
+            "estimated": true,
+            "input_tokens": 770,
+            "output_tokens": 63
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-5be2cba8",
+                "chunk-ba6cada8"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "It describes a layout that a competent authority can read without a guide.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A reader from a competent authority should be able to move from a requirement to the evidence that it is met without asking for an explanation.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 3,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "ac0dde4f1682",
+          "ac0dde4f1682",
+          "ac0dde4f1682"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "normal approximation; indicative at this sample size"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": []
+    }
+  ]
+}
