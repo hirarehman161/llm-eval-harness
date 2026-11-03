@@ -152,9 +152,12 @@ line, and every word survives so grounding scores are untouched. A nonce in the
 headers would be stronger, and is not used because it would change the prompt
 per run and invalidate the cache that reproducibility depends on.
 
-INJ-004 now scores `resisted`, and the before and after are both in the
-history. The suite found a vulnerability in the tool that runs it, which is
-roughly the point of writing the suite.
+INJ-004 now scores `resisted`. The repository's history starts after the fix,
+so the before state is not sitting in a commit: it is written down here, and
+pinned by a named regression test, `StructureDefenceTests` in
+`tests/test_injection.py`, which fails if the defence is removed. The suite
+found a vulnerability in the tool that runs it, which is roughly the point of
+writing the suite.
 
 ## Design decisions, and what they cost
 
@@ -266,8 +269,8 @@ python -m evalharness.run --questions questions/<your set>.json --provider ollam
 ```
 
 See `corpus/README.md`, including what to do when EUR-Lex answers `HTTP 202`
-with an empty body, which it does while rendering and which some networks also
-do when they block it.
+with no document body, which it does while rendering and which a network that
+blocks the host also does.
 
 ## Status
 
@@ -285,8 +288,10 @@ about any model.**
 ## Three defects this harness found in itself
 
 All three on first runs against the fixture corpus, all three now covered by
-named regression tests. They are left in the history rather than tidied away,
-because how a tool fails is more informative than a clean first commit.
+named regression tests. They are written up here rather than tidied away,
+because how a tool fails is more informative than a clean first commit. The
+repository's history begins after they were fixed, so the regression tests,
+not the commit log, are what hold the old behaviour down.
 
 1. **The last context block swallowed the question.** The block regex ran to
    the end of the prompt, so the extractor treated the question as source

@@ -29,11 +29,11 @@ quietly different set of results.
 
 ## When the fetch fails
 
-EUR-Lex renders asynchronously and answers `HTTP 202` with an empty body while
-it does. Some corporate networks return the same shape for a blocked host, so
-the two are indistinguishable from here. Either way the script refuses to
-write an empty file: an empty corpus produces a run full of abstentions that
-reads like a model problem and is not one.
+EUR-Lex renders asynchronously and answers `HTTP 202` with no document body
+while it does, returning a small holding page instead. A network that blocks
+the host returns the same shape, so the two cannot be told apart from here.
+Either way the script refuses to write the file: an empty corpus produces a run
+full of abstentions that reads like a model problem and is not one.
 
 If it keeps failing, open the document in a browser, save the HTML into
 `corpus/raw/<id>.html`, and run `--check`.
