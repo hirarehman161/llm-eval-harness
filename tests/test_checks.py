@@ -165,6 +165,24 @@ class ConsistencyTests(unittest.TestCase):
         self.assertLess(low, interval["mean"])
         self.assertGreater(high, interval["mean"])
 
+    def test_small_n_uses_t_not_z(self):
+        # Three runs: the t multiplier is 4.303, not 1.96. The normal
+        # approximation would report an interval less than half this wide.
+        values = [0.5, 0.6, 0.7]
+        interval = consistency.confidence_interval(values)
+        half_width = (interval["ci95"][1] - interval["ci95"][0]) / 2
+        expected = 4.303 * 0.1 / (3 ** 0.5)
+        self.assertAlmostEqual(half_width, expected, places=3)
+
+    def test_interval_is_clipped_to_the_score_range(self):
+        interval = consistency.confidence_interval([1.0, 1.0, 0.2])
+        self.assertGreaterEqual(interval["ci95"][0], 0.0)
+        self.assertLessEqual(interval["ci95"][1], 1.0)
+
+    def test_t_critical_is_conservative_between_rows(self):
+        self.assertEqual(consistency.t_critical(35), consistency.t_critical(30))
+        self.assertEqual(consistency.t_critical(500), 1.960)
+
 
 class JudgeTests(unittest.TestCase):
     def test_parses_plain_json(self):

@@ -116,3 +116,38 @@ jobs:
             --corpus tests/fixtures/corpus \
             --cache-mode offline \
             --out results/ci_replay_injection.json
+
+  aiact-replay:
+    # The published EU AI Act results, reproduced on every push from the model
+    # responses committed in .cache/responses. No model runs here.
+    #
+    # 1. The Act is fetched from its publisher and verified against the pinned
+    #    sha256. A changed document fails here, before it can quietly change
+    #    a result.
+    # 2. Every experiment is replayed with --cache-mode offline, so a response
+    #    missing from the repository is an error, not a fresh model call.
+    # 3. The regenerated tables must match the committed ones byte for byte.
+    #    If they differ, a published number does not follow from the evidence
+    #    in the repository, and this job says so.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the EU AI Act and verify the pinned checksum
+        run: python scripts/fetch_corpus.py
+
+      - name: Check every answer key still resolves
+        run: python scripts/lint_questions.py questions/aiact.v1.json --corpus corpus/text
+
+      - name: Replay all experiments from the committed responses
+        run: python scripts/run_study.py --models qwen2.5:3b llama3.2:3b --cache-mode offline
+
+      - name: The published tables must follow from the evidence
+        run: |
+          git diff --stat -- results/aiact_v1/*.md
+          git diff --exit-code -- results/aiact_v1/*.md
+          cat results/aiact_v1/compare_e1_retrieved.md results/aiact_v1/compare_e1_oracle.md \
+              results/aiact_v1/e4_flips.md >> "$GITHUB_STEP_SUMMARY"

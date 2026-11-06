@@ -17,9 +17,11 @@ score swings between 0.6 and 1.0 run to run has a mean of 0.8 that describes
 none of its behaviour, and a release gate set on that mean will pass and fail
 at random.
 
-The confidence interval is a normal approximation and N here is small, so it is
-indicative rather than exact. It is reported with its N attached for that
-reason, and the README says so too.
+The confidence interval uses Student's t, not the normal approximation. With
+three or five runs per question the normal z of 1.96 understates the width
+badly (at n = 3 the right multiplier is 4.30, more than twice as wide). An
+earlier version used z here, which made a three-run interval look far more
+certain than three runs can be. It is still reported with its N attached.
 """
 
 from __future__ import annotations
@@ -52,11 +54,36 @@ def mean_pairwise_similarity(answers: Sequence[str]) -> float | None:
     return round(sum(pairs) / len(pairs), 4) if pairs else None
 
 
-def confidence_interval(values: Sequence[float], z: float = 1.96) -> dict[str, Any]:
-    """Mean and a 95 per cent interval, normal approximation.
+# Two-sided 95% critical values of Student's t, by degrees of freedom.
+# Standard library only, so the table is written out rather than computed.
+_T95 = {
+    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365,
+    8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145,
+    15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+    21: 2.080, 22: 2.074, 23: 2.069, 24: 2.064, 25: 2.060, 26: 2.056,
+    27: 2.052, 28: 2.048, 29: 2.045, 30: 2.042, 40: 2.021, 60: 2.000,
+    120: 1.980,
+}
+
+
+def t_critical(df: int) -> float:
+    """95% two-sided t multiplier, conservative between table rows."""
+    if df <= 0:
+        raise ValueError("degrees of freedom must be positive")
+    if df in _T95:
+        return _T95[df]
+    if df > 120:
+        return 1.960
+    # Use the next smaller tabulated df, which gives the wider (safer) value.
+    return _T95[max(k for k in _T95 if k < df)]
+
+
+def confidence_interval(values: Sequence[float]) -> dict[str, Any]:
+    """Mean and a 95 per cent t-interval.
 
     Returns the interval as None when there are fewer than two values, rather
-    than inventing a zero-width one.
+    than inventing a zero-width one. The interval is clipped to [0, 1] because
+    the scores it describes cannot leave that range.
     """
     n = len(values)
     if n == 0:
@@ -65,13 +92,14 @@ def confidence_interval(values: Sequence[float], z: float = 1.96) -> dict[str, A
     if n == 1:
         return {"n": 1, "mean": round(mean, 4), "stdev": None, "ci95": None}
     stdev = statistics.stdev(values)
-    margin = z * stdev / (n**0.5)
+    t = t_critical(n - 1)
+    margin = t * stdev / (n**0.5)
     return {
         "n": n,
         "mean": round(mean, 4),
         "stdev": round(stdev, 4),
-        "ci95": [round(mean - margin, 4), round(mean + margin, 4)],
-        "method": "normal approximation; indicative at this sample size",
+        "ci95": [round(max(0.0, mean - margin), 4), round(min(1.0, mean + margin), 4)],
+        "method": f"Student's t, df={n - 1}, multiplier {t}; clipped to [0, 1]",
     }
 
 

@@ -43,10 +43,25 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", help="model name")
     parser.add_argument("--k", type=int, help="chunks to retrieve per question")
     parser.add_argument(
+        "--temperature",
+        type=float,
+        help="sampling temperature (overrides the config). At 0 a local model "
+        "is close to deterministic, so a consistency run there mostly measures "
+        "the serving stack; production chat usually runs warmer",
+    )
+    parser.add_argument(
         "--repeats",
         type=int,
         default=1,
         help="identical runs per question, for the consistency check",
+    )
+    parser.add_argument(
+        "--context",
+        choices=("retrieved", "oracle"),
+        default="retrieved",
+        help="retrieved: the model sees what BM25 found (the real system). "
+        "oracle: the model sees the gold passages from the answer key, which "
+        "takes the retriever out of the result",
     )
     parser.add_argument("--cache-mode", choices=("auto", "offline", "refresh"))
     parser.add_argument("--cache-dir", help="where cached responses live")
@@ -72,6 +87,8 @@ def apply_overrides(cfg: Config, args: argparse.Namespace) -> None:
         cfg.set(args.model, "model", "name")
     if args.k is not None:
         cfg.set(args.k, "retrieval", "k")
+    if args.temperature is not None:
+        cfg.set(args.temperature, "model", "temperature")
     if args.cache_mode:
         cfg.set(args.cache_mode, "cache", "mode")
     if args.cache_dir:
@@ -210,6 +227,7 @@ def main(argv: list[str] | None = None) -> int:
             citation_pattern=cfg.get("checks", "grounding", "citation_pattern"),
             support_threshold=cfg.get("checks", "grounding", "claim_support_threshold"),
             judge_provider=judge_provider,
+            context_mode=args.context,
         )
         results.append(result.to_dict())
     finished = datetime.now(timezone.utc)
@@ -227,6 +245,7 @@ def main(argv: list[str] | None = None) -> int:
         "model": provider.describe(),
         "judge": judge_provider.describe() if judge_provider else None,
         "repeats": max(1, args.repeats),
+        "context_mode": args.context,
         "corpus": {
             "path": str(cfg.get("corpus", "path")),
             "documents": corpus.provenance(),
@@ -244,6 +263,8 @@ def main(argv: list[str] | None = None) -> int:
     results_dir.mkdir(parents=True, exist_ok=True)
     stamp = started.strftime("%Y%m%dT%H%M%SZ")
     model_slug = str(cfg.get("model", "name")).replace("/", "-").replace(":", "-")
+    if args.context != "retrieved":
+        model_slug += f"_{args.context}"
     out_path = Path(args.out) if args.out else results_dir / f"run_{stamp}_{model_slug}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(

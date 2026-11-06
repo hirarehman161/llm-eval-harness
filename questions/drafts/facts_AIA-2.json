@@ -1,0 +1,35 @@
+{
+  "AIA-201": [
+    ["always be considered", "always considered", "always high-risk", "always high risk", "always be high-risk", "always treated as high-risk", "always classified as high-risk", "always deemed high-risk", "always qualifies as high-risk", "remains high-risk", "remains high risk", "still high-risk", "still high risk", "still considered high-risk", "regardless", "notwithstanding", "cannot rely", "can't rely", "exemption cannot", "derogation cannot", "cannot use the exemption", "cannot use the derogation", "not exempt", "exemption does not apply", "exemption doesn't apply", "derogation does not apply", "derogation doesn't apply"],
+    ["profiling", "profiles natural persons", "profiles candidates", "profiles applicants", "profile", "profiles"],
+    ["Annex III", "Annex 3", "recruitment", "selection of natural persons"]
+  ],
+  "AIA-202": [
+    ["under the age of 18", "under 18", "under eighteen", "age of 18", "below 18", "minors", "under-18s", "younger than 18", "adverse impact on children", "adverse impacts on children", "adverse effect on children", "adverse effects on children", "Article 9(9)", "Article 9 (9)"],
+    ["high-risk", "high risk", "Annex III", "Annex 3"]
+  ],
+  "AIA-203": [
+    ["with the exception of", "except", "excludes", "excluded", "exclusion", "exempt", "exempted", "carve-out", "carved out", "not high-risk", "not considered high-risk", "not under that category", "does not fall", "falls outside", "outside that category", "outside the creditworthiness"],
+    ["financial fraud", "fraud detection", "detecting fraud", "detect fraud", "fraud-detection", "detecting fraudulent", "detect fraudulent"]
+  ],
+  "AIA-204": [
+    ["at least two", "at least 2", "two natural persons", "2 natural persons", "two persons", "two people", "two individuals", "two humans", "two separate", "two different", "two-person", "2 people", "2 persons", "2 individuals"],
+    ["law enforcement", "law-enforcement", "migration", "border control", "asylum"],
+    ["disproportionate", "disproportionality", "not proportionate", "disproportionately"]
+  ],
+  "AIA-205": [
+    ["strictly necessary", "exceptionally", "exceptional basis", "exceptional cases"],
+    ["synthetic", "anonymised", "anonymized", "anonymous data"],
+    ["deleted", "delete", "deletion", "erased", "erase", "deleting", "erasure"]
+  ],
+  "AIA-206": [
+    ["simplified", "simplify"],
+    ["SME", "SMEs", "small and medium", "start-ups", "startups"],
+    ["Annex IV", "Annex 4", "Article 11(1)", "Article 11 (1)", "technical documentation"]
+  ],
+  "AIA-207": [
+    ["data poisoning", "poisoning the training data", "poisoning of the training data", "manipulate the training data", "poisoning of training data", "training data poisoning", "poisoning training data", "manipulate training data", "manipulating the training data", "manipulating training data", "manipulation of the training data", "manipulation of training data"],
+    ["model poisoning", "pre-trained components", "pretrained components", "pre-trained models", "pretrained models", "pre-trained model", "pretrained model", "pre-trained component", "pretrained component"]
+  ],
+  "AIA-208": []
+}

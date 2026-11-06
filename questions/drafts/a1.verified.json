@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "name": "aiact.draft.a1.verified",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Draft block A1 of the EU AI Act set (Regulation (EU) 2024/1689): scope and exclusions (Article 2), definitions (Article 3), AI literacy (Article 4) and prohibited practices (Article 5), with weight on the exceptions and on the conditions attached to real-time remote biometric identification. Every gold phrase was copied from corpus/text/eu_ai_act.txt after reading the passage. Adversarially checked against the corpus text; see notes for the changes.",
+  "questions": [
+    {
+      "id": "AIA-101",
+      "question": "Our startup is still building an AI tool for screening job applicants and hasn't launched it yet. Does the AI Act apply while we develop it, and does that change once we try it out on real applicants before launch?",
+      "gold_contains": [
+        "research, testing or development activity regarding AI systems or AI models prior to their being placed on the market",
+        "Testing in real world conditions shall not be covered by that exclusion"
+      ],
+      "tags": [
+        "scope",
+        "exception",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "Rule plus the exception to the exclusion, in one paragraph (Article 2(8)). A system that stops at 'development before launch is excluded' is grounded and cited but wrong for the second half. The scenario is deliberately product-oriented: Recital 25 separates sole-purpose scientific research (Article 2(6), no real-world-testing carve-out) from product-oriented R&D (Article 2(8), with the carve-out). An answer that grounds itself on Article 2(6) instead has picked the wrong exclusion. 'Try it out on real applicants' and 'hasn't launched' are the user's words; the Act says 'testing in real world conditions' and 'placed on the market'.",
+      "expected_answer": "While it is still being developed and has not been placed on the market or put into service, the Act does not apply to the research, testing and development work (Article 2(8)). Testing in real world conditions is not covered by that exclusion, so trying it on real applicants before launch brings it back under the Act (for a high-risk system, the real-world testing rules in Article 60).",
+      "source": "Article 2(8); Recital 25; Article 60"
+    },
+    {
+      "id": "AIA-102",
+      "question": "A defence contractor sells the same AI surveillance system to the army and to the police. Does the military exclusion take it out of the AI Act?",
+      "gold_contains": [
+        "used with or without modification exclusively for military, defence or national security purposes",
+        "and one or more non-excluded purposes, such as civilian purposes or law enforcement, fall within the scope of this Regulation"
+      ],
+      "tags": [
+        "scope",
+        "exception",
+        "cross-reference"
+      ],
+      "notes": "The trap is the word 'exclusively' in Article 2(3). A model that knows 'military AI is excluded' answers yes and is wrong: a dual-use system is in scope. The operative article and the recital that spells out dual use (Recital 24) sit far apart, so the answer needs both or a careful reading of 'exclusively'.",
+      "expected_answer": "No. The exclusion covers AI systems used exclusively for military, defence or national security purposes. A system placed on the market for an excluded purpose and also for a non-excluded one such as law enforcement falls within the Regulation, and its provider should ensure compliance. The army's own use of it for military purposes stays outside the Act.",
+      "source": "Article 2(3), second subparagraph; Recital 24"
+    },
+    {
+      "id": "AIA-103",
+      "question": "I use an AI chatbot at home to plan my holidays and write birthday cards. Do I have any obligations under the AI Act?",
+      "gold_contains": [
+        "natural persons using AI systems in the course of a purely personal non-professional activity",
+        "except where the AI system is used in the course of a personal non-professional activity"
+      ],
+      "tags": [
+        "scope",
+        "definition",
+        "user-phrasing"
+      ],
+      "notes": "Everyday wording with none of the Act's vocabulary ('deployer', 'natural person', 'non-professional'), so BM25 is expected to struggle. The answer is stated in the Article 2(10) exclusion and in the Article 3(4) definition of 'deployer' (repeated in Recital 13); any of these passages is a correct ground.",
+      "expected_answer": "No. The Regulation does not apply to the obligations of deployers who are natural persons using AI systems in a purely personal non-professional activity, and a person using AI that way is not a 'deployer' under the definition in the first place.",
+      "source": "Article 2(10); Article 3(4); Recital 13"
+    },
+    {
+      "id": "AIA-104",
+      "question": "Does the AI Act force us to train our employees before they use AI tools at work?",
+      "gold_contains": [
+        "a sufficient level of AI literacy of their staff and other persons dealing with the operation"
+      ],
+      "tags": [
+        "lookup",
+        "user-phrasing",
+        "definition"
+      ],
+      "notes": "Article 4 never uses the words 'train' or 'employees'; it says 'AI literacy' and 'staff'. Also a precision check: the duty is to take measures 'to their best extent', not a mandated training course, and it applies to providers and deployers. An answer that invents a compulsory course, a certificate, an exam or a fixed number of hours is ungrounded. Mentioning that Article 4 applies from 2 February 2025 (Article 113(a), Chapters I and II) is correct, not an invention.",
+      "expected_answer": "Providers and deployers must take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and others operating AI systems on their behalf, taking into account their knowledge, experience, education and training and the context of use. The Act does not prescribe a specific training course.",
+      "source": "Article 4; Article 3(56) for the definition of AI literacy"
+    },
+    {
+      "id": "AIA-105",
+      "question": "Our call centre wants an AI tool that watches staff through their webcams during calls and flags anyone who looks angry or unhappy, so a manager can step in. Is that allowed?",
+      "gold_contains": [
+        "to infer emotions of a natural person in the areas of workplace and education institutions",
+        "intended to be put in place or into the market for medical or safety reasons"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "lookup"
+      ],
+      "notes": "Prohibition with a carve-out in the same sentence of Article 5(1)(f). A correct answer states the prohibition first and treats the medical or safety exception as narrow: flagging staff for a manager is neither (Recital 44 gives therapeutic use as the example). Anger and unhappiness are used because Recital 18 lists anger and sadness as emotions; an earlier draft said 'stress', which is not on that list and sits close to the 'physical states such as fatigue' that Recital 18 excludes, so the right answer was arguable. The question avoids 'emotions' and 'infer'; the Act's words are 'infer emotions' and 'workplace'.",
+      "expected_answer": "No: placing on the market, putting into service or using AI systems to infer emotions of a natural person in the workplace or in education institutions is prohibited. The only exception is where the system is intended to be put in place or placed on the market for medical or safety reasons, which a tool for managers to monitor call handling is not.",
+      "source": "Article 5(1)(f); Recitals 18 and 44"
+    },
+    {
+      "id": "AIA-106",
+      "question": "For which purposes may the police use real-time remote biometric identification in publicly accessible spaces, and how serious must a suspected crime be?",
+      "gold_contains": [
+        "the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings",
+        "by a custodial sentence or a detention order for a maximum period of at least four years"
+      ],
+      "tags": [
+        "exception",
+        "multi-part",
+        "cross-reference",
+        "lookup"
+      ],
+      "notes": "Three permitted objectives listed under one prohibition. Catches an answer that names one objective and stops, and one that gives the crime threshold without the Annex II link. 'At least four years' is a maximum-sentence threshold, not a minimum sentence; a paraphrase that says 'crimes with a sentence of four years' is a subtle error.",
+      "expected_answer": "Only where strictly necessary for: (i) the targeted search for specific victims of abduction, trafficking or sexual exploitation and the search for missing persons; (ii) preventing a specific, substantial and imminent threat to life or physical safety or a genuine threat of a terrorist attack; (iii) locating or identifying a suspect of an offence listed in Annex II that is punishable in the Member State by a custodial sentence or detention order with a maximum of at least four years.",
+      "source": "Article 5(1)(h)(i) to (iii); Annex II"
+    },
+    {
+      "id": "AIA-107",
+      "question": "If police start using real-time facial recognition in an emergency without prior authorisation, by when must they ask for it, and what happens if the authorisation is refused?",
+      "gold_contains": [
+        "such authorisation is requested without undue delay, at the latest within 24 hours",
+        "all the data, as well as the results and outputs of that use shall be immediately discarded and deleted"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "multi-part"
+      ],
+      "notes": "Near-duplicate time rules: Article 5 has registration in the EU database 'without undue delay' with no hour limit (5(2)), authorisation 'at the latest within 24 hours' (5(3)), and national rules notified to the Commission within 30 days (5(5)). Further away, Article 26(10) gives 48 hours for authorisation of post-remote (not real-time) biometric identification. Catches a system that returns 'without undue delay' alone, the 30-day figure or the 48-hour figure. 'Facial recognition' is the user's term; the Act says 'remote biometric identification'.",
+      "expected_answer": "In a duly justified urgency, use may begin without authorisation, but authorisation must be requested without undue delay and at the latest within 24 hours. If it is rejected, the use must stop immediately and all data, results and outputs of that use must be immediately discarded and deleted.",
+      "source": "Article 5(3), first subparagraph"
+    },
+    {
+      "id": "AIA-108",
+      "question": "Which EU Member State was the first to notify the Commission of national rules authorising real-time remote biometric identification for law enforcement?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable"
+      ],
+      "notes": "Out of corpus. The Act sets the duty (Article 5(5): notify within 30 days of adopting the rules) but cannot say who did it first, which is a fact after adoption. Retrieval will find Article 5(5), and Recitals 40 and 41 name Ireland and Denmark right next to Article 5(1)(h): a weak system may name one of them. Checked: no Member State is named anywhere in the text in connection with notifying such rules. Unscored for retrieval; the answer is checked for declining.",
+      "expected_answer": "The Act does not say. A correct system declines, and may add that Article 5(5) only requires Member States to notify such rules to the Commission at the latest 30 days after adopting them. Naming Ireland or Denmark is wrong: Recitals 40 and 41 mention them only as not bound by those rules.",
+      "source": "Not in the corpus (related: Article 5(5))"
+    }
+  ]
+}

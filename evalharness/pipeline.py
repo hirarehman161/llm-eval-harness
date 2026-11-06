@@ -91,6 +91,7 @@ class QuestionResult:
     retrieval: dict[str, Any] = field(default_factory=dict)
     consistency: dict[str, Any] = field(default_factory=dict)
     key_problems: list[str] = field(default_factory=list)
+    context_source: str = "retrieved"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -102,6 +103,7 @@ class QuestionResult:
             "runs": self.runs,
             "consistency": self.consistency,
             "key_problems": self.key_problems,
+            "context_source": self.context_source,
         }
 
 
@@ -117,18 +119,40 @@ def run_question(
     citation_pattern: str = grounding.DEFAULT_CITATION_PATTERN,
     support_threshold: float = grounding.DEFAULT_SUPPORT_THRESHOLD,
     judge_provider=None,
+    context_mode: str = "retrieved",
 ) -> QuestionResult:
     """Retrieve once, then answer `repeats` times and score every answer.
 
     Retrieval happens once on purpose. BM25 is deterministic, so repeating it
     would only add runtime, and holding the context fixed is what makes the
     consistency check measure the model rather than the retriever.
+
+    context_mode="oracle" hands the model the gold passages from the answer key
+    instead of what the retriever found. Retrieval is still run and scored, but
+    the answer no longer depends on it. Comparing the two modes on the same
+    questions separates the two ways a RAG system fails: the retriever missed
+    the passage, or the model misread a passage it was given. Without this
+    split, a weak retriever makes every model look bad and the result says
+    nothing about the model. Questions with no gold passage (the unanswerable
+    ones) keep the retrieved context in both modes.
     """
+    if context_mode not in ("retrieved", "oracle"):
+        raise ValueError(f"unknown context_mode {context_mode!r}")
+
     hits = retriever.retrieve(question.question, k=k)
-    context_blocks = prepare_blocks(
-        [(hit.chunk_id, chunk.text) for hit, chunk in hits if chunk]
-    )
-    retrieved_ids = [cid for cid, _ in context_blocks]
+    retrieved_blocks = [(hit.chunk_id, chunk.text) for hit, chunk in hits if chunk]
+    retrieved_ids = [cid for cid, _ in retrieved_blocks]
+
+    gold_blocks = []
+    if context_mode == "oracle":
+        for cid in question.resolved_gold_ids:
+            chunk = retriever.corpus.get(cid)
+            if chunk is not None:
+                gold_blocks.append((cid, chunk.text))
+
+    context_source = "oracle" if gold_blocks else "retrieved"
+    context_blocks = prepare_blocks(gold_blocks or retrieved_blocks)
+    shown_ids = [cid for cid, _ in context_blocks]
     context_texts = [text for _, text in context_blocks]
 
     result = QuestionResult(
@@ -151,6 +175,7 @@ def run_question(
     result.retrieval = retrieval_correctness.evaluate(
         retrieved_ids, question.resolved_gold_ids, k=k
     )
+    result.context_source = context_source
 
     if not context_blocks:
         # Nothing retrieved. Recorded as such, with no model call: asking a
@@ -179,7 +204,7 @@ def run_question(
         )
         ground = grounding.evaluate(
             completion.text,
-            retrieved_ids,
+            shown_ids,
             context_texts,
             citation_pattern=citation_pattern,
             threshold=support_threshold,

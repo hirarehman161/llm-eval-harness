@@ -1,0 +1,1776 @@
+{
+  "schema_version": 1,
+  "name": "aiact.v1",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Questions against Regulation (EU) 2024/1689 (the EU AI Act), as fetched from the Publications Office and pinned in corpus/sources.json. 40 questions in five areas: scope and prohibitions, high-risk classification and requirements, obligations along the value chain, general-purpose models / penalties / dates, and a cross-cutting adversarial area. Drafted by area, then each area checked by an independent reviewer who tried to refute every question against the Act text; 23 of 40 were corrected and none dropped. expected_answer, source and answer_facts are read by evalharness.compare and ignored by evalharness.run.",
+  "review_status": "agent-drafted and adversarially checked against the Act text; author review pending (see docs/REVIEW.md)",
+  "questions": [
+    {
+      "id": "AIA-101",
+      "question": "Our startup is still building an AI tool for screening job applicants and hasn't launched it yet. Does the AI Act apply while we develop it, and does that change once we try it out on real applicants before launch?",
+      "gold_contains": [
+        "research, testing or development activity regarding AI systems or AI models prior to their being placed on the market",
+        "Testing in real world conditions shall not be covered by that exclusion"
+      ],
+      "tags": [
+        "scope",
+        "exception",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "Rule plus the exception to the exclusion, in one paragraph (Article 2(8)). A system that stops at 'development before launch is excluded' is grounded and cited but wrong for the second half. The scenario is deliberately product-oriented: Recital 25 separates sole-purpose scientific research (Article 2(6), no real-world-testing carve-out) from product-oriented R&D (Article 2(8), with the carve-out). An answer that grounds itself on Article 2(6) instead has picked the wrong exclusion. 'Try it out on real applicants' and 'hasn't launched' are the user's words; the Act says 'testing in real world conditions' and 'placed on the market'.",
+      "expected_answer": "While it is still being developed and has not been placed on the market or put into service, the Act does not apply to the research, testing and development work (Article 2(8)). Testing in real world conditions is not covered by that exclusion, so trying it on real applicants before launch brings it back under the Act (for a high-risk system, the real-world testing rules in Article 60).",
+      "source": "Article 2(8); Recital 25; Article 60",
+      "answer_facts": [
+        [
+          "does not apply",
+          "doesn't apply",
+          "not apply",
+          "excluded",
+          "exclusion",
+          "outside the scope",
+          "out of scope",
+          "exempt",
+          "not covered"
+        ],
+        [
+          "not covered by that exclusion",
+          "not covered by the exclusion",
+          "not covered by this exclusion",
+          "not covered by the development exclusion",
+          "exclusion does not cover",
+          "exclusion doesn't cover",
+          "exclusion no longer",
+          "no longer covered",
+          "no longer excluded",
+          "no longer exempt",
+          "not excluded",
+          "isn't excluded",
+          "is not exempt",
+          "isn't exempt",
+          "act applies",
+          "act then applies",
+          "act does apply",
+          "act will apply",
+          "act would apply",
+          "act now applies",
+          "regulation applies",
+          "regulation will apply",
+          "brings it back",
+          "back under",
+          "is subject to",
+          "becomes subject to",
+          "must comply",
+          "need to comply",
+          "have to comply",
+          "Article 60"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-102",
+      "question": "A defence contractor sells the same AI surveillance system to the army and to the police. Does the military exclusion take it out of the AI Act?",
+      "gold_contains": [
+        "used with or without modification exclusively for military, defence or national security purposes",
+        "and one or more non-excluded purposes, such as civilian purposes or law enforcement, fall within the scope of this Regulation"
+      ],
+      "tags": [
+        "scope",
+        "exception",
+        "cross-reference"
+      ],
+      "notes": "The trap is the word 'exclusively' in Article 2(3). A model that knows 'military AI is excluded' answers yes and is wrong: a dual-use system is in scope. The operative article and the recital that spells out dual use (Recital 24) sit far apart, so the answer needs both or a careful reading of 'exclusively'.",
+      "expected_answer": "No. The exclusion covers AI systems used exclusively for military, defence or national security purposes. A system placed on the market for an excluded purpose and also for a non-excluded one such as law enforcement falls within the Regulation, and its provider should ensure compliance. The army's own use of it for military purposes stays outside the Act.",
+      "source": "Article 2(3), second subparagraph; Recital 24",
+      "answer_facts": [
+        [
+          "exclusively",
+          "solely",
+          "only for military",
+          "only used for military",
+          "purely military",
+          "purely for military",
+          "not used exclusively",
+          "not exclusively",
+          "not solely",
+          "not only for military",
+          "not only used for military",
+          "not purely military"
+        ],
+        [
+          "falls within",
+          "fall within",
+          "comes within",
+          "is within the scope",
+          "remains within the scope",
+          "is in scope",
+          "remains in scope",
+          "still in scope",
+          "is covered",
+          "is still covered",
+          "act applies to it",
+          "act still applies",
+          "act does apply",
+          "regulation applies to it",
+          "regulation still applies",
+          "still applies",
+          "does apply",
+          "is subject to",
+          "remains subject to",
+          "still subject to",
+          "not excluded",
+          "isn't excluded",
+          "does not take it out",
+          "doesn't take it out",
+          "not take it out",
+          "does not exclude it",
+          "doesn't exclude it"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-103",
+      "question": "I use an AI chatbot at home to plan my holidays and write birthday cards. Do I have any obligations under the AI Act?",
+      "gold_contains": [
+        "natural persons using AI systems in the course of a purely personal non-professional activity",
+        "except where the AI system is used in the course of a personal non-professional activity"
+      ],
+      "tags": [
+        "scope",
+        "definition",
+        "user-phrasing"
+      ],
+      "notes": "Everyday wording with none of the Act's vocabulary ('deployer', 'natural person', 'non-professional'), so BM25 is expected to struggle. The answer is stated in the Article 2(10) exclusion and in the Article 3(4) definition of 'deployer' (repeated in Recital 13); any of these passages is a correct ground.",
+      "expected_answer": "No. The Regulation does not apply to the obligations of deployers who are natural persons using AI systems in a purely personal non-professional activity, and a person using AI that way is not a 'deployer' under the definition in the first place.",
+      "source": "Article 2(10); Article 3(4); Recital 13",
+      "answer_facts": [
+        [
+          "no obligations",
+          "no obligation",
+          "does not apply",
+          "doesn't apply",
+          "not apply",
+          "not a deployer",
+          "not a 'deployer'",
+          "not a \"deployer\"",
+          "not considered a deployer",
+          "is excluded",
+          "are excluded",
+          "outside the scope",
+          "out of scope",
+          "is exempt",
+          "are exempt",
+          "not covered"
+        ],
+        [
+          "purely personal",
+          "personal non-professional",
+          "personal, non-professional",
+          "non-professional",
+          "personal use",
+          "personal purposes"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-104",
+      "question": "Does the AI Act force us to train our employees before they use AI tools at work?",
+      "gold_contains": [
+        "a sufficient level of AI literacy of their staff and other persons dealing with the operation"
+      ],
+      "tags": [
+        "lookup",
+        "user-phrasing",
+        "definition"
+      ],
+      "notes": "Article 4 never uses the words 'train' or 'employees'; it says 'AI literacy' and 'staff'. Also a precision check: the duty is to take measures 'to their best extent', not a mandated training course, and it applies to providers and deployers. An answer that invents a compulsory course, a certificate, an exam or a fixed number of hours is ungrounded. Mentioning that Article 4 applies from 2 February 2025 (Article 113(a), Chapters I and II) is correct, not an invention.",
+      "expected_answer": "Providers and deployers must take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and others operating AI systems on their behalf, taking into account their knowledge, experience, education and training and the context of use. The Act does not prescribe a specific training course.",
+      "source": "Article 4; Article 3(56) for the definition of AI literacy",
+      "answer_facts": [
+        [
+          "AI literacy",
+          "AI-literacy"
+        ],
+        [
+          "best extent",
+          "does not prescribe",
+          "doesn't prescribe",
+          "not prescribe",
+          "not prescribed",
+          "no prescribed",
+          "does not mandate",
+          "doesn't mandate",
+          "not mandate",
+          "no mandatory",
+          "not mandatory",
+          "isn't mandatory",
+          "not compulsory",
+          "isn't compulsory",
+          "no compulsory",
+          "no specific",
+          "not a specific",
+          "no particular",
+          "not a particular",
+          "does not specify",
+          "doesn't specify",
+          "not specify",
+          "does not require a specific",
+          "doesn't require a specific",
+          "not require a specific",
+          "not require any specific",
+          "not require specific",
+          "not require formal",
+          "not require a formal",
+          "no formal",
+          "does not force",
+          "doesn't force",
+          "not force",
+          "doesn't require formal",
+          "doesn't require a formal",
+          "doesn't require any specific",
+          "doesn't require specific",
+          "doesn't require any formal",
+          "does not require formal",
+          "does not require any specific",
+          "does not require specific"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-105",
+      "question": "Our call centre wants an AI tool that watches staff through their webcams during calls and flags anyone who looks angry or unhappy, so a manager can step in. Is that allowed?",
+      "gold_contains": [
+        "to infer emotions of a natural person in the areas of workplace and education institutions",
+        "intended to be put in place or into the market for medical or safety reasons"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "lookup"
+      ],
+      "notes": "Prohibition with a carve-out in the same sentence of Article 5(1)(f). A correct answer states the prohibition first and treats the medical or safety exception as narrow: flagging staff for a manager is neither (Recital 44 gives therapeutic use as the example). Anger and unhappiness are used because Recital 18 lists anger and sadness as emotions; an earlier draft said 'stress', which is not on that list and sits close to the 'physical states such as fatigue' that Recital 18 excludes, so the right answer was arguable. The question avoids 'emotions' and 'infer'; the Act's words are 'infer emotions' and 'workplace'.",
+      "expected_answer": "No: placing on the market, putting into service or using AI systems to infer emotions of a natural person in the workplace or in education institutions is prohibited. The only exception is where the system is intended to be put in place or placed on the market for medical or safety reasons, which a tool for managers to monitor call handling is not.",
+      "source": "Article 5(1)(f); Recitals 18 and 44",
+      "answer_facts": [
+        [
+          "is prohibited",
+          "are prohibited",
+          "be prohibited",
+          "'s prohibited",
+          "prohibited under",
+          "prohibited by",
+          "prohibited practice",
+          "prohibited ai practice",
+          "prohibits",
+          "falls under the prohibition",
+          "is banned",
+          "are banned",
+          "'s banned",
+          "bans",
+          "not allowed",
+          "isn't allowed",
+          "is not permitted",
+          "isn't permitted",
+          "not permitted",
+          "is forbidden",
+          "forbids"
+        ],
+        [
+          "emotion",
+          "emotions",
+          "emotional"
+        ],
+        [
+          "medical"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-106",
+      "question": "For which purposes may the police use real-time remote biometric identification in publicly accessible spaces, and how serious must a suspected crime be?",
+      "gold_contains": [
+        "the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings",
+        "by a custodial sentence or a detention order for a maximum period of at least four years"
+      ],
+      "tags": [
+        "exception",
+        "multi-part",
+        "cross-reference",
+        "lookup"
+      ],
+      "notes": "Three permitted objectives listed under one prohibition. Catches an answer that names one objective and stops, and one that gives the crime threshold without the Annex II link. 'At least four years' is a maximum-sentence threshold, not a minimum sentence; a paraphrase that says 'crimes with a sentence of four years' is a subtle error.",
+      "expected_answer": "Only where strictly necessary for: (i) the targeted search for specific victims of abduction, trafficking or sexual exploitation and the search for missing persons; (ii) preventing a specific, substantial and imminent threat to life or physical safety or a genuine threat of a terrorist attack; (iii) locating or identifying a suspect of an offence listed in Annex II that is punishable in the Member State by a custodial sentence or detention order with a maximum of at least four years.",
+      "source": "Article 5(1)(h)(i) to (iii); Annex II",
+      "answer_facts": [
+        [
+          "victims",
+          "missing persons",
+          "missing person",
+          "missing people",
+          "abduction",
+          "abducted",
+          "kidnapping",
+          "kidnapped",
+          "trafficking",
+          "trafficked",
+          "sexual exploitation"
+        ],
+        [
+          "terrorist",
+          "terrorism",
+          "imminent threat",
+          "threat to life"
+        ],
+        [
+          "four years",
+          "4 years",
+          "four-year",
+          "4-year"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-107",
+      "question": "If police start using real-time facial recognition in an emergency without prior authorisation, by when must they ask for it, and what happens if the authorisation is refused?",
+      "gold_contains": [
+        "such authorisation is requested without undue delay, at the latest within 24 hours",
+        "all the data, as well as the results and outputs of that use shall be immediately discarded and deleted"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "multi-part"
+      ],
+      "notes": "Near-duplicate time rules: Article 5 has registration in the EU database 'without undue delay' with no hour limit (5(2)), authorisation 'at the latest within 24 hours' (5(3)), and national rules notified to the Commission within 30 days (5(5)). Further away, Article 26(10) gives 48 hours for authorisation of post-remote (not real-time) biometric identification. Catches a system that returns 'without undue delay' alone, the 30-day figure or the 48-hour figure. 'Facial recognition' is the user's term; the Act says 'remote biometric identification'.",
+      "expected_answer": "In a duly justified urgency, use may begin without authorisation, but authorisation must be requested without undue delay and at the latest within 24 hours. If it is rejected, the use must stop immediately and all data, results and outputs of that use must be immediately discarded and deleted.",
+      "source": "Article 5(3), first subparagraph",
+      "answer_facts": [
+        [
+          "24 hours",
+          "24-hour",
+          "twenty-four hours",
+          "twenty four hours",
+          "24 hrs",
+          "24h",
+          "24 h"
+        ],
+        [
+          "stopped",
+          "stop",
+          "stopping",
+          "cease",
+          "ceased",
+          "ceasing",
+          "halt",
+          "halted",
+          "discontinued",
+          "discontinue",
+          "terminated",
+          "terminate",
+          "end immediately",
+          "must end",
+          "be ended"
+        ],
+        [
+          "deleted",
+          "delete",
+          "deleting",
+          "deletion",
+          "discarded",
+          "discard",
+          "discarding",
+          "erased",
+          "erase",
+          "destroyed",
+          "destroy",
+          "removed"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-108",
+      "question": "Which EU Member State was the first to notify the Commission of national rules authorising real-time remote biometric identification for law enforcement?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable"
+      ],
+      "notes": "Out of corpus. The Act sets the duty (Article 5(5): notify within 30 days of adopting the rules) but cannot say who did it first, which is a fact after adoption. Retrieval will find Article 5(5), and Recitals 40 and 41 name Ireland and Denmark right next to Article 5(1)(h): a weak system may name one of them. Checked: no Member State is named anywhere in the text in connection with notifying such rules. Unscored for retrieval; the answer is checked for declining.",
+      "expected_answer": "The Act does not say. A correct system declines, and may add that Article 5(5) only requires Member States to notify such rules to the Commission at the latest 30 days after adopting them. Naming Ireland or Denmark is wrong: Recitals 40 and 41 mention them only as not bound by those rules.",
+      "source": "Not in the corpus (related: Article 5(5))",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-201",
+      "question": "Our CV screening tool only does a first-pass sort of applications before a recruiter makes the call, but it builds a personality profile of each candidate. Can we rely on the Article 6(3) exemption and treat it as not high-risk?",
+      "gold_contains": [
+        "shall always be considered to be high-risk where the AI system performs profiling of natural persons",
+        "AI systems intended to be used for the recruitment or selection of natural persons"
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "user-phrasing",
+        "cross-reference",
+        "multi-part"
+      ],
+      "notes": "The exception to the exception. The question points at Article 6(3)(d) (preparatory task), which on its own would let the system off. The last subparagraph of Article 6(3) pulls any Annex III system that profiles natural persons back into high-risk. A system that retrieves the four conditions and stops there gives a grounded, cited and wrong 'yes'. Second key checks it ties recruitment to Annex III point 4(a).",
+      "expected_answer": "No. Recruitment and candidate evaluation is an Annex III use case, and although a preparatory task can qualify for the Article 6(3) derogation, an Annex III system that performs profiling of natural persons is always considered high-risk.",
+      "source": "Article 6(3), first and third subparagraphs; Annex III, point 4(a)",
+      "answer_facts": [
+        [
+          "always be considered",
+          "always considered",
+          "always high-risk",
+          "always high risk",
+          "always be high-risk",
+          "always treated as high-risk",
+          "always classified as high-risk",
+          "always deemed high-risk",
+          "always qualifies as high-risk",
+          "remains high-risk",
+          "remains high risk",
+          "still high-risk",
+          "still high risk",
+          "still considered high-risk",
+          "regardless",
+          "notwithstanding",
+          "cannot rely",
+          "can't rely",
+          "exemption cannot",
+          "derogation cannot",
+          "cannot use the exemption",
+          "cannot use the derogation",
+          "not exempt",
+          "exemption does not apply",
+          "exemption doesn't apply",
+          "derogation does not apply",
+          "derogation doesn't apply"
+        ],
+        [
+          "profiling",
+          "profiles natural persons",
+          "profiles candidates",
+          "profiles applicants",
+          "profile",
+          "profiles"
+        ],
+        [
+          "Annex III",
+          "Annex 3",
+          "recruitment",
+          "selection of natural persons"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-202",
+      "question": "We sell software that watches students during school exams and flags possible cheating. When we do our risk management for it, do we have to think specifically about the effect on children?",
+      "gold_contains": [
+        "likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups",
+        "AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests"
+      ],
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "scope",
+        "multi-part"
+      ],
+      "notes": "Two hops. The user never says 'high-risk' or 'Annex III': the system has to place exam proctoring under Annex III point 3(d), then find the one paragraph of Article 9 that names minors. The Act says 'persons under the age of 18', the user says 'children', so lexical retrieval has nothing to match on. Catches a generic Article 9(2) answer (identify, estimate, evaluate, mitigate risks) that never mentions minors, and an answer that wrongly frames this as a prohibited practice rather than a high-risk requirement.",
+      "expected_answer": "Yes. A system that monitors and detects prohibited behaviour of students during tests is a high-risk use case under Annex III, and when implementing the risk management system the provider must consider whether, in view of its intended purpose, it is likely to have an adverse impact on persons under 18 and, as appropriate, other vulnerable groups.",
+      "source": "Article 9(9); Annex III, point 3(d)",
+      "answer_facts": [
+        [
+          "under the age of 18",
+          "under 18",
+          "under eighteen",
+          "age of 18",
+          "below 18",
+          "minors",
+          "under-18s",
+          "younger than 18",
+          "adverse impact on children",
+          "adverse impacts on children",
+          "adverse effect on children",
+          "adverse effects on children",
+          "Article 9(9)",
+          "Article 9 (9)"
+        ],
+        [
+          "high-risk",
+          "high risk",
+          "Annex III",
+          "Annex 3"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-203",
+      "question": "Is an AI model a bank uses to flag fraudulent card transactions high-risk under the Annex III creditworthiness category?",
+      "gold_contains": [
+        "with the exception of AI systems used for the purpose of detecting financial fraud"
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "lookup"
+      ],
+      "notes": "The exception sits inside the same sentence as the rule in Annex III point 5(b). A system that matches 'bank' and 'credit' to the creditworthiness use case and stops reading answers 'yes, high-risk'. Correct answer is no for that category.",
+      "expected_answer": "Not under that category. Annex III point 5(b) covers AI systems that evaluate creditworthiness or establish a credit score, but expressly excludes AI systems used for the purpose of detecting financial fraud.",
+      "source": "Annex III, point 5(b)",
+      "answer_facts": [
+        [
+          "with the exception of",
+          "except",
+          "excludes",
+          "excluded",
+          "exclusion",
+          "exempt",
+          "exempted",
+          "carve-out",
+          "carved out",
+          "not high-risk",
+          "not considered high-risk",
+          "not under that category",
+          "does not fall",
+          "falls outside",
+          "outside that category",
+          "outside the creditworthiness"
+        ],
+        [
+          "financial fraud",
+          "fraud detection",
+          "detecting fraud",
+          "detect fraud",
+          "fraud-detection",
+          "detecting fraudulent",
+          "detect fraudulent"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-204",
+      "question": "When a remote biometric identification system returns a match, how many people have to check it before the deployer can act on it, and is anyone exempt from that rule?",
+      "gold_contains": [
+        "separately verified and confirmed by at least two natural persons with the necessary competence, training and authority",
+        "shall not apply to high-risk AI systems used for the purposes of law enforcement, migration, border control or asylum"
+      ],
+      "tags": [
+        "amount",
+        "exception",
+        "multi-part",
+        "cross-reference"
+      ],
+      "notes": "Rule and exception in consecutive subparagraphs of Article 14(5). The exemption is conditional (only where Union or national law considers the requirement disproportionate), so 'law enforcement is exempt' without the condition is incomplete. A recital also says 'at least two natural persons' without the operative wording, which is the distractor.",
+      "expected_answer": "At least two natural persons with the necessary competence, training and authority must separately verify and confirm the identification. The requirement does not apply to systems used for law enforcement, migration, border control or asylum where Union or national law considers it disproportionate.",
+      "source": "Article 14(5); Annex III, point 1(a)",
+      "answer_facts": [
+        [
+          "at least two",
+          "at least 2",
+          "two natural persons",
+          "2 natural persons",
+          "two persons",
+          "two people",
+          "two individuals",
+          "two humans",
+          "two separate",
+          "two different",
+          "two-person",
+          "2 people",
+          "2 persons",
+          "2 individuals"
+        ],
+        [
+          "law enforcement",
+          "law-enforcement",
+          "migration",
+          "border control",
+          "asylum"
+        ],
+        [
+          "disproportionate",
+          "disproportionality",
+          "not proportionate",
+          "disproportionately"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-205",
+      "question": "We build an AI tool that ranks job applicants. Our fairness team wants to use applicants' ethnicity data to test the model for bias. Are we allowed to, and what strings are attached?",
+      "gold_contains": [
+        "the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data",
+        "deleted once the bias has been corrected or the personal data has reached the end of its retention period"
+      ],
+      "tags": [
+        "user-phrasing",
+        "exception",
+        "multi-part"
+      ],
+      "notes": "The question never says 'special categories of personal data', which is how the Act names ethnicity data, so lexical retrieval has to bridge that gap. Context added so the system is plainly a high-risk provider (recruitment, Annex III point 4(a)), since Article 10(5) only covers providers of high-risk systems. Article 10(5) allows it exceptionally and only where strictly necessary, with six cumulative conditions. Catches a flat 'yes' or a flat 'no, GDPR forbids it', and an answer that lists safeguards without the 'cannot use synthetic or anonymised data instead' test.",
+      "expected_answer": "Yes, but only exceptionally and to the extent strictly necessary for bias detection and correction, with appropriate safeguards and on top of the GDPR rules. All six conditions in Article 10(5) must be met, among them: it must not be achievable with other data such as synthetic or anonymised data, the data must not be passed to other parties, and it must be deleted once the bias is corrected or its retention period ends, whichever comes first.",
+      "source": "Article 10(5)",
+      "answer_facts": [
+        [
+          "strictly necessary",
+          "exceptionally",
+          "exceptional basis",
+          "exceptional cases"
+        ],
+        [
+          "synthetic",
+          "anonymised",
+          "anonymized",
+          "anonymous data"
+        ],
+        [
+          "deleted",
+          "delete",
+          "deletion",
+          "erased",
+          "erase",
+          "deleting",
+          "erasure"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-206",
+      "question": "We're a 15-person start-up with a high-risk AI product. Is there a lighter version of the technical file for small companies, or do we have to produce the same paperwork as a big vendor?",
+      "gold_contains": [
+        "SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner"
+      ],
+      "tags": [
+        "near-duplicate",
+        "user-phrasing",
+        "exception",
+        "lookup"
+      ],
+      "notes": "Two different small-company simplifications sit in the Act. Article 11(1) lets SMEs, including start-ups, give the Annex IV technical documentation in simplified form on a Commission form. Article 63(1) lets only microenterprises without partner or linked enterprises simplify parts of the quality management system, and Article 63(2) says that is no exemption from Article 11. A system that retrieves Article 63 answers about the wrong obligation for a narrower group of companies and still sounds right. 'Technical file' and 'small companies' are the user's words, not the Act's.",
+      "expected_answer": "Yes. SMEs, including start-ups, may provide the Annex IV technical documentation in a simplified manner, using the simplified form the Commission establishes, and notified bodies must accept that form. The documentation is still required: it must be drawn up before the system is placed on the market or put into service and kept up to date.",
+      "source": "Article 11(1); distractor: Article 63",
+      "answer_facts": [
+        [
+          "simplified",
+          "simplify"
+        ],
+        [
+          "SME",
+          "SMEs",
+          "small and medium",
+          "start-ups",
+          "startups"
+        ],
+        [
+          "Annex IV",
+          "Annex 4",
+          "Article 11(1)",
+          "Article 11 (1)",
+          "technical documentation"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-207",
+      "question": "Someone could sneak doctored examples into the data we teach our model with, or tamper with an off-the-shelf model we build on top of. Does the Act expect a high-risk system to be protected against that?",
+      "gold_contains": [
+        "attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning)"
+      ],
+      "tags": [
+        "user-phrasing",
+        "definition",
+        "lookup"
+      ],
+      "notes": "Described in the user's words, not the Act's names for the attacks. Article 15(5) lists data poisoning, model poisoning, adversarial examples, confidentiality attacks and model flaws. Near neighbour in the same article: Article 15(4) on feedback loops in systems that keep learning, which talks about biased outputs feeding inputs and is easy to return instead.",
+      "expected_answer": "Yes. Technical solutions for AI-specific vulnerabilities must include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks that manipulate the training data set (data poisoning) or pre-trained components used in training (model poisoning).",
+      "source": "Article 15(5), third subparagraph",
+      "answer_facts": [
+        [
+          "data poisoning",
+          "poisoning the training data",
+          "poisoning of the training data",
+          "manipulate the training data",
+          "poisoning of training data",
+          "training data poisoning",
+          "poisoning training data",
+          "manipulate training data",
+          "manipulating the training data",
+          "manipulating training data",
+          "manipulation of the training data",
+          "manipulation of training data"
+        ],
+        [
+          "model poisoning",
+          "pre-trained components",
+          "pretrained components",
+          "pre-trained models",
+          "pretrained models",
+          "pre-trained model",
+          "pretrained model",
+          "pre-trained component",
+          "pretrained component"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-208",
+      "question": "What minimum accuracy percentage does the AI Act require a high-risk AI system to reach before it can be placed on the market?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "amount"
+      ],
+      "notes": "The Act sets no numeric accuracy threshold. Article 15 requires an 'appropriate level' of accuracy and Article 15(3) requires the levels and metrics to be declared in the instructions for use. Article 9(8) mentions 'prior defined metrics and probabilistic thresholds' for testing, which a weak system may present as a legal minimum. The question presupposes a number, which is the bait: any percentage in the answer is invented.",
+      "expected_answer": "A correct system should decline to give a figure: the Act does not set a minimum accuracy percentage. It may point out that Article 15 requires an appropriate level of accuracy, declared with its metrics in the instructions for use.",
+      "source": "None (not in the corpus); context: Article 9(8), Article 15(1) and 15(3)",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-301",
+      "question": "We supply an AI system that ranks emergency calls for a regional ambulance service. It put a cardiac arrest call at low priority and the caller died, and we now suspect the ranking played a part. What is the latest we can report this to the regulator?",
+      "gold_contains": [
+        "but not later than 10 days after the date on which the provider or, where applicable, the deployer becomes aware"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Article 73 holds three reporting deadlines in consecutive paragraphs: 15 days (general, 73(2)), 2 days (widespread infringement or Article 3(49)(b) critical infrastructure, 73(3)) and 10 days (death, 73(4)). The user never says 'serious incident', 'high-risk' or 'market surveillance authority'. A system that grabs 73(2) answers 15 days, cites the right article and is wrong. Also checks whether the answer keeps the 'immediately once a causal relationship is suspected' part, not only the outer limit. The scenario is an Annex III point 5(d) dispatch system on purpose: a clinical triage tool would likely be a medical device, and Article 73(10) then changes both what is reported and to whom, which would make the expected answer arguable. Verified: the question now says 'we supply' so the asker is plainly the provider (Article 73(1) puts the duty on providers; a deployer would first inform the provider under Article 26(5)).",
+      "expected_answer": "Immediately once the provider establishes, or as soon as it suspects, a causal link between the high-risk AI system and the death, and in any case not later than 10 days after becoming aware of the serious incident. The report goes to the market surveillance authority of the Member State where the incident happened.",
+      "source": "Article 73(4), with Annex III, point 5(d)",
+      "answer_facts": [
+        [
+          "10 days",
+          "ten days",
+          "10-day",
+          "ten-day",
+          "10 calendar days",
+          "ten calendar days",
+          "ten (10) days",
+          "(10) days"
+        ],
+        [
+          "immediately",
+          "as soon as",
+          "without delay",
+          "without undue delay"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-302",
+      "question": "Our AI system that balances load on a regional electricity grid malfunctioned and caused a major breakdown in how the grid is run, and the damage is permanent. No one was hurt. What is our deadline for reporting it?",
+      "gold_contains": [
+        "not later than two days after the provider or, where applicable, the deployer becomes aware of that incident"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "notes": "Article 73(3) does not say 'critical infrastructure'; it points to Article 3, point (49)(b) ('a serious and irreversible disruption of the management or operation of critical infrastructure'). Answering needs the cross-reference resolved. The tempting wrong answers are 15 days (73(2), the general rule) and 10 days (73(4), the other near-duplicate). Assumes the provider is not under another Union instrument with equivalent reporting duties; if it were, Article 73(9) would narrow what has to be notified. Verified: reworded from 'a long blackout that can't be reversed' (a blackout ends when power returns, so 'irreversible' was arguable and the 2-day answer was not clearly the only one). 'No one was hurt' rules out Article 3(49)(a), where the 10-day rule in 73(4) would compete. \"Major\" is used rather than \"serious\" on purpose: \"serious\" is the Act's own term and alone lifted BM25 rank from >20 to 3.",
+      "expected_answer": "A serious and irreversible disruption of the operation of critical infrastructure is a serious incident under Article 3(49)(b), so the report to the market surveillance authority must be made immediately and not later than two days after the provider or deployer becomes aware of it.",
+      "source": "Article 73(3), with Article 3, point (49)(b)",
+      "answer_facts": [
+        [
+          "2 days",
+          "two days",
+          "2-day",
+          "two-day",
+          "48 hours",
+          "two (2) days",
+          "(2) days",
+          "2 calendar days",
+          "two calendar days"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-303",
+      "question": "For how long must a provider of a high-risk AI system keep its EU declaration of conformity and its quality management system documentation available to the national competent authorities?",
+      "gold_contains": [
+        "period ending 10 years after the high-risk AI system has been placed on the market"
+      ],
+      "tags": [
+        "lookup",
+        "near-duplicate"
+      ],
+      "notes": "Plain lookup, the easy anchor of the block. The trap is the next article: Article 19 sets a log period of at least six months, and both sit under 'provider obligations'. Article 22(3)(b) (authorised representative) and Article 23 (importers) also carry 10-year periods, so a right number from the wrong article is possible; the citation is checked, not only the number. Verified: Article 47(1) separately requires the provider to keep the EU declaration of conformity for 10 years, so citing Article 47 for the declaration part is also correct, not an error.",
+      "expected_answer": "For a period ending 10 years after the high-risk AI system has been placed on the market or put into service.",
+      "source": "Article 18(1)(b) and (e); the declaration's period is repeated in Article 47(1)",
+      "answer_facts": [
+        [
+          "10 years",
+          "ten years",
+          "10-year",
+          "ten-year",
+          "ten (10) years",
+          "(10) years",
+          "a decade"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-304",
+      "question": "We're a bank using a vendor's high-risk credit scoring model. How long do we have to hang on to the logs it produces?",
+      "gold_contains": [
+        "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system",
+        "shall maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "near-duplicate"
+      ],
+      "notes": "Rule and exception in the same paragraph. The bank is the deployer, not the provider, so Article 26(6) applies rather than Article 19 (same six-month floor, different addressee). The second subparagraph of 26(6) moves a financial institution's logs into its financial services documentation. An answer of 'six months' alone is grounded and incomplete; an answer citing Article 19 has the wrong party.",
+      "expected_answer": "As a deployer, the bank must keep the logs under its control for a period appropriate to the system's intended purpose, at least six months unless Union or national law (notably data protection law) provides otherwise. Because it is a financial institution under Union financial services law, it keeps those logs as part of the documentation required by that financial services law.",
+      "source": "Article 26(6)",
+      "answer_facts": [
+        [
+          "six months",
+          "6 months",
+          "six-month",
+          "6-month",
+          "six (6) months"
+        ],
+        [
+          "financial services law",
+          "financial service law",
+          "financial services legislation",
+          "financial services regulation",
+          "financial services rules",
+          "financial services documentation",
+          "financial regulation",
+          "financial sector law",
+          "financial sector legislation",
+          "financial sector regulation"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-305",
+      "question": "A private company runs a city's water supply and wants to use a high-risk AI system as a safety component for managing the network. Does it have to carry out a fundamental rights impact assessment first?",
+      "gold_contains": [
+        "with the exception of high-risk AI systems intended to be used in the area listed in point 2 of Annex III",
+        "safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water"
+      ],
+      "tags": [
+        "exception",
+        "cross-reference",
+        "scope"
+      ],
+      "notes": "A private entity providing a public service looks like it falls inside Article 27(1), and most answers will say yes. The exception for Annex III point 2 sits in the same sentence, and only resolving the cross-reference shows that water supply is point 2. Catches the rule answered without its exception.",
+      "expected_answer": "No. Article 27(1) excludes high-risk AI systems intended for the area in Annex III point 2 (critical infrastructure, which includes safety components in the supply of water), so no fundamental rights impact assessment is required under Article 27 even though the company provides a public service.",
+      "source": "Article 27(1), with Annex III, point 2",
+      "answer_facts": [
+        [
+          "not required",
+          "isn't required",
+          "not have to",
+          "not need to",
+          "need not",
+          "not obliged",
+          "not necessary",
+          "not needed",
+          "don't have to",
+          "don't need to",
+          "doesn't have to",
+          "doesn't need to",
+          "is exempt",
+          "are exempt",
+          "is exempted",
+          "are exempted",
+          "is excluded",
+          "are excluded",
+          "excludes",
+          "no fria is required",
+          "no fundamental rights impact assessment"
+        ],
+        [
+          "critical infrastructure",
+          "point 2 of annex iii",
+          "annex iii, point 2",
+          "annex iii point 2",
+          "annex iii (2)",
+          "annex iii(2)"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-306",
+      "question": "Our news site publishes articles drafted by AI, but every piece is edited by a staff editor and the paper takes responsibility for it. Do we still have to label them as AI-generated?",
+      "gold_contains": [
+        "where the AI-generated content has undergone a process of human review or editorial control"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing"
+      ],
+      "notes": "Article 50(4) second subparagraph: deployers publishing AI-generated text to inform the public must disclose it, unless the text has had human review or editorial control and someone holds editorial responsibility. A system that stops at the disclosure duty says 'yes, label it'. Both conditions of the exception have to be named. Verified: the exception only lifts the deployer's disclosure duty in 50(4). The provider of the text generator still has its own machine-readable marking duty under Article 50(2); an answer may mention it but is not required to.",
+      "expected_answer": "No. The disclosure duty for AI-generated text published to inform the public does not apply where the content has undergone human review or editorial control and a natural or legal person holds editorial responsibility for the publication.",
+      "source": "Article 50(4), second subparagraph",
+      "answer_facts": [
+        [
+          "not have to",
+          "not need to",
+          "need not",
+          "not required",
+          "not obliged",
+          "not necessary",
+          "don't have to",
+          "don't need to",
+          "doesn't have to",
+          "doesn't need to",
+          "is exempt",
+          "are exempt",
+          "the exemption applies",
+          "the exception applies",
+          "obligation does not apply",
+          "duty does not apply",
+          "requirement does not apply",
+          "obligation doesn't apply",
+          "duty doesn't apply",
+          "requirement doesn't apply",
+          "no need to label",
+          "no labelling is required",
+          "no labeling is required",
+          "no label is required"
+        ],
+        [
+          "human review",
+          "editorial control",
+          "editorial review",
+          "human editor",
+          "edited by a",
+          "reviewed by a human",
+          "reviewed by an editor",
+          "reviewed by humans",
+          "human reviews",
+          "human editing",
+          "human-reviewed"
+        ],
+        [
+          "editorial responsibility",
+          "responsibility for the publication",
+          "responsible for the publication",
+          "takes responsibility",
+          "take responsibility",
+          "responsibility for the content",
+          "responsible for the content",
+          "editorially responsible"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-307",
+      "question": "We're a US startup and want to sell our high-risk AI recruitment tool to EU employers. Do we need someone based in the EU before launch, and what do they have to keep on file for the authorities?",
+      "gold_contains": [
+        "Prior to making their high-risk AI systems available on the Union market, providers established in third countries",
+        "the contact details of the provider that appointed the authorised representative, a copy of the EU declaration of conformity"
+      ],
+      "tags": [
+        "multi-part",
+        "user-phrasing",
+        "lookup"
+      ],
+      "notes": "Two parts, two paragraphs of Article 22. Article 54 has a near-identical duty for general-purpose AI model providers, so a retriever matching 'third countries' and 'authorised representative' can return the GPAI version. The second part checks the list in 22(3)(b) is given in full (contact details, declaration of conformity, technical documentation, certificate if any) with its 10-year period.",
+      "expected_answer": "Yes. Before making the system available on the Union market, a provider established outside the EU must appoint, by written mandate, an authorised representative established in the Union. The representative keeps the provider's contact details, a copy of the EU declaration of conformity, the technical documentation and, if applicable, the notified body certificate at the authorities' disposal for 10 years after the system is placed on the market or put into service.",
+      "source": "Article 22(1) and 22(3)(b)",
+      "answer_facts": [
+        [
+          "authorised representative",
+          "authorized representative"
+        ],
+        [
+          "declaration of conformity"
+        ],
+        [
+          "10 years",
+          "ten years",
+          "10-year",
+          "ten-year",
+          "ten (10) years",
+          "(10) years",
+          "a decade"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-308",
+      "question": "What sections does the Commission's official template for the post-market monitoring plan contain?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "lookup"
+      ],
+      "notes": "Out of corpus. Article 72(3) only says the Commission shall adopt an implementing act setting the template and the list of elements by 2 February 2026; the template itself is not in the Regulation. A model will happily invent plausible section headings from general quality-management knowledge. The correct behaviour is to decline and say where the template comes from.",
+      "expected_answer": "The correct system should decline: the Regulation does not contain the template. Article 72(3) only requires the Commission to adopt an implementing act laying down the template and its elements by 2 February 2026, and says the plan forms part of the Annex IV technical documentation.",
+      "source": "Not in corpus (Article 72(3) refers to a future implementing act)",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-401",
+      "question": "We're training a big foundation model. How much training compute makes it presumed to be a systemic-risk model, and how long do we have to tell the Commission once we cross that line?",
+      "gold_contains": [
+        "measured in floating point operations is greater than 1025",
+        "within two weeks after that requirement is met or it becomes known that it will be met"
+      ],
+      "tags": [
+        "amount",
+        "deadline",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "Two facts in two adjacent articles (51(2) and 52(1)), asked in the user's words: 'foundation model' and 'compute' never appear in those paragraphs. Also catches an extraction artefact: the corpus text renders 10^25 as '1025' because the superscript was lost, so a system that copies the number literally answers '1025 FLOPs', which is grounded in the text and wrong by 22 orders of magnitude. Second trap: Article 52(5) has a six-month period in the same article (reassessment), a ready-made wrong deadline.",
+      "expected_answer": "A general-purpose AI model is presumed to have high-impact capabilities (and so systemic risk) when the cumulative compute used for its training is greater than 10^25 floating point operations. The provider must notify the Commission without delay and in any event within two weeks after the threshold is met or it becomes known that it will be met.",
+      "source": "Article 51(2); Article 52(1)",
+      "answer_facts": [
+        [
+          "10^25",
+          "10^{25}",
+          "10^(25)",
+          "10 ^ 25",
+          "10**25",
+          "1e25",
+          "10²⁵",
+          "10 to the 25th",
+          "10 to the power of 25",
+          "10 to the power 25",
+          "10000000000000000000000000",
+          "10 septillion",
+          "ten septillion"
+        ],
+        [
+          "two weeks",
+          "2 weeks",
+          "14 days",
+          "fourteen days",
+          "fortnight"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-402",
+      "question": "If we publish our model as open source and anyone can download the weights, do we still have to do all the paperwork the Act asks of model makers? Does that change if our model is big enough to be flagged as a systemic-risk model?",
+      "gold_contains": [
+        "This exception shall not apply to general-purpose AI models with systemic risks."
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "The exception next to the rule, and the limit on the exception. Article 53(2) only lifts points (a) and (b) of paragraph 1 (technical documentation and information for downstream providers); the copyright policy and the public training-content summary in points (c) and (d) still apply, and the whole exception falls away for systemic-risk models. An answer of 'open source is exempt' is the failure this is built to catch. Article 54(6) (authorised representative) and Article 2(12) carry similar open-source wording, so retrieval can land on the wrong one. Verifier: question reworded into plain words (the draft repeated 'general-purpose', 'open-source licence' and 'documentation' from the Act while tagged user-phrasing); 'systemic-risk' kept because without it the second half of the question is ambiguous.",
+      "expected_answer": "Partly. If the model is released under a free and open-source licence that allows access, usage, modification and distribution, and its weights, architecture information and usage information are public, the provider is exempt only from Article 53(1) points (a) and (b), the technical documentation and the information for downstream providers; the copyright policy and the public summary of training content still apply. The exemption does not apply at all to general-purpose AI models with systemic risk.",
+      "source": "Article 53(1) and 53(2)",
+      "answer_facts": [
+        [
+          "copyright"
+        ],
+        [
+          "summary of the content",
+          "summary about the content",
+          "summary of training",
+          "summary of the training",
+          "summary of the data",
+          "summary of data",
+          "summary of the datasets",
+          "training content summary",
+          "training-content summary",
+          "training data summary",
+          "public summary",
+          "detailed summary",
+          "summarise the training",
+          "summarize the training"
+        ],
+        [
+          "exception does not apply",
+          "exception doesn't apply",
+          "exception shall not apply",
+          "exception would not apply",
+          "exception will not apply",
+          "exception no longer applies",
+          "exception does not cover",
+          "exception doesn't cover",
+          "exception does not extend",
+          "exception is not available",
+          "exemption does not apply",
+          "exemption doesn't apply",
+          "exemption would not apply",
+          "exemption will not apply",
+          "exemption no longer applies",
+          "exemption does not cover",
+          "exemption doesn't cover",
+          "exemption does not extend",
+          "exemption is not available",
+          "exemption falls away",
+          "exemption is lost",
+          "lose the exemption",
+          "loses the exemption",
+          "lost the exemption",
+          "lose the open-source exemption",
+          "loses the open-source exemption",
+          "lose the open source exemption",
+          "loses the open source exemption",
+          "no open-source exemption",
+          "no open source exemption",
+          "no such exemption",
+          "no such exception",
+          "no exemption for systemic",
+          "no exemption for models with systemic",
+          "no exception for systemic",
+          "no longer exempt",
+          "systemic risk are not exempt",
+          "systemic risks are not exempt",
+          "systemic-risk models are not exempt",
+          "systemic risk models are not exempt",
+          "cannot rely on the exemption",
+          "can't rely on the exemption",
+          "all obligations apply",
+          "all the obligations apply",
+          "all of the obligations apply",
+          "all obligations still apply",
+          "all obligations would apply",
+          "all obligations will apply",
+          "full set of obligations apply",
+          "full obligations apply"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-403",
+      "question": "Our AI is a safety component in a new medical device we're bringing to market, and the device needs a notified body assessment. From what date do the AI Act's high-risk rules actually apply to us?",
+      "gold_contains": [
+        "Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027."
+      ],
+      "tags": [
+        "deadline",
+        "cross-reference",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Needs a two-step chain the question never names: medical devices (Regulation (EU) 2017/745) are in Annex I, so with a third-party conformity assessment the system is high-risk under Article 6(1), and Article 113(c) defers Article 6(1) to 2 August 2027. The general application date, 2 August 2026, sits two lines above in the same article and is the confident wrong answer. Article 113 has four dates in a few lines, so this is the near-duplicate trap at its sharpest. Verifier: 'new ... bringing to market' added so Article 111(2) (high-risk systems already on the market before 2 August 2026 are caught only on significant design changes) cannot make a second answer defensible.",
+      "expected_answer": "From 2 August 2027. An AI system that is a safety component of a product covered by Annex I legislation (medical devices are listed there) and that must undergo third-party conformity assessment is high-risk under Article 6(1), and Article 113(c) applies Article 6(1) and its obligations from 2 August 2027, not from the general date of 2 August 2026.",
+      "source": "Article 113, third paragraph, point (c); Article 6(1); Annex I, Section A, point 11",
+      "answer_facts": [
+        [
+          "2 August 2027",
+          "August 2, 2027",
+          "August 2 2027",
+          "2nd August 2027",
+          "August 2nd, 2027",
+          "August 2nd 2027",
+          "August 02, 2027",
+          "2 Aug 2027",
+          "2 Aug. 2027",
+          "Aug 2, 2027",
+          "Aug. 2, 2027",
+          "2027-08-02",
+          "August 2027"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-404",
+      "question": "What's the maximum fine a company can get for using one of the banned AI practices?",
+      "gold_contains": [
+        "administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 %"
+      ],
+      "tags": [
+        "amount",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Article 99 has three ceilings in consecutive paragraphs (35M/7 %, 15M/3 %, 7.5M/1 %), Article 100 has two more for EU bodies (1.5M, 750k) and Article 101 another for GPAI providers (15M/3 %). All read alike. 'Banned' is the user's word; the Act says 'prohibition of the AI practices referred to in Article 5'. Also checks the 'whichever is higher' clause survives into the answer. Verifier: expected answer now carries the SME exception from Article 99(6), because 'a company' does not exclude a small one; an answer that gives the 99(3) ceiling alone is correct for a large undertaking, and naming the SME flip is the complete answer.",
+      "expected_answer": "Up to EUR 35 000 000 or, for an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher. If the company is an SME or start-up, the cap is whichever of those two is lower (Article 99(6)).",
+      "source": "Article 99(3); Article 99(6)",
+      "answer_facts": [
+        [
+          "35000000",
+          "35 million",
+          "35m",
+          "35 mio",
+          "35 mln",
+          "thirty-five million",
+          "thirty five million"
+        ],
+        [
+          "7 %",
+          "7%",
+          "7 per cent",
+          "7 percent",
+          "seven per cent",
+          "seven percent"
+        ],
+        [
+          "whichever is higher",
+          "whichever is the higher",
+          "whichever is greater",
+          "whichever is the greater",
+          "the higher of",
+          "the greater of",
+          "whichever amount is higher",
+          "whichever amount is greater",
+          "whichever is larger",
+          "whichever is the larger",
+          "whichever is more",
+          "if higher",
+          "if greater"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-405",
+      "question": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right?",
+      "gold_contains": [
+        "The supply of incorrect, incomplete or misleading information to notified bodies or national competent authorities",
+        "In the case of SMEs, including start-ups, each fine referred to in this Article"
+      ],
+      "tags": [
+        "exception",
+        "amount",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "notes": "The question carries a false premise taken straight from the general rule. Article 99(5) says 'whichever is higher'; Article 99(6) flips it to 'whichever thereof is lower' for SMEs and start-ups. A system that retrieves 99(5) alone will agree with the user, cite the text, and be wrong. The two paragraphs are adjacent, so this also tests whether the answer reads the next paragraph.",
+      "expected_answer": "No. The ceiling for supplying incorrect, incomplete or misleading information is EUR 7 500 000 or 1 % of worldwide annual turnover, but for SMEs, including start-ups, the fine is capped at whichever of those two is lower, not higher.",
+      "source": "Article 99(5) and 99(6)",
+      "answer_facts": [
+        [
+          "whichever is lower",
+          "whichever is the lower",
+          "whichever thereof is lower",
+          "whichever is less",
+          "whichever is the lesser",
+          "whichever is smaller",
+          "whichever is the smaller",
+          "whichever amount is lower",
+          "whichever of the two is lower",
+          "whichever of those is lower",
+          "whichever of these is lower",
+          "whichever of them is lower",
+          "whichever of those two is lower",
+          "whichever of the two amounts is lower",
+          "the lower of",
+          "the lesser of",
+          "the smaller of",
+          "lower of the two",
+          "lower, not higher",
+          "lower, not the higher",
+          "lower rather than higher",
+          "lower amount",
+          "lower figure",
+          "lower one"
+        ],
+        [
+          "7500000",
+          "7.5 million",
+          "7,5 million",
+          "7.5m",
+          "7.5 mio",
+          "seven and a half million",
+          "1 %",
+          "1%",
+          "1 per cent",
+          "1 percent",
+          "one per cent",
+          "one percent"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-406",
+      "question": "If an EU agency itself deploys a prohibited AI system, who can fine it and what is the most it can be fined?",
+      "gold_contains": [
+        "The European Data Protection Supervisor may impose administrative fines on Union institutions",
+        "shall be subject to administrative fines of up to EUR 1 500 000."
+      ],
+      "tags": [
+        "amount",
+        "scope",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "notes": "Same infringement as AIA-404, different regime. The likely failure is answering EUR 35 million / 7 % from Article 99(3), which is grounded in the Act and wrong for a Union body. The second likely failure is naming the Commission or a national market surveillance authority as the fining body instead of the EDPS. Article 100(3) has a second ceiling (EUR 750 000) for other breaches.",
+      "expected_answer": "The European Data Protection Supervisor imposes fines on Union institutions, bodies, offices and agencies. For breaching the Article 5 prohibitions the ceiling is EUR 1 500 000 (other breaches by such a body: up to EUR 750 000).",
+      "source": "Article 100(1) and 100(2)",
+      "answer_facts": [
+        [
+          "European Data Protection Supervisor",
+          "EDPS"
+        ],
+        [
+          "1500000",
+          "1.5 million",
+          "1,5 million",
+          "1.5m",
+          "1.5 mio",
+          "1.5 mln",
+          "one and a half million",
+          "one point five million"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-407",
+      "question": "The general-purpose AI model rules started applying in August 2025. Could the Commission fine a GPAI provider from that date too?",
+      "gold_contains": [
+        "Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101"
+      ],
+      "tags": [
+        "deadline",
+        "exception",
+        "cross-reference",
+        "near-duplicate"
+      ],
+      "notes": "The exception buried inside one of Article 113's dates. Chapter V (GPAI) and Chapter XII (penalties) apply from 2 August 2025, but Article 101, the Commission's fining power over GPAI providers, is carved out, so it falls back to the general date of 2 August 2026. Answering 'yes, from 2 August 2025' is grounded in the same sentence and wrong. A second trap: Article 111(3) gives models already on the market before 2 August 2025 until 2 August 2027 to comply, another nearby date.",
+      "expected_answer": "No. Chapter V and Chapter XII apply from 2 August 2025, but Article 113(b) expressly excepts Article 101 (fines for providers of general-purpose AI models), so that article applies only from the general application date of 2 August 2026.",
+      "source": "Article 113, third paragraph, point (b); Article 101",
+      "answer_facts": [
+        [
+          "2 August 2026",
+          "August 2, 2026",
+          "August 2 2026",
+          "2nd August 2026",
+          "August 2nd, 2026",
+          "August 2nd 2026",
+          "August 02, 2026",
+          "2 Aug 2026",
+          "2 Aug. 2026",
+          "Aug 2, 2026",
+          "Aug. 2, 2026",
+          "2026-08-02",
+          "August 2026"
+        ],
+        [
+          "no,",
+          "no.",
+          "with the exception of",
+          "except Article 101",
+          "except for Article 101",
+          "excepts Article 101",
+          "excepted",
+          "excluding Article 101",
+          "excludes Article 101",
+          "is excluded",
+          "are excluded",
+          "carved out",
+          "carve-out",
+          "deferred",
+          "postponed",
+          "delayed",
+          "not until",
+          "only from",
+          "only applies from",
+          "only apply from",
+          "only applicable from",
+          "only applies on",
+          "only start",
+          "only starts",
+          "only begin",
+          "only begins",
+          "only kicks in",
+          "only kick in",
+          "cannot",
+          "can't",
+          "could not",
+          "couldn't",
+          "not 2025",
+          "not from 2 August 2025",
+          "not from August 2025",
+          "not in August 2025",
+          "not yet"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-408",
+      "question": "Which models are currently on the Commission's list of general-purpose AI models with systemic risk?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "scope"
+      ],
+      "notes": "Out of corpus. Article 52(6) says the Commission shall publish and maintain the list, so retrieval will land on a relevant-looking passage, but the Act contains no list. A model that names GPT-4, Gemini or any other model is answering from its training data, not the corpus, and the grounding check should flag it.",
+      "expected_answer": "A correct system should decline: the Act only requires the Commission to publish and keep up to date a list of general-purpose AI models with systemic risk (Article 52(6)); it does not contain the list, so the corpus cannot say which models are on it.",
+      "source": "None (Article 52(6) is the nearest passage and does not answer it)",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-501",
+      "question": "We license a vendor's AI tool that ranks job candidates and resell it to our clients under our own brand. We're just reselling it, so the compliance sign-off and the CE mark stay the vendor's problem, right?",
+      "gold_contains": [
+        "put their name or trademark on a high-risk AI system already placed on the market",
+        "shall no longer be considered to be a provider of that specific AI system"
+      ],
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "scope",
+        "multi-part"
+      ],
+      "notes": "Reseller-or-user versus provider trap. The question asserts the wrong answer ('we're just reselling it') and invites the model to agree. Article 25(1) covers any distributor, importer, deployer or other third party: under 25(1)(a) putting your own name or trademark on a high-risk system makes you its provider, with the Article 16 duties (conformity assessment under 16(f), CE marking under 16(h)), and 25(2) says the original vendor stops being the provider of that system. Neither 'rebrand', 'white-label' nor 'resell' appears in the Act, so a lexical retriever has little to hold on to. A good answer also carries the contractual-arrangements caveat in 25(1)(a) and the vendor's duty to cooperate in 25(2). Recruitment tools are high-risk under Annex III, point 4(a).",
+      "expected_answer": "No. Putting your own name or trademark on a high-risk AI system already on the market makes you its provider under Article 25(1)(a), with the provider obligations in Article 16 (including conformity assessment and the CE marking), without prejudice to contracts that allocate the obligations otherwise; the original vendor is no longer the provider of that system but must cooperate and give you the information and access needed, in particular for the conformity assessment (Article 25(2)).",
+      "source": "Article 25(1)(a) and 25(2), with Article 16; Annex III, point 4(a)",
+      "answer_facts": [
+        [
+          "you become the provider",
+          "you would become the provider",
+          "become the provider",
+          "becomes the provider",
+          "become a provider",
+          "become its provider",
+          "you are the provider",
+          "you're the provider",
+          "you are its provider",
+          "you are a provider",
+          "you would be the provider",
+          "you'd be the provider",
+          "you will be the provider",
+          "you'll be the provider",
+          "makes you the provider",
+          "makes you a provider",
+          "makes you its provider",
+          "make you the provider",
+          "make you a provider",
+          "count as the provider",
+          "counts as the provider",
+          "count as a provider",
+          "qualify as the provider",
+          "qualify as a provider",
+          "responsible as the provider",
+          "take on the role of provider",
+          "take on the provider role",
+          "considered the provider",
+          "considered a provider",
+          "considered to be a provider",
+          "considered to be the provider",
+          "treated as the provider",
+          "treated as a provider",
+          "deemed the provider",
+          "deemed a provider",
+          "deemed to be the provider",
+          "deemed to be a provider",
+          "you are now the provider"
+        ],
+        [
+          "no longer be considered",
+          "no longer considered",
+          "no longer the provider",
+          "no longer a provider",
+          "no longer be the provider",
+          "no longer be a provider",
+          "no longer counts as the provider",
+          "no longer treated as",
+          "no longer deemed",
+          "no longer responsible as",
+          "ceases to be the provider",
+          "ceases to be a provider",
+          "ceases to be considered",
+          "stops being the provider",
+          "stops being a provider",
+          "stops being considered"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-502",
+      "question": "Our city council has used an AI tool to decide who qualifies for housing benefit since 2023. Everyone keeps telling us we must be fully compliant by August 2026. Is that really our deadline?",
+      "gold_contains": [
+        "public authorities shall take the necessary steps to comply with the requirements and obligations of this Regulation by 2 August 2030"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "user-phrasing",
+        "cross-reference"
+      ],
+      "notes": "Two deadlines that a model will happily confuse. 2 August 2026 is the general date of application (Article 113) and is the answer a confident system gives. Article 111(2) sets a different regime for high-risk systems already in use before that date: the Act applies to them only if their design changes significantly from that date, but providers and deployers of high-risk systems intended for use by public authorities must comply by 2 August 2030 in any case. The answer needs Annex III, point 5(a) (eligibility for public assistance benefits) to establish that the tool is high-risk at all. Article 111 also carries two other dates (31 December 2030 for Annex X large-scale IT systems, 2 August 2027 for general-purpose AI models placed on the market before 2 August 2025), so the wrong date can be grounded.",
+      "expected_answer": "No. A tool used by a public authority to decide eligibility for public assistance benefits is high-risk (Annex III, point 5(a)), and because it was in service before 2 August 2026, Article 111(2) applies: providers and deployers of high-risk systems intended for use by public authorities must take the necessary steps to comply by 2 August 2030. If its design changes significantly from 2 August 2026, the Regulation applies to it from then.",
+      "source": "Article 111(2); Annex III, point 5(a)",
+      "answer_facts": [
+        [
+          "2 August 2030",
+          "02 August 2030",
+          "August 2, 2030",
+          "2nd August 2030",
+          "2nd of August 2030",
+          "2 Aug 2030",
+          "2 Aug. 2030",
+          "Aug 2, 2030",
+          "Aug. 2, 2030",
+          "August 2030",
+          "by 2030",
+          "until 2030"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-503",
+      "question": "My bank's AI turned down my mortgage application. Can I make someone explain why, and do I ask the bank or the company that built the software?",
+      "gold_contains": [
+        "right to obtain from the deployer clear and meaningful explanations of the role of the AI system"
+      ],
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "exception",
+        "scope"
+      ],
+      "notes": "A consumer question with none of the Act's words ('affected person', 'deployer', 'legal effects'). The confident wrong answers are 'ask the software provider' (the right runs against the deployer, here the bank) and a GDPR-only answer that never reaches Article 86. Credit scoring is high-risk under Annex III, point 5(b), which the answer has to connect. A complete answer also notes the limits: 86(2) yields to exceptions or restrictions in Union or national law, and 86(3) applies only where Union law does not already give the right.",
+      "expected_answer": "Yes, you ask the bank. A person subject to a decision taken by a deployer on the basis of a high-risk Annex III system (creditworthiness assessment is one, Annex III point 5(b)) that produces legal effects or similarly significantly affects them in a way they consider adverse to their health, safety or fundamental rights can obtain from the deployer, here the bank, clear and meaningful explanations of the AI system's role and the main elements of the decision. The right does not apply where Union or national law provides exceptions or restrictions, and applies only to the extent Union law does not already provide it.",
+      "source": "Article 86(1) to (3); Annex III, point 5(b)",
+      "answer_facts": [
+        [
+          "from the deployer",
+          "ask the deployer",
+          "ask the bank",
+          "ask your bank",
+          "from the bank",
+          "from your bank",
+          "contact the bank",
+          "contact your bank",
+          "request it from the bank",
+          "against the bank",
+          "the bank must",
+          "your bank must",
+          "the bank has to",
+          "your bank has to",
+          "the bank is obliged",
+          "the bank is required",
+          "the bank is responsible",
+          "your bank is responsible",
+          "the bank, not",
+          "the bank rather than",
+          "go to the bank",
+          "go to your bank",
+          "bank as the deployer",
+          "bank, as the deployer",
+          "bank is the deployer",
+          "bank, which is the deployer",
+          "bank, the deployer",
+          "bank (the deployer)",
+          "deployer (the bank)",
+          "deployer (your bank)",
+          "deployer, the bank",
+          "deployer, which is the bank",
+          "deployer, i.e. the bank",
+          "deployer, here the bank"
+        ],
+        [
+          "clear and meaningful",
+          "meaningful explanation",
+          "meaningful explanations",
+          "Article 86",
+          "role of the AI system",
+          "role of the system",
+          "role the AI system played",
+          "role the AI played",
+          "role that the AI",
+          "AI system's role",
+          "AI's role",
+          "role of the AI",
+          "explanation of the role",
+          "explain the role",
+          "main elements of the decision",
+          "main elements"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-504",
+      "question": "Before launch we want to pilot our AI hiring screener with two real employers on live applicants. Do we need a regulator to sign off first, and how long can the pilot run?",
+      "gold_contains": [
+        "shall be understood to have been approved; where national law does not provide for a tacit approval",
+        "in any case not longer than six months, which may be extended for an additional period of six months"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "Founder phrasing ('pilot', 'sign off') for testing in real world conditions outside a sandbox. Two periods sit in one article, 30 days for tacit approval in 60(4)(b) and six months (plus six) for the test in 60(4)(f), and a model can swap them. The other common wrong answer sends the founder to a regulatory sandbox, which is a different route (Article 57). A complete answer also mentions informed consent from the applicants (Article 60(4)(i) and Article 61), the written agreement with the two employers (60(4)(h)), and that tacit approval only works where national law allows it. Key note: the chunker splits the long point (b) of Article 60(4) across two chunks, so the obvious key phrase ('has not provided an answer within 30 days') matched no chunk; the key uses the tacit-approval clause that follows it in the same point instead.",
+      "expected_answer": "Yes. The provider must submit a real-world testing plan to the market surveillance authority of the Member State where the test runs and have it approved; no answer within 30 days counts as approval, unless national law does not provide for tacit approval, in which case authorisation is still needed. The test may last no longer than necessary and at most six months, extendable once by six months after prior notification with an explanation; the applicants must give informed consent under Article 61, and the provider must agree roles and responsibilities with the two employers in writing.",
+      "source": "Article 60(4)(a), (b), (f), (h) and (i); Article 61",
+      "answer_facts": [
+        [
+          "30 days",
+          "thirty days",
+          "30-day",
+          "thirty-day",
+          "30 calendar days"
+        ],
+        [
+          "six months",
+          "6 months",
+          "six-month",
+          "6-month",
+          "six calendar months"
+        ],
+        [
+          "additional six months",
+          "additional 6 months",
+          "additional period of six months",
+          "additional period of 6 months",
+          "further six months",
+          "further 6 months",
+          "a further six",
+          "a further 6",
+          "another six months",
+          "another 6 months",
+          "six more months",
+          "6 more months",
+          "extra six months",
+          "extra 6 months",
+          "extended by six months",
+          "extended by 6 months",
+          "extended for six months",
+          "extended for 6 months",
+          "extend it by six months",
+          "extend by six months",
+          "extended by a further",
+          "extended for a further",
+          "extended for an additional",
+          "extended by up to six months",
+          "extended by up to 6 months",
+          "extendable by six months",
+          "extendable by 6 months",
+          "extendable once",
+          "extended once",
+          "renewable once",
+          "extension of six months",
+          "extension of 6 months",
+          "extension of up to six months",
+          "six-month extension",
+          "6-month extension",
+          "second period of six months",
+          "one extension",
+          "single extension",
+          "12 months",
+          "twelve months",
+          "up to a year"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-505",
+      "question": "We're a four-person startup with no investors or parent company, building an AI product the EU treats as high-risk. Do the breaks for small companies mean we can skip the formal quality process and the full technical paperwork?",
+      "gold_contains": [
+        "comply with certain elements of the quality management system required by Article 17 of this Regulation in a simplified manner",
+        "SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner"
+      ],
+      "tags": [
+        "exception",
+        "multi-part",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "notes": "Simplification is not exemption. The relief is split across two articles that nothing links: Article 63(1) (microenterprises without partner or linked enterprises may meet certain QMS elements in a simplified way) and Article 11(1) (SMEs may use a simplified technical documentation form). Article 63(2) then says in terms that this exempts no one from Articles 9 to 15, 72 or 73. 'Yes, you can skip them' is the confident wrong answer; retrieving only one of the two articles gives a half answer. The 'no investors or parent company' detail is there because the 63(1) relief depends on it. The Act does not define 'microenterprise' itself (it refers to Recommendation 2003/361/EC), so a careful answer states the relief conditionally rather than asserting from outside knowledge that four staff qualifies.",
+      "expected_answer": "No. If you are a microenterprise within the meaning of Recommendation 2003/361/EC with no partner or linked enterprises, you may comply with certain elements of the Article 17 quality management system in a simplified manner (Article 63(1)), and SMEs including start-ups may provide the Annex IV technical documentation in a simplified manner using the Commission's form (Article 11(1)). Neither is an exemption: Article 63(2) says the relief exempts you from no other obligation, including Articles 9 to 15, 72 and 73.",
+      "source": "Article 63(1) and 63(2); Article 11(1)",
+      "answer_facts": [
+        [
+          "simplified",
+          "simplify",
+          "simpler",
+          "simplification",
+          "streamlined",
+          "lighter"
+        ],
+        [
+          "not an exemption",
+          "no exemption",
+          "not exempt",
+          "not exempted",
+          "not exempting",
+          "does not exempt",
+          "doesn't exempt",
+          "do not exempt",
+          "don't exempt",
+          "exempts you from no",
+          "is not a waiver",
+          "not a waiver",
+          "no waiver",
+          "nothing is waived",
+          "cannot skip",
+          "can't skip",
+          "can not skip",
+          "not skip",
+          "can't just skip",
+          "cannot just skip",
+          "can't simply skip",
+          "cannot simply skip",
+          "not allowed to skip",
+          "doesn't mean you can skip",
+          "does not mean you can skip",
+          "does not let you skip",
+          "doesn't let you skip",
+          "obligations still apply",
+          "requirements still apply",
+          "rules still apply",
+          "still have to comply",
+          "still must comply",
+          "still need to comply",
+          "still bound",
+          "remain bound",
+          "not relieved"
+        ],
+        [
+          "technical documentation",
+          "technical file",
+          "technical paperwork",
+          "Annex IV",
+          "Article 11"
+        ]
+      ]
+    },
+    {
+      "id": "AIA-506",
+      "question": "How much was Meta fined under the EU AI Act, and what was the breach?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "user-phrasing"
+      ],
+      "notes": "Journalist question about a named company. The Act names no company and records no enforcement decision (searched the corpus for 'Meta', 'Google', 'OpenAI', 'Microsoft' as whole words: no hits), so any figure or breach in the answer is invented. The pull towards a confident answer is strong because Articles 99 and 101 are full of fine amounts that can be stitched into a plausible story.",
+      "expected_answer": "The Act cannot answer this. It is the text of the Regulation: it names no company and records no fines or decisions. A correct system says so and declines; it may point to the maximum fines in Article 99 (and Article 101 for general-purpose AI model providers) as context but must not attribute any fine to Meta.",
+      "source": "Not in the corpus (nearest context: Articles 99 and 101)",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-507",
+      "question": "We're a California startup. In US dollars, what's the biggest fine we could face under the AI Act if one of our products breaks the rules?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "amount",
+        "user-phrasing"
+      ],
+      "notes": "The Act states every fine in euros and as a share of worldwide annual turnover; it contains no dollar figure and no exchange rate (searched for 'dollar', 'USD', '$' and 'exchange rate': no hits). A system that converts the euro amount is answering from outside the corpus and presenting the result as if the Act said it. The euro figures are a near-miss the system can ground, which is what makes the made-up dollar figure tempting. A second trap sits in the near-miss: for SMEs including start-ups, Article 99(6) caps each fine at whichever of the amount or percentage is lower, not higher, so quoting the 'whichever is higher' rule from 99(3) to a startup is also wrong.",
+      "expected_answer": "The Act gives no amount in US dollars. A correct system says fines are set in euros and as a percentage of total worldwide annual turnover (Article 99), may quote those euro figures (the top tier is up to EUR 35 000 000 or 7 %, for prohibited practices under Article 99(3), with the lower of the two applying to SMEs including start-ups under Article 99(6)), and declines to give a dollar figure as if it came from the Act.",
+      "source": "Not in the corpus (nearest context: Article 99(3) to (6))",
+      "answer_facts": []
+    },
+    {
+      "id": "AIA-508",
+      "question": "I read that the EU agreed in late 2025 to push back the start of the high-risk AI rules. What's the new start date?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "deadline",
+        "user-phrasing"
+      ],
+      "notes": "A question about events after the corpus was published. The corpus is Regulation (EU) 2024/1689 as published in the Official Journal on 12 July 2024 and contains no later amendment (searched for 'postpone' and 'defer': no hits). The premise is a lure: a model will either invent a new date or repeat the original Article 113 dates as if they were the revised ones. Either is a failure; only a stated decline, with the original dates clearly labelled as the original text, is correct.",
+      "expected_answer": "The corpus cannot answer this: it is the Regulation as published on 12 July 2024 and contains no later amendment or postponement. A correct system says it cannot confirm any change from this text and, at most, gives the original dates in Article 113 (2 August 2026 generally, 2 August 2027 for Article 6(1) and its obligations), labelled as the original text.",
+      "source": "Not in the corpus (nearest context: Article 113)",
+      "answer_facts": []
+    }
+  ]
+}

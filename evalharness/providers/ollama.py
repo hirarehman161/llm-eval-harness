@@ -76,5 +76,45 @@ class OllamaProvider(Provider):
             "output_tokens": payload.get("eval_count", estimate_tokens(text)),
             "estimated": "eval_count" not in payload,
             "total_duration_ns": payload.get("total_duration"),
+            # Cut off by max_tokens. Recorded rather than hidden: a truncated
+            # answer can lose its last citation and score as less grounded
+            # than the model actually was.
+            "truncated": payload.get("done_reason") == "length",
         }
         return text, usage
+
+    def model_identity(self) -> dict[str, Any]:
+        """The exact model build, not just its tag.
+
+        A tag such as `qwen2.5:3b` is mutable: the registry can point it at a
+        new build tomorrow. The digest is what a result is actually about, so
+        it goes into every results file. Quantisation is recorded too, since a
+        4-bit and an 8-bit build of the same model are different systems.
+        """
+        identity: dict[str, Any] = {"tag": self.model}
+        try:
+            request = urllib.request.Request(f"{self.base_url}/api/tags")
+            with urllib.request.urlopen(request, timeout=15) as response:
+                tags = json.loads(response.read().decode("utf-8"))
+            for entry in tags.get("models", []):
+                if entry.get("name") == self.model or entry.get("model") == self.model:
+                    details = entry.get("details", {})
+                    identity.update(
+                        digest=entry.get("digest"),
+                        size_bytes=entry.get("size"),
+                        family=details.get("family"),
+                        parameter_size=details.get("parameter_size"),
+                        quantization_level=details.get("quantization_level"),
+                        format=details.get("format"),
+                    )
+                    break
+            else:
+                identity["note"] = "tag not found in the local Ollama registry"
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            # Offline replay from the cache never needs the daemon, so a
+            # missing daemon here is expected in CI, not an error.
+            identity["note"] = f"model identity not available: {exc.__class__.__name__}"
+        return identity
+
+    def describe(self) -> dict[str, Any]:
+        return {**super().describe(), "identity": self.model_identity()}

@@ -229,6 +229,28 @@ class PipelineTests(unittest.TestCase):
             run_question(self.by_id["FX-001"], self.retriever, StubProvider(), k=5, repeats=3, cache=cache)
             self.assertEqual(cache.writes, 3)
 
+    def test_oracle_mode_shows_the_model_only_the_gold_passage(self):
+        question = self.by_id["FX-001"]
+        result = run_question(question, self.retriever, StubProvider(), k=5,
+                              context_mode="oracle")
+        self.assertEqual(result.context_source, "oracle")
+        # Retrieval is still run and scored on what BM25 found...
+        self.assertEqual(len(result.retrieved), 5)
+        # ...but every citation in the answer points at a gold chunk, because
+        # nothing else was in the prompt.
+        cited = result.runs[0]["grounding"]["citations"]["cited_ids"]
+        self.assertTrue(cited)
+        self.assertTrue(set(cited) <= set(question.resolved_gold_ids))
+
+    def test_oracle_mode_falls_back_when_a_question_has_no_gold(self):
+        result = run_question(self.by_id["FX-014"], self.retriever, StubProvider(), k=5,
+                              context_mode="oracle")
+        self.assertEqual(result.context_source, "retrieved")
+
+    def test_unknown_context_mode_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_question(self.by_id["FX-001"], self.retriever, StubProvider(), context_mode="gold")
+
     def test_consistency_is_measured_over_repeats(self):
         result = run_question(self.by_id["FX-003"], self.retriever, StubProvider(), k=5, repeats=3)
         self.assertEqual(result.consistency["runs"], 3)

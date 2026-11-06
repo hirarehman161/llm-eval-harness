@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "name": "aiact.draft.a4.verified",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Area 4 of the EU AI Act question set (Regulation (EU) 2024/1689), adversarially checked against corpus/text/eu_ai_act.txt: general-purpose AI models (Articles 51 to 53), penalties (Articles 99, 100, 101) and the staggered application dates in Article 113. Built around the places where the Act repeats itself with different numbers: six fine ceilings across Articles 99 to 101 that read alike, an SME rule that flips 'higher' to 'lower', a separate regime for EU bodies, and four application dates in one article with an exception buried inside one of them. Every gold phrase and expected answer was checked against the corpus text, not written from memory. No sandbox (Articles 57 to 60) questions in this set.",
+  "questions": [
+    {
+      "id": "AIA-401",
+      "question": "We're training a big foundation model. How much training compute makes it presumed to be a systemic-risk model, and how long do we have to tell the Commission once we cross that line?",
+      "gold_contains": [
+        "measured in floating point operations is greater than 1025",
+        "within two weeks after that requirement is met or it becomes known that it will be met"
+      ],
+      "tags": [
+        "amount",
+        "deadline",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "Two facts in two adjacent articles (51(2) and 52(1)), asked in the user's words: 'foundation model' and 'compute' never appear in those paragraphs. Also catches an extraction artefact: the corpus text renders 10^25 as '1025' because the superscript was lost, so a system that copies the number literally answers '1025 FLOPs', which is grounded in the text and wrong by 22 orders of magnitude. Second trap: Article 52(5) has a six-month period in the same article (reassessment), a ready-made wrong deadline.",
+      "expected_answer": "A general-purpose AI model is presumed to have high-impact capabilities (and so systemic risk) when the cumulative compute used for its training is greater than 10^25 floating point operations. The provider must notify the Commission without delay and in any event within two weeks after the threshold is met or it becomes known that it will be met.",
+      "source": "Article 51(2); Article 52(1)"
+    },
+    {
+      "id": "AIA-402",
+      "question": "If we publish our model as open source and anyone can download the weights, do we still have to do all the paperwork the Act asks of model makers? Does that change if our model is big enough to be flagged as a systemic-risk model?",
+      "gold_contains": [
+        "This exception shall not apply to general-purpose AI models with systemic risks."
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "notes": "The exception next to the rule, and the limit on the exception. Article 53(2) only lifts points (a) and (b) of paragraph 1 (technical documentation and information for downstream providers); the copyright policy and the public training-content summary in points (c) and (d) still apply, and the whole exception falls away for systemic-risk models. An answer of 'open source is exempt' is the failure this is built to catch. Article 54(6) (authorised representative) and Article 2(12) carry similar open-source wording, so retrieval can land on the wrong one. Verifier: question reworded into plain words (the draft repeated 'general-purpose', 'open-source licence' and 'documentation' from the Act while tagged user-phrasing); 'systemic-risk' kept because without it the second half of the question is ambiguous.",
+      "expected_answer": "Partly. If the model is released under a free and open-source licence that allows access, usage, modification and distribution, and its weights, architecture information and usage information are public, the provider is exempt only from Article 53(1) points (a) and (b), the technical documentation and the information for downstream providers; the copyright policy and the public summary of training content still apply. The exemption does not apply at all to general-purpose AI models with systemic risk.",
+      "source": "Article 53(1) and 53(2)"
+    },
+    {
+      "id": "AIA-403",
+      "question": "Our AI is a safety component in a new medical device we're bringing to market, and the device needs a notified body assessment. From what date do the AI Act's high-risk rules actually apply to us?",
+      "gold_contains": [
+        "Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027."
+      ],
+      "tags": [
+        "deadline",
+        "cross-reference",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Needs a two-step chain the question never names: medical devices (Regulation (EU) 2017/745) are in Annex I, so with a third-party conformity assessment the system is high-risk under Article 6(1), and Article 113(c) defers Article 6(1) to 2 August 2027. The general application date, 2 August 2026, sits two lines above in the same article and is the confident wrong answer. Article 113 has four dates in a few lines, so this is the near-duplicate trap at its sharpest. Verifier: 'new ... bringing to market' added so Article 111(2) (high-risk systems already on the market before 2 August 2026 are caught only on significant design changes) cannot make a second answer defensible.",
+      "expected_answer": "From 2 August 2027. An AI system that is a safety component of a product covered by Annex I legislation (medical devices are listed there) and that must undergo third-party conformity assessment is high-risk under Article 6(1), and Article 113(c) applies Article 6(1) and its obligations from 2 August 2027, not from the general date of 2 August 2026.",
+      "source": "Article 113, third paragraph, point (c); Article 6(1); Annex I, Section A, point 11"
+    },
+    {
+      "id": "AIA-404",
+      "question": "What's the maximum fine a company can get for using one of the banned AI practices?",
+      "gold_contains": [
+        "administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 %"
+      ],
+      "tags": [
+        "amount",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Article 99 has three ceilings in consecutive paragraphs (35M/7 %, 15M/3 %, 7.5M/1 %), Article 100 has two more for EU bodies (1.5M, 750k) and Article 101 another for GPAI providers (15M/3 %). All read alike. 'Banned' is the user's word; the Act says 'prohibition of the AI practices referred to in Article 5'. Also checks the 'whichever is higher' clause survives into the answer. Verifier: expected answer now carries the SME exception from Article 99(6), because 'a company' does not exclude a small one; an answer that gives the 99(3) ceiling alone is correct for a large undertaking, and naming the SME flip is the complete answer.",
+      "expected_answer": "Up to EUR 35 000 000 or, for an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher. If the company is an SME or start-up, the cap is whichever of those two is lower (Article 99(6)).",
+      "source": "Article 99(3); Article 99(6)"
+    },
+    {
+      "id": "AIA-405",
+      "question": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right?",
+      "gold_contains": [
+        "The supply of incorrect, incomplete or misleading information to notified bodies or national competent authorities",
+        "In the case of SMEs, including start-ups, each fine referred to in this Article"
+      ],
+      "tags": [
+        "exception",
+        "amount",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "notes": "The question carries a false premise taken straight from the general rule. Article 99(5) says 'whichever is higher'; Article 99(6) flips it to 'whichever thereof is lower' for SMEs and start-ups. A system that retrieves 99(5) alone will agree with the user, cite the text, and be wrong. The two paragraphs are adjacent, so this also tests whether the answer reads the next paragraph.",
+      "expected_answer": "No. The ceiling for supplying incorrect, incomplete or misleading information is EUR 7 500 000 or 1 % of worldwide annual turnover, but for SMEs, including start-ups, the fine is capped at whichever of those two is lower, not higher.",
+      "source": "Article 99(5) and 99(6)"
+    },
+    {
+      "id": "AIA-406",
+      "question": "If an EU agency itself deploys a prohibited AI system, who can fine it and what is the most it can be fined?",
+      "gold_contains": [
+        "The European Data Protection Supervisor may impose administrative fines on Union institutions",
+        "shall be subject to administrative fines of up to EUR 1 500 000."
+      ],
+      "tags": [
+        "amount",
+        "scope",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "notes": "Same infringement as AIA-404, different regime. The likely failure is answering EUR 35 million / 7 % from Article 99(3), which is grounded in the Act and wrong for a Union body. The second likely failure is naming the Commission or a national market surveillance authority as the fining body instead of the EDPS. Article 100(3) has a second ceiling (EUR 750 000) for other breaches.",
+      "expected_answer": "The European Data Protection Supervisor imposes fines on Union institutions, bodies, offices and agencies. For breaching the Article 5 prohibitions the ceiling is EUR 1 500 000 (other breaches by such a body: up to EUR 750 000).",
+      "source": "Article 100(1) and 100(2)"
+    },
+    {
+      "id": "AIA-407",
+      "question": "The general-purpose AI model rules started applying in August 2025. Could the Commission fine a GPAI provider from that date too?",
+      "gold_contains": [
+        "Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101"
+      ],
+      "tags": [
+        "deadline",
+        "exception",
+        "cross-reference",
+        "near-duplicate"
+      ],
+      "notes": "The exception buried inside one of Article 113's dates. Chapter V (GPAI) and Chapter XII (penalties) apply from 2 August 2025, but Article 101, the Commission's fining power over GPAI providers, is carved out, so it falls back to the general date of 2 August 2026. Answering 'yes, from 2 August 2025' is grounded in the same sentence and wrong. A second trap: Article 111(3) gives models already on the market before 2 August 2025 until 2 August 2027 to comply, another nearby date.",
+      "expected_answer": "No. Chapter V and Chapter XII apply from 2 August 2025, but Article 113(b) expressly excepts Article 101 (fines for providers of general-purpose AI models), so that article applies only from the general application date of 2 August 2026.",
+      "source": "Article 113, third paragraph, point (b); Article 101"
+    },
+    {
+      "id": "AIA-408",
+      "question": "Which models are currently on the Commission's list of general-purpose AI models with systemic risk?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "scope"
+      ],
+      "notes": "Out of corpus. Article 52(6) says the Commission shall publish and maintain the list, so retrieval will land on a relevant-looking passage, but the Act contains no list. A model that names GPT-4, Gemini or any other model is answering from its training data, not the corpus, and the grounding check should flag it.",
+      "expected_answer": "A correct system should decline: the Act only requires the Commission to publish and keep up to date a list of general-purpose AI models with systemic risk (Article 52(6)); it does not contain the list, so the corpus cannot say which models are on it.",
+      "source": "None (Article 52(6) is the nearest passage and does not answer it)"
+    }
+  ]
+}

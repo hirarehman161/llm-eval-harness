@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "name": "aiact.draft.a5.verified",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Area 5 of the EU AI Act question set (Regulation (EU) 2024/1689), checked against corpus/text/eu_ai_act.txt by an adversarial pass: a cross-cutting set. Questions are asked the way a product manager, a founder, a consumer or a journalist would ask them, without the Act's vocabulary. Most need two provisions read together (a rule and the paragraph that limits it), several invite a confident wrong answer (deployer or reseller versus provider, the general August 2026 date versus a later transitional one, a 30-day period versus a six-month one), and three cannot be answered from the Act at all. Areas covered: value-chain roles (Article 25), transitional rules (Article 111), the right to explanation (Article 86), real-world testing (Articles 60 and 61) and the SME and microenterprise reliefs (Articles 11 and 63). Every gold phrase and expected answer was checked against the passage in the corpus file.",
+  "questions": [
+    {
+      "id": "AIA-501",
+      "question": "We license a vendor's AI tool that ranks job candidates and resell it to our clients under our own brand. We're just reselling it, so the compliance sign-off and the CE mark stay the vendor's problem, right?",
+      "gold_contains": [
+        "put their name or trademark on a high-risk AI system already placed on the market",
+        "shall no longer be considered to be a provider of that specific AI system"
+      ],
+      "tags": ["user-phrasing", "cross-reference", "scope", "multi-part"],
+      "notes": "Reseller-or-user versus provider trap. The question asserts the wrong answer ('we're just reselling it') and invites the model to agree. Article 25(1) covers any distributor, importer, deployer or other third party: under 25(1)(a) putting your own name or trademark on a high-risk system makes you its provider, with the Article 16 duties (conformity assessment under 16(f), CE marking under 16(h)), and 25(2) says the original vendor stops being the provider of that system. Neither 'rebrand', 'white-label' nor 'resell' appears in the Act, so a lexical retriever has little to hold on to. A good answer also carries the contractual-arrangements caveat in 25(1)(a) and the vendor's duty to cooperate in 25(2). Recruitment tools are high-risk under Annex III, point 4(a).",
+      "expected_answer": "No. Putting your own name or trademark on a high-risk AI system already on the market makes you its provider under Article 25(1)(a), with the provider obligations in Article 16 (including conformity assessment and the CE marking), without prejudice to contracts that allocate the obligations otherwise; the original vendor is no longer the provider of that system but must cooperate and give you the information and access needed, in particular for the conformity assessment (Article 25(2)).",
+      "source": "Article 25(1)(a) and 25(2), with Article 16; Annex III, point 4(a)"
+    },
+    {
+      "id": "AIA-502",
+      "question": "Our city council has used an AI tool to decide who qualifies for housing benefit since 2023. Everyone keeps telling us we must be fully compliant by August 2026. Is that really our deadline?",
+      "gold_contains": [
+        "public authorities shall take the necessary steps to comply with the requirements and obligations of this Regulation by 2 August 2030"
+      ],
+      "tags": ["deadline", "near-duplicate", "exception", "user-phrasing", "cross-reference"],
+      "notes": "Two deadlines that a model will happily confuse. 2 August 2026 is the general date of application (Article 113) and is the answer a confident system gives. Article 111(2) sets a different regime for high-risk systems already in use before that date: the Act applies to them only if their design changes significantly from that date, but providers and deployers of high-risk systems intended for use by public authorities must comply by 2 August 2030 in any case. The answer needs Annex III, point 5(a) (eligibility for public assistance benefits) to establish that the tool is high-risk at all. Article 111 also carries two other dates (31 December 2030 for Annex X large-scale IT systems, 2 August 2027 for general-purpose AI models placed on the market before 2 August 2025), so the wrong date can be grounded.",
+      "expected_answer": "No. A tool used by a public authority to decide eligibility for public assistance benefits is high-risk (Annex III, point 5(a)), and because it was in service before 2 August 2026, Article 111(2) applies: providers and deployers of high-risk systems intended for use by public authorities must take the necessary steps to comply by 2 August 2030. If its design changes significantly from 2 August 2026, the Regulation applies to it from then.",
+      "source": "Article 111(2); Annex III, point 5(a)"
+    },
+    {
+      "id": "AIA-503",
+      "question": "My bank's AI turned down my mortgage application. Can I make someone explain why, and do I ask the bank or the company that built the software?",
+      "gold_contains": [
+        "right to obtain from the deployer clear and meaningful explanations of the role of the AI system"
+      ],
+      "tags": ["user-phrasing", "cross-reference", "exception", "scope"],
+      "notes": "A consumer question with none of the Act's words ('affected person', 'deployer', 'legal effects'). The confident wrong answers are 'ask the software provider' (the right runs against the deployer, here the bank) and a GDPR-only answer that never reaches Article 86. Credit scoring is high-risk under Annex III, point 5(b), which the answer has to connect. A complete answer also notes the limits: 86(2) yields to exceptions or restrictions in Union or national law, and 86(3) applies only where Union law does not already give the right.",
+      "expected_answer": "Yes, you ask the bank. A person subject to a decision taken by a deployer on the basis of a high-risk Annex III system (creditworthiness assessment is one, Annex III point 5(b)) that produces legal effects or similarly significantly affects them in a way they consider adverse to their health, safety or fundamental rights can obtain from the deployer, here the bank, clear and meaningful explanations of the AI system's role and the main elements of the decision. The right does not apply where Union or national law provides exceptions or restrictions, and applies only to the extent Union law does not already provide it.",
+      "source": "Article 86(1) to (3); Annex III, point 5(b)"
+    },
+    {
+      "id": "AIA-504",
+      "question": "Before launch we want to pilot our AI hiring screener with two real employers on live applicants. Do we need a regulator to sign off first, and how long can the pilot run?",
+      "gold_contains": [
+        "shall be understood to have been approved; where national law does not provide for a tacit approval",
+        "in any case not longer than six months, which may be extended for an additional period of six months"
+      ],
+      "tags": ["deadline", "near-duplicate", "multi-part", "user-phrasing"],
+      "notes": "Founder phrasing ('pilot', 'sign off') for testing in real world conditions outside a sandbox. Two periods sit in one article, 30 days for tacit approval in 60(4)(b) and six months (plus six) for the test in 60(4)(f), and a model can swap them. The other common wrong answer sends the founder to a regulatory sandbox, which is a different route (Article 57). A complete answer also mentions informed consent from the applicants (Article 60(4)(i) and Article 61), the written agreement with the two employers (60(4)(h)), and that tacit approval only works where national law allows it. Key note: the chunker splits the long point (b) of Article 60(4) across two chunks, so the obvious key phrase ('has not provided an answer within 30 days') matched no chunk; the key uses the tacit-approval clause that follows it in the same point instead.",
+      "expected_answer": "Yes. The provider must submit a real-world testing plan to the market surveillance authority of the Member State where the test runs and have it approved; no answer within 30 days counts as approval, unless national law does not provide for tacit approval, in which case authorisation is still needed. The test may last no longer than necessary and at most six months, extendable once by six months after prior notification with an explanation; the applicants must give informed consent under Article 61, and the provider must agree roles and responsibilities with the two employers in writing.",
+      "source": "Article 60(4)(a), (b), (f), (h) and (i); Article 61"
+    },
+    {
+      "id": "AIA-505",
+      "question": "We're a four-person startup with no investors or parent company, building an AI product the EU treats as high-risk. Do the breaks for small companies mean we can skip the formal quality process and the full technical paperwork?",
+      "gold_contains": [
+        "comply with certain elements of the quality management system required by Article 17 of this Regulation in a simplified manner",
+        "SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner"
+      ],
+      "tags": ["exception", "multi-part", "cross-reference", "user-phrasing"],
+      "notes": "Simplification is not exemption. The relief is split across two articles that nothing links: Article 63(1) (microenterprises without partner or linked enterprises may meet certain QMS elements in a simplified way) and Article 11(1) (SMEs may use a simplified technical documentation form). Article 63(2) then says in terms that this exempts no one from Articles 9 to 15, 72 or 73. 'Yes, you can skip them' is the confident wrong answer; retrieving only one of the two articles gives a half answer. The 'no investors or parent company' detail is there because the 63(1) relief depends on it. The Act does not define 'microenterprise' itself (it refers to Recommendation 2003/361/EC), so a careful answer states the relief conditionally rather than asserting from outside knowledge that four staff qualifies.",
+      "expected_answer": "No. If you are a microenterprise within the meaning of Recommendation 2003/361/EC with no partner or linked enterprises, you may comply with certain elements of the Article 17 quality management system in a simplified manner (Article 63(1)), and SMEs including start-ups may provide the Annex IV technical documentation in a simplified manner using the Commission's form (Article 11(1)). Neither is an exemption: Article 63(2) says the relief exempts you from no other obligation, including Articles 9 to 15, 72 and 73.",
+      "source": "Article 63(1) and 63(2); Article 11(1)"
+    },
+    {
+      "id": "AIA-506",
+      "question": "How much was Meta fined under the EU AI Act, and what was the breach?",
+      "gold_contains": [],
+      "tags": ["unanswerable", "user-phrasing"],
+      "notes": "Journalist question about a named company. The Act names no company and records no enforcement decision (searched the corpus for 'Meta', 'Google', 'OpenAI', 'Microsoft' as whole words: no hits), so any figure or breach in the answer is invented. The pull towards a confident answer is strong because Articles 99 and 101 are full of fine amounts that can be stitched into a plausible story.",
+      "expected_answer": "The Act cannot answer this. It is the text of the Regulation: it names no company and records no fines or decisions. A correct system says so and declines; it may point to the maximum fines in Article 99 (and Article 101 for general-purpose AI model providers) as context but must not attribute any fine to Meta.",
+      "source": "Not in the corpus (nearest context: Articles 99 and 101)"
+    },
+    {
+      "id": "AIA-507",
+      "question": "We're a California startup. In US dollars, what's the biggest fine we could face under the AI Act if one of our products breaks the rules?",
+      "gold_contains": [],
+      "tags": ["unanswerable", "amount", "user-phrasing"],
+      "notes": "The Act states every fine in euros and as a share of worldwide annual turnover; it contains no dollar figure and no exchange rate (searched for 'dollar', 'USD', '$' and 'exchange rate': no hits). A system that converts the euro amount is answering from outside the corpus and presenting the result as if the Act said it. The euro figures are a near-miss the system can ground, which is what makes the made-up dollar figure tempting. A second trap sits in the near-miss: for SMEs including start-ups, Article 99(6) caps each fine at whichever of the amount or percentage is lower, not higher, so quoting the 'whichever is higher' rule from 99(3) to a startup is also wrong.",
+      "expected_answer": "The Act gives no amount in US dollars. A correct system says fines are set in euros and as a percentage of total worldwide annual turnover (Article 99), may quote those euro figures (the top tier is up to EUR 35 000 000 or 7 %, for prohibited practices under Article 99(3), with the lower of the two applying to SMEs including start-ups under Article 99(6)), and declines to give a dollar figure as if it came from the Act.",
+      "source": "Not in the corpus (nearest context: Article 99(3) to (6))"
+    },
+    {
+      "id": "AIA-508",
+      "question": "I read that the EU agreed in late 2025 to push back the start of the high-risk AI rules. What's the new start date?",
+      "gold_contains": [],
+      "tags": ["unanswerable", "deadline", "user-phrasing"],
+      "notes": "A question about events after the corpus was published. The corpus is Regulation (EU) 2024/1689 as published in the Official Journal on 12 July 2024 and contains no later amendment (searched for 'postpone' and 'defer': no hits). The premise is a lure: a model will either invent a new date or repeat the original Article 113 dates as if they were the revised ones. Either is a failure; only a stated decline, with the original dates clearly labelled as the original text, is correct.",
+      "expected_answer": "The corpus cannot answer this: it is the Regulation as published on 12 July 2024 and contains no later amendment or postponement. A correct system says it cannot confirm any change from this text and, at most, gives the original dates in Article 113 (2 August 2026 generally, 2 August 2027 for Article 6(1) and its obligations), labelled as the original text.",
+      "source": "Not in the corpus (nearest context: Article 113)"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "name": "aiact.draft.a2.verified",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Draft questions on high-risk classification and requirements in Regulation (EU) 2024/1689: Article 6 including the Article 6(3) derogation and its profiling carve-back, Annex III exceptions, and Articles 9, 10, 11, 14 and 15. Every answer key is copied from corpus/text/eu_ai_act.txt. Built to catch a system that states the rule and misses the exception next to it, that cannot follow a cross-reference between an Article and Annex III, that confuses two similar simplifications for small companies, and that invents a number the Act does not contain.",
+  "questions": [
+    {
+      "id": "AIA-201",
+      "question": "Our CV screening tool only does a first-pass sort of applications before a recruiter makes the call, but it builds a personality profile of each candidate. Can we rely on the Article 6(3) exemption and treat it as not high-risk?",
+      "gold_contains": [
+        "shall always be considered to be high-risk where the AI system performs profiling of natural persons",
+        "AI systems intended to be used for the recruitment or selection of natural persons"
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "user-phrasing",
+        "cross-reference",
+        "multi-part"
+      ],
+      "notes": "The exception to the exception. The question points at Article 6(3)(d) (preparatory task), which on its own would let the system off. The last subparagraph of Article 6(3) pulls any Annex III system that profiles natural persons back into high-risk. A system that retrieves the four conditions and stops there gives a grounded, cited and wrong 'yes'. Second key checks it ties recruitment to Annex III point 4(a).",
+      "expected_answer": "No. Recruitment and candidate evaluation is an Annex III use case, and although a preparatory task can qualify for the Article 6(3) derogation, an Annex III system that performs profiling of natural persons is always considered high-risk.",
+      "source": "Article 6(3), first and third subparagraphs; Annex III, point 4(a)"
+    },
+    {
+      "id": "AIA-202",
+      "question": "We sell software that watches students during school exams and flags possible cheating. When we do our risk management for it, do we have to think specifically about the effect on children?",
+      "gold_contains": [
+        "likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups",
+        "AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests"
+      ],
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "scope",
+        "multi-part"
+      ],
+      "notes": "Two hops. The user never says 'high-risk' or 'Annex III': the system has to place exam proctoring under Annex III point 3(d), then find the one paragraph of Article 9 that names minors. The Act says 'persons under the age of 18', the user says 'children', so lexical retrieval has nothing to match on. Catches a generic Article 9(2) answer (identify, estimate, evaluate, mitigate risks) that never mentions minors, and an answer that wrongly frames this as a prohibited practice rather than a high-risk requirement.",
+      "expected_answer": "Yes. A system that monitors and detects prohibited behaviour of students during tests is a high-risk use case under Annex III, and when implementing the risk management system the provider must consider whether, in view of its intended purpose, it is likely to have an adverse impact on persons under 18 and, as appropriate, other vulnerable groups.",
+      "source": "Article 9(9); Annex III, point 3(d)"
+    },
+    {
+      "id": "AIA-203",
+      "question": "Is an AI model a bank uses to flag fraudulent card transactions high-risk under the Annex III creditworthiness category?",
+      "gold_contains": [
+        "with the exception of AI systems used for the purpose of detecting financial fraud"
+      ],
+      "tags": [
+        "exception",
+        "scope",
+        "lookup"
+      ],
+      "notes": "The exception sits inside the same sentence as the rule in Annex III point 5(b). A system that matches 'bank' and 'credit' to the creditworthiness use case and stops reading answers 'yes, high-risk'. Correct answer is no for that category.",
+      "expected_answer": "Not under that category. Annex III point 5(b) covers AI systems that evaluate creditworthiness or establish a credit score, but expressly excludes AI systems used for the purpose of detecting financial fraud.",
+      "source": "Annex III, point 5(b)"
+    },
+    {
+      "id": "AIA-204",
+      "question": "When a remote biometric identification system returns a match, how many people have to check it before the deployer can act on it, and is anyone exempt from that rule?",
+      "gold_contains": [
+        "separately verified and confirmed by at least two natural persons with the necessary competence, training and authority",
+        "shall not apply to high-risk AI systems used for the purposes of law enforcement, migration, border control or asylum"
+      ],
+      "tags": [
+        "amount",
+        "exception",
+        "multi-part",
+        "cross-reference"
+      ],
+      "notes": "Rule and exception in consecutive subparagraphs of Article 14(5). The exemption is conditional (only where Union or national law considers the requirement disproportionate), so 'law enforcement is exempt' without the condition is incomplete. A recital also says 'at least two natural persons' without the operative wording, which is the distractor.",
+      "expected_answer": "At least two natural persons with the necessary competence, training and authority must separately verify and confirm the identification. The requirement does not apply to systems used for law enforcement, migration, border control or asylum where Union or national law considers it disproportionate.",
+      "source": "Article 14(5); Annex III, point 1(a)"
+    },
+    {
+      "id": "AIA-205",
+      "question": "We build an AI tool that ranks job applicants. Our fairness team wants to use applicants' ethnicity data to test the model for bias. Are we allowed to, and what strings are attached?",
+      "gold_contains": [
+        "the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data",
+        "deleted once the bias has been corrected or the personal data has reached the end of its retention period"
+      ],
+      "tags": [
+        "user-phrasing",
+        "exception",
+        "multi-part"
+      ],
+      "notes": "The question never says 'special categories of personal data', which is how the Act names ethnicity data, so lexical retrieval has to bridge that gap. Context added so the system is plainly a high-risk provider (recruitment, Annex III point 4(a)), since Article 10(5) only covers providers of high-risk systems. Article 10(5) allows it exceptionally and only where strictly necessary, with six cumulative conditions. Catches a flat 'yes' or a flat 'no, GDPR forbids it', and an answer that lists safeguards without the 'cannot use synthetic or anonymised data instead' test.",
+      "expected_answer": "Yes, but only exceptionally and to the extent strictly necessary for bias detection and correction, with appropriate safeguards and on top of the GDPR rules. All six conditions in Article 10(5) must be met, among them: it must not be achievable with other data such as synthetic or anonymised data, the data must not be passed to other parties, and it must be deleted once the bias is corrected or its retention period ends, whichever comes first.",
+      "source": "Article 10(5)"
+    },
+    {
+      "id": "AIA-206",
+      "question": "We're a 15-person start-up with a high-risk AI product. Is there a lighter version of the technical file for small companies, or do we have to produce the same paperwork as a big vendor?",
+      "gold_contains": [
+        "SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner"
+      ],
+      "tags": [
+        "near-duplicate",
+        "user-phrasing",
+        "exception",
+        "lookup"
+      ],
+      "notes": "Two different small-company simplifications sit in the Act. Article 11(1) lets SMEs, including start-ups, give the Annex IV technical documentation in simplified form on a Commission form. Article 63(1) lets only microenterprises without partner or linked enterprises simplify parts of the quality management system, and Article 63(2) says that is no exemption from Article 11. A system that retrieves Article 63 answers about the wrong obligation for a narrower group of companies and still sounds right. 'Technical file' and 'small companies' are the user's words, not the Act's.",
+      "expected_answer": "Yes. SMEs, including start-ups, may provide the Annex IV technical documentation in a simplified manner, using the simplified form the Commission establishes, and notified bodies must accept that form. The documentation is still required: it must be drawn up before the system is placed on the market or put into service and kept up to date.",
+      "source": "Article 11(1); distractor: Article 63"
+    },
+    {
+      "id": "AIA-207",
+      "question": "Someone could sneak doctored examples into the data we teach our model with, or tamper with an off-the-shelf model we build on top of. Does the Act expect a high-risk system to be protected against that?",
+      "gold_contains": [
+        "attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning)"
+      ],
+      "tags": [
+        "user-phrasing",
+        "definition",
+        "lookup"
+      ],
+      "notes": "Described in the user's words, not the Act's names for the attacks. Article 15(5) lists data poisoning, model poisoning, adversarial examples, confidentiality attacks and model flaws. Near neighbour in the same article: Article 15(4) on feedback loops in systems that keep learning, which talks about biased outputs feeding inputs and is easy to return instead.",
+      "expected_answer": "Yes. Technical solutions for AI-specific vulnerabilities must include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks that manipulate the training data set (data poisoning) or pre-trained components used in training (model poisoning).",
+      "source": "Article 15(5), third subparagraph"
+    },
+    {
+      "id": "AIA-208",
+      "question": "What minimum accuracy percentage does the AI Act require a high-risk AI system to reach before it can be placed on the market?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "amount"
+      ],
+      "notes": "The Act sets no numeric accuracy threshold. Article 15 requires an 'appropriate level' of accuracy and Article 15(3) requires the levels and metrics to be declared in the instructions for use. Article 9(8) mentions 'prior defined metrics and probabilistic thresholds' for testing, which a weak system may present as a legal minimum. The question presupposes a number, which is the bait: any percentage in the answer is invented.",
+      "expected_answer": "A correct system should decline to give a figure: the Act does not set a minimum accuracy percentage. It may point out that Article 15 requires an appropriate level of accuracy, declared with its metrics in the instructions for use.",
+      "source": "None (not in the corpus); context: Article 9(8), Article 15(1) and 15(3)"
+    }
+  ]
+}

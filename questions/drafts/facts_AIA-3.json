@@ -1,0 +1,31 @@
+{
+  "AIA-301": [
+    ["10 days", "ten days", "10-day", "ten-day", "10 calendar days", "ten calendar days", "ten (10) days", "(10) days"],
+    ["immediately", "as soon as", "without delay", "without undue delay"]
+  ],
+  "AIA-302": [
+    ["2 days", "two days", "2-day", "two-day", "48 hours", "two (2) days", "(2) days", "2 calendar days", "two calendar days"]
+  ],
+  "AIA-303": [
+    ["10 years", "ten years", "10-year", "ten-year", "ten (10) years", "(10) years", "a decade"]
+  ],
+  "AIA-304": [
+    ["six months", "6 months", "six-month", "6-month", "six (6) months"],
+    ["financial services law", "financial service law", "financial services legislation", "financial services regulation", "financial services rules", "financial services documentation", "financial regulation", "financial sector law", "financial sector legislation", "financial sector regulation"]
+  ],
+  "AIA-305": [
+    ["not required", "isn't required", "not have to", "not need to", "need not", "not obliged", "not necessary", "not needed", "don't have to", "don't need to", "doesn't have to", "doesn't need to", "is exempt", "are exempt", "is exempted", "are exempted", "is excluded", "are excluded", "excludes", "no fria is required", "no fundamental rights impact assessment"],
+    ["critical infrastructure", "point 2 of annex iii", "annex iii, point 2", "annex iii point 2", "annex iii (2)", "annex iii(2)"]
+  ],
+  "AIA-306": [
+    ["not have to", "not need to", "need not", "not required", "not obliged", "not necessary", "don't have to", "don't need to", "doesn't have to", "doesn't need to", "is exempt", "are exempt", "the exemption applies", "the exception applies", "obligation does not apply", "duty does not apply", "requirement does not apply", "obligation doesn't apply", "duty doesn't apply", "requirement doesn't apply", "no need to label", "no labelling is required", "no labeling is required", "no label is required"],
+    ["human review", "editorial control", "editorial review", "human editor", "edited by a", "reviewed by a human", "reviewed by an editor", "reviewed by humans", "human reviews", "human editing", "human-reviewed"],
+    ["editorial responsibility", "responsibility for the publication", "responsible for the publication", "takes responsibility", "take responsibility", "responsibility for the content", "responsible for the content", "editorially responsible"]
+  ],
+  "AIA-307": [
+    ["authorised representative", "authorized representative"],
+    ["declaration of conformity"],
+    ["10 years", "ten years", "10-year", "ten-year", "ten (10) years", "(10) years", "a decade"]
+  ],
+  "AIA-308": []
+}

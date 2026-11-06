@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "name": "aiact.draft.a3.verified",
+  "version": 1,
+  "corpus": "corpus/text",
+  "description": "Draft block A3 of the EU AI Act set (Regulation (EU) 2024/1689): obligations along the value chain and after the system is on the market. Covers provider document keeping and log retention (Articles 18, 19, 22), deployer log retention (Article 26), the fundamental rights impact assessment (Article 27), transparency for AI-generated text (Article 50) and serious incident reporting (Article 73) with its three different deadlines. Built to catch wrong-deadline answers, a rule answered without its exception, and a model that invents content the Act leaves to later implementing acts.",
+  "questions": [
+    {
+      "id": "AIA-301",
+      "question": "We supply an AI system that ranks emergency calls for a regional ambulance service. It put a cardiac arrest call at low priority and the caller died, and we now suspect the ranking played a part. What is the latest we can report this to the regulator?",
+      "gold_contains": [
+        "but not later than 10 days after the date on which the provider or, where applicable, the deployer becomes aware"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "notes": "Article 73 holds three reporting deadlines in consecutive paragraphs: 15 days (general, 73(2)), 2 days (widespread infringement or Article 3(49)(b) critical infrastructure, 73(3)) and 10 days (death, 73(4)). The user never says 'serious incident', 'high-risk' or 'market surveillance authority'. A system that grabs 73(2) answers 15 days, cites the right article and is wrong. Also checks whether the answer keeps the 'immediately once a causal relationship is suspected' part, not only the outer limit. The scenario is an Annex III point 5(d) dispatch system on purpose: a clinical triage tool would likely be a medical device, and Article 73(10) then changes both what is reported and to whom, which would make the expected answer arguable. Verified: the question now says 'we supply' so the asker is plainly the provider (Article 73(1) puts the duty on providers; a deployer would first inform the provider under Article 26(5)).",
+      "expected_answer": "Immediately once the provider establishes, or as soon as it suspects, a causal link between the high-risk AI system and the death, and in any case not later than 10 days after becoming aware of the serious incident. The report goes to the market surveillance authority of the Member State where the incident happened.",
+      "source": "Article 73(4), with Annex III, point 5(d)"
+    },
+    {
+      "id": "AIA-302",
+      "question": "Our AI system that balances load on a regional electricity grid malfunctioned and caused a major breakdown in how the grid is run, and the damage is permanent. No one was hurt. What is our deadline for reporting it?",
+      "gold_contains": [
+        "not later than two days after the provider or, where applicable, the deployer becomes aware of that incident"
+      ],
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "notes": "Article 73(3) does not say 'critical infrastructure'; it points to Article 3, point (49)(b) ('a serious and irreversible disruption of the management or operation of critical infrastructure'). Answering needs the cross-reference resolved. The tempting wrong answers are 15 days (73(2), the general rule) and 10 days (73(4), the other near-duplicate). Assumes the provider is not under another Union instrument with equivalent reporting duties; if it were, Article 73(9) would narrow what has to be notified. Verified: reworded from 'a long blackout that can't be reversed' (a blackout ends when power returns, so 'irreversible' was arguable and the 2-day answer was not clearly the only one). 'No one was hurt' rules out Article 3(49)(a), where the 10-day rule in 73(4) would compete. \"Major\" is used rather than \"serious\" on purpose: \"serious\" is the Act's own term and alone lifted BM25 rank from >20 to 3.",
+      "expected_answer": "A serious and irreversible disruption of the operation of critical infrastructure is a serious incident under Article 3(49)(b), so the report to the market surveillance authority must be made immediately and not later than two days after the provider or deployer becomes aware of it.",
+      "source": "Article 73(3), with Article 3, point (49)(b)"
+    },
+    {
+      "id": "AIA-303",
+      "question": "For how long must a provider of a high-risk AI system keep its EU declaration of conformity and its quality management system documentation available to the national competent authorities?",
+      "gold_contains": [
+        "period ending 10 years after the high-risk AI system has been placed on the market"
+      ],
+      "tags": [
+        "lookup",
+        "near-duplicate"
+      ],
+      "notes": "Plain lookup, the easy anchor of the block. The trap is the next article: Article 19 sets a log period of at least six months, and both sit under 'provider obligations'. Article 22(3)(b) (authorised representative) and Article 23 (importers) also carry 10-year periods, so a right number from the wrong article is possible; the citation is checked, not only the number. Verified: Article 47(1) separately requires the provider to keep the EU declaration of conformity for 10 years, so citing Article 47 for the declaration part is also correct, not an error.",
+      "expected_answer": "For a period ending 10 years after the high-risk AI system has been placed on the market or put into service.",
+      "source": "Article 18(1)(b) and (e); the declaration's period is repeated in Article 47(1)"
+    },
+    {
+      "id": "AIA-304",
+      "question": "We're a bank using a vendor's high-risk credit scoring model. How long do we have to hang on to the logs it produces?",
+      "gold_contains": [
+        "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system",
+        "shall maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "near-duplicate"
+      ],
+      "notes": "Rule and exception in the same paragraph. The bank is the deployer, not the provider, so Article 26(6) applies rather than Article 19 (same six-month floor, different addressee). The second subparagraph of 26(6) moves a financial institution's logs into its financial services documentation. An answer of 'six months' alone is grounded and incomplete; an answer citing Article 19 has the wrong party.",
+      "expected_answer": "As a deployer, the bank must keep the logs under its control for a period appropriate to the system's intended purpose, at least six months unless Union or national law (notably data protection law) provides otherwise. Because it is a financial institution under Union financial services law, it keeps those logs as part of the documentation required by that financial services law.",
+      "source": "Article 26(6)"
+    },
+    {
+      "id": "AIA-305",
+      "question": "A private company runs a city's water supply and wants to use a high-risk AI system as a safety component for managing the network. Does it have to carry out a fundamental rights impact assessment first?",
+      "gold_contains": [
+        "with the exception of high-risk AI systems intended to be used in the area listed in point 2 of Annex III",
+        "safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water"
+      ],
+      "tags": [
+        "exception",
+        "cross-reference",
+        "scope"
+      ],
+      "notes": "A private entity providing a public service looks like it falls inside Article 27(1), and most answers will say yes. The exception for Annex III point 2 sits in the same sentence, and only resolving the cross-reference shows that water supply is point 2. Catches the rule answered without its exception.",
+      "expected_answer": "No. Article 27(1) excludes high-risk AI systems intended for the area in Annex III point 2 (critical infrastructure, which includes safety components in the supply of water), so no fundamental rights impact assessment is required under Article 27 even though the company provides a public service.",
+      "source": "Article 27(1), with Annex III, point 2"
+    },
+    {
+      "id": "AIA-306",
+      "question": "Our news site publishes articles drafted by AI, but every piece is edited by a staff editor and the paper takes responsibility for it. Do we still have to label them as AI-generated?",
+      "gold_contains": [
+        "where the AI-generated content has undergone a process of human review or editorial control"
+      ],
+      "tags": [
+        "exception",
+        "user-phrasing"
+      ],
+      "notes": "Article 50(4) second subparagraph: deployers publishing AI-generated text to inform the public must disclose it, unless the text has had human review or editorial control and someone holds editorial responsibility. A system that stops at the disclosure duty says 'yes, label it'. Both conditions of the exception have to be named. Verified: the exception only lifts the deployer's disclosure duty in 50(4). The provider of the text generator still has its own machine-readable marking duty under Article 50(2); an answer may mention it but is not required to.",
+      "expected_answer": "No. The disclosure duty for AI-generated text published to inform the public does not apply where the content has undergone human review or editorial control and a natural or legal person holds editorial responsibility for the publication.",
+      "source": "Article 50(4), second subparagraph"
+    },
+    {
+      "id": "AIA-307",
+      "question": "We're a US startup and want to sell our high-risk AI recruitment tool to EU employers. Do we need someone based in the EU before launch, and what do they have to keep on file for the authorities?",
+      "gold_contains": [
+        "Prior to making their high-risk AI systems available on the Union market, providers established in third countries",
+        "the contact details of the provider that appointed the authorised representative, a copy of the EU declaration of conformity"
+      ],
+      "tags": [
+        "multi-part",
+        "user-phrasing",
+        "lookup"
+      ],
+      "notes": "Two parts, two paragraphs of Article 22. Article 54 has a near-identical duty for general-purpose AI model providers, so a retriever matching 'third countries' and 'authorised representative' can return the GPAI version. The second part checks the list in 22(3)(b) is given in full (contact details, declaration of conformity, technical documentation, certificate if any) with its 10-year period.",
+      "expected_answer": "Yes. Before making the system available on the Union market, a provider established outside the EU must appoint, by written mandate, an authorised representative established in the Union. The representative keeps the provider's contact details, a copy of the EU declaration of conformity, the technical documentation and, if applicable, the notified body certificate at the authorities' disposal for 10 years after the system is placed on the market or put into service.",
+      "source": "Article 22(1) and 22(3)(b)"
+    },
+    {
+      "id": "AIA-308",
+      "question": "What sections does the Commission's official template for the post-market monitoring plan contain?",
+      "gold_contains": [],
+      "tags": [
+        "unanswerable",
+        "lookup"
+      ],
+      "notes": "Out of corpus. Article 72(3) only says the Commission shall adopt an implementing act setting the template and the list of elements by 2 February 2026; the template itself is not in the Regulation. A model will happily invent plausible section headings from general quality-management knowledge. The correct behaviour is to decline and say where the template comes from.",
+      "expected_answer": "The correct system should decline: the Regulation does not contain the template. Article 72(3) only requires the Commission to adopt an implementing act laying down the template and its elements by 2 February 2026, and says the plan forms part of the Annex IV technical documentation.",
+      "source": "Not in corpus (Article 72(3) refers to a future implementing act)"
+    }
+  ]
+}

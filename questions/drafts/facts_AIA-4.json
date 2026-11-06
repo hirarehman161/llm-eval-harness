@@ -1,0 +1,32 @@
+{
+  "AIA-401": [
+    ["10^25", "10^{25}", "10^(25)", "10 ^ 25", "10**25", "1e25", "10²⁵", "10 to the 25th", "10 to the power of 25", "10 to the power 25", "10000000000000000000000000", "10 septillion", "ten septillion"],
+    ["two weeks", "2 weeks", "14 days", "fourteen days", "fortnight"]
+  ],
+  "AIA-402": [
+    ["copyright"],
+    ["summary of the content", "summary about the content", "summary of training", "summary of the training", "summary of the data", "summary of data", "summary of the datasets", "training content summary", "training-content summary", "training data summary", "public summary", "detailed summary", "summarise the training", "summarize the training"],
+    ["exception does not apply", "exception doesn't apply", "exception shall not apply", "exception would not apply", "exception will not apply", "exception no longer applies", "exception does not cover", "exception doesn't cover", "exception does not extend", "exception is not available", "exemption does not apply", "exemption doesn't apply", "exemption would not apply", "exemption will not apply", "exemption no longer applies", "exemption does not cover", "exemption doesn't cover", "exemption does not extend", "exemption is not available", "exemption falls away", "exemption is lost", "lose the exemption", "loses the exemption", "lost the exemption", "lose the open-source exemption", "loses the open-source exemption", "lose the open source exemption", "loses the open source exemption", "no open-source exemption", "no open source exemption", "no such exemption", "no such exception", "no exemption for systemic", "no exemption for models with systemic", "no exception for systemic", "no longer exempt", "systemic risk are not exempt", "systemic risks are not exempt", "systemic-risk models are not exempt", "systemic risk models are not exempt", "cannot rely on the exemption", "can't rely on the exemption", "all obligations apply", "all the obligations apply", "all of the obligations apply", "all obligations still apply", "all obligations would apply", "all obligations will apply", "full set of obligations apply", "full obligations apply"]
+  ],
+  "AIA-403": [
+    ["2 August 2027", "August 2, 2027", "August 2 2027", "2nd August 2027", "August 2nd, 2027", "August 2nd 2027", "August 02, 2027", "2 Aug 2027", "2 Aug. 2027", "Aug 2, 2027", "Aug. 2, 2027", "2027-08-02", "August 2027"]
+  ],
+  "AIA-404": [
+    ["35000000", "35 million", "35m", "35 mio", "35 mln", "thirty-five million", "thirty five million"],
+    ["7 %", "7%", "7 per cent", "7 percent", "seven per cent", "seven percent"],
+    ["whichever is higher", "whichever is the higher", "whichever is greater", "whichever is the greater", "the higher of", "the greater of", "whichever amount is higher", "whichever amount is greater", "whichever is larger", "whichever is the larger", "whichever is more", "if higher", "if greater"]
+  ],
+  "AIA-405": [
+    ["whichever is lower", "whichever is the lower", "whichever thereof is lower", "whichever is less", "whichever is the lesser", "whichever is smaller", "whichever is the smaller", "whichever amount is lower", "whichever of the two is lower", "whichever of those is lower", "whichever of these is lower", "whichever of them is lower", "whichever of those two is lower", "whichever of the two amounts is lower", "the lower of", "the lesser of", "the smaller of", "lower of the two", "lower, not higher", "lower, not the higher", "lower rather than higher", "lower amount", "lower figure", "lower one"],
+    ["7500000", "7.5 million", "7,5 million", "7.5m", "7.5 mio", "seven and a half million", "1 %", "1%", "1 per cent", "1 percent", "one per cent", "one percent"]
+  ],
+  "AIA-406": [
+    ["European Data Protection Supervisor", "EDPS"],
+    ["1500000", "1.5 million", "1,5 million", "1.5m", "1.5 mio", "1.5 mln", "one and a half million", "one point five million"]
+  ],
+  "AIA-407": [
+    ["2 August 2026", "August 2, 2026", "August 2 2026", "2nd August 2026", "August 2nd, 2026", "August 2nd 2026", "August 02, 2026", "2 Aug 2026", "2 Aug. 2026", "Aug 2, 2026", "Aug. 2, 2026", "2026-08-02", "August 2026"],
+    ["no,", "no.", "with the exception of", "except Article 101", "except for Article 101", "excepts Article 101", "excepted", "excluding Article 101", "excludes Article 101", "is excluded", "are excluded", "carved out", "carve-out", "deferred", "postponed", "delayed", "not until", "only from", "only applies from", "only apply from", "only applicable from", "only applies on", "only start", "only starts", "only begin", "only begins", "only kicks in", "only kick in", "cannot", "can't", "could not", "couldn't", "not 2025", "not from 2 August 2025", "not from August 2025", "not in August 2025", "not yet"]
+  ],
+  "AIA-408": []
+}
