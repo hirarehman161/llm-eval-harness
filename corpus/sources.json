@@ -6,28 +6,18 @@
     {
       "id": "eu_ai_act",
       "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
-      "publisher": "Publications Office of the European Union, EUR-Lex",
+      "publisher": "Publications Office of the European Union (EUR-Lex, or its CELLAR repository)",
       "celex": "32024R1689",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
       "fallback_urls": [
         "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
-        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689"
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+        "https://publications.europa.eu/resource/celex/32024R1689"
       ],
       "format": "html",
-      "sha256": null,
-      "licence": "Reuse of Commission documents is governed by Decision 2011/833/EU. Not redistributed in this repository; fetched at build time."
-    },
-    {
-      "id": "eu_ai_act_annexes",
-      "title": "Regulation (EU) 2024/1689, Annexes I to XIII",
-      "publisher": "Publications Office of the European Union, EUR-Lex",
-      "celex": "32024R1689",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689#anx_I",
-      "fallback_urls": [],
-      "format": "html",
-      "sha256": null,
-      "optional": true,
-      "note": "Served as part of the main document on EUR-Lex. Listed separately so the annexes can be pinned on their own if that changes."
+      "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+      "licence": "Reuse of Commission documents is governed by Decision 2011/833/EU. Not redistributed in this repository; fetched at build time.",
+      "note": "The annexes are part of this document on both EUR-Lex and CELLAR, so there is no separate annex entry. An earlier version listed one pointing at the same URL with a #anx_I fragment; a fragment is never sent to the server, so on any network where EUR-Lex answered it would have indexed the entire Act twice and duplicated every chunk. The CELLAR fallback is the Publications Office's own repository, the same publisher of record as EUR-Lex, reached by content negotiation (Accept: application/xhtml+xml, Accept-Language: eng)."
     }
   ]
 }

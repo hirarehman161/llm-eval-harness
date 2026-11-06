@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-11-06T18:54:36+00:00",
+  "documents": [
+    {
+      "id": "eu_ai_act",
+      "status": "ok",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "fetched_from": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+      "raw_sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+      "text_sha256": "8382076cab91defafa3e94c58a1d45110c7594461b822410f9f8cf6cd30f1d3e",
+      "raw_bytes": 1262391,
+      "text_chars": 584690,
+      "pinned": true,
+      "text_path": "corpus\\text\\eu_ai_act.txt"
+    }
+  ]
+}

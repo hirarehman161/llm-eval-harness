@@ -62,6 +62,22 @@ class TextExtractor(HTMLParser):
             self._skip_depth += 1
         elif tag in BLOCK_TAGS:
             self.parts.append("\n")
+        elif tag in ("sup", "span") and self._is_exponent(tag, attrs):
+            # Stripping tags turns 10<sup>25</sup> into "1025". In Article 51(2)
+            # that is the systemic-risk threshold for general-purpose models,
+            # so a flattened exponent is a wrong number in the corpus that
+            # every model would read and repeat faithfully. Footnote markers
+            # are superscripts too, but they sit inside brackets, so only a
+            # superscript directly after a digit is written as a power.
+            self.parts.append("^")
+
+    def _is_exponent(self, tag: str, attrs: Any) -> bool:
+        classes = dict(attrs).get("class", "") or ""
+        is_super = tag == "sup" or "oj-super" in classes.split()
+        if not is_super or "oj-note-tag" in classes:
+            return False
+        tail = "".join(self.parts[-1:])
+        return bool(tail) and tail[-1].isdigit()
 
     def handle_endtag(self, tag: str) -> None:
         if tag in SKIP_TAGS and self._skip_depth:
@@ -83,7 +99,15 @@ class TextExtractor(HTMLParser):
 
 def fetch(url: str, timeout: float = 90.0) -> bytes:
     request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*"}
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,*/*",
+            # The Publications Office repository (CELLAR) picks the language
+            # version by content negotiation. Without this it may serve any of
+            # the 24 official languages. EUR-Lex ignores it.
+            "Accept-Language": "eng, en;q=0.9",
+        },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
         status = response.status
@@ -129,15 +153,31 @@ def process(doc: dict[str, Any], pin: bool, check_only: bool) -> dict[str, Any]:
         body = raw_path.read_bytes()
     else:
         urls = [doc["url"], *doc.get("fallback_urls", [])]
+        expected_pin = doc.get("sha256")
         body, errors = None, []
         for url in urls:
             try:
-                body = fetch(url)
-                doc = {**doc, "fetched_from": url}
-                break
+                candidate = fetch(url)
             except (urllib.error.URLError, RuntimeError, TimeoutError) as exc:
                 errors.append(f"{url}: {exc}")
+                continue
+            # The same Act is served as different bytes by different front ends
+            # (EUR-Lex HTML, the CELLAR XHTML manifestation). When a checksum is
+            # pinned, only the copy that matches it is the pinned document, so
+            # a different-but-valid copy moves on to the next URL instead of
+            # failing the whole fetch on the first one that happens to answer.
+            if expected_pin and sha256_of(candidate) != expected_pin:
+                errors.append(f"{url}: served a document that does not match the pinned sha256")
+                continue
+            body = candidate
+            doc = {**doc, "fetched_from": url}
+            break
         if body is None:
+            if expected_pin and any("does not match the pinned" in e for e in errors):
+                return {"id": doc_id, "status": "checksum_mismatch", "errors": errors,
+                        "expected_sha256": expected_pin,
+                        "note": "no source served the pinned document. Do not update the pin "
+                                "without reading what changed."}
             return {"id": doc_id, "status": "failed", "errors": errors}
         RAW_DIR.mkdir(parents=True, exist_ok=True)
         raw_path.write_bytes(body)
