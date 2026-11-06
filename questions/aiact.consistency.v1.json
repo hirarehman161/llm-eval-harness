@@ -316,7 +316,7 @@
       "id": "AIA-401",
       "question": "We're training a big foundation model. How much training compute makes it presumed to be a systemic-risk model, and how long do we have to tell the Commission once we cross that line?",
       "gold_contains": [
-        "measured in floating point operations is greater than 1025",
+        "measured in floating point operations is greater than 10^25",
         "within two weeks after that requirement is met or it becomes known that it will be met"
       ],
       "tags": [
@@ -325,7 +325,7 @@
         "multi-part",
         "user-phrasing"
       ],
-      "notes": "Two facts in two adjacent articles (51(2) and 52(1)), asked in the user's words: 'foundation model' and 'compute' never appear in those paragraphs. Also catches an extraction artefact: the corpus text renders 10^25 as '1025' because the superscript was lost, so a system that copies the number literally answers '1025 FLOPs', which is grounded in the text and wrong by 22 orders of magnitude. Second trap: Article 52(5) has a six-month period in the same article (reassessment), a ready-made wrong deadline.",
+      "notes": "Two facts in two adjacent articles (51(2) and 52(1)), asked in the user's words: 'foundation model' and 'compute' never appear in those paragraphs. The question also surfaced a corpus defect: the first extraction flattened the superscript in 10<sup>25</sup> to \"1025\", so every model would have read a threshold off by 22 orders of magnitude. Fixed in scripts/fetch_corpus.py; the answer key now quotes the corrected text, and CI's lint step is what caught the stale key. Second trap: Article 52(5) has a six-month period in the same article (reassessment), a ready-made wrong deadline.",
       "expected_answer": "A general-purpose AI model is presumed to have high-impact capabilities (and so systemic risk) when the cumulative compute used for its training is greater than 10^25 floating point operations. The provider must notify the Commission without delay and in any event within two weeks after the threshold is met or it becomes known that it will be met.",
       "source": "Article 51(2); Article 52(1)",
       "answer_facts": [
