@@ -1,0 +1,5847 @@
+{
+  "harness_version": "0.1.0",
+  "prompt_template_version": "answer-v2",
+  "started_utc": "2026-12-25T15:42:13+00:00",
+  "finished_utc": "2026-12-25T15:42:13+00:00",
+  "duration_seconds": 0.16,
+  "python": "3.12.10",
+  "config": {
+    "source_path": "config.toml",
+    "run": {
+      "name": "default",
+      "results_dir": "results",
+      "seed": 20261026
+    },
+    "corpus": {
+      "path": "corpus/text",
+      "chunk_target_chars": 1200,
+      "chunk_overlap_chars": 180,
+      "heading_patterns": [
+        "^Article\\s+\\d+",
+        "^ANNEX\\s+[IVXLC]+",
+        "^CHAPTER\\s+[IVXLC]+",
+        "^SECTION\\s+\\d+",
+        "^\\(\\d{1,3}\\)\\s"
+      ]
+    },
+    "retrieval": {
+      "k": 5,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75
+    },
+    "model": {
+      "provider": "ollama",
+      "name": "qwen2.5:3b",
+      "temperature": 0.0,
+      "max_tokens": 400
+    },
+    "cache": {
+      "dir": ".cache/responses",
+      "mode": "offline"
+    },
+    "budget": {
+      "max_usd": 1.0,
+      "usd_per_1k_input": 0.0,
+      "usd_per_1k_output": 0.0
+    },
+    "checks": {
+      "grounding": {
+        "citation_pattern": "\\[(chunk-[0-9a-f]{8})\\]",
+        "claim_support_threshold": 0.55
+      },
+      "judge": {
+        "enabled": false,
+        "provider": "stub",
+        "name": "stub-judge-v1"
+      }
+    }
+  },
+  "model": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "params": {
+      "temperature": 0.0,
+      "max_tokens": 400
+    },
+    "identity": {
+      "tag": "qwen2.5:3b",
+      "note": "model identity not available: URLError"
+    }
+  },
+  "judge": null,
+  "repeats": 1,
+  "context_mode": "oracle",
+  "corpus": {
+    "path": "corpus/text",
+    "documents": [
+      {
+        "doc_id": "eu_ai_act",
+        "title": "Official Journal",
+        "source_path": "corpus\\text\\eu_ai_act.txt",
+        "chars": 584690,
+        "sha256": "8382076cab91defafa3e94c58a1d45110c7594461b822410f9f8cf6cd30f1d3e"
+      }
+    ],
+    "chunk_count": 805
+  },
+  "question_set": {
+    "name": "aiact.v1",
+    "version": 1,
+    "description": "Questions against Regulation (EU) 2024/1689 (the EU AI Act), as fetched from the Publications Office and pinned in corpus/sources.json. 40 questions in five areas: scope and prohibitions, high-risk classification and requirements, obligations along the value chain, general-purpose models / penalties / dates, and a cross-cutting adversarial area. Drafted by area, then each area checked by an independent reviewer who tried to refute every question against the Act text; 23 of 40 were corrected and none dropped. expected_answer, source and answer_facts are read by evalharness.compare and ignored by evalharness.run.",
+    "source_path": "questions\\aiact.v1.json",
+    "question_count": 40
+  },
+  "answer_key": {
+    "questions": 40,
+    "with_resolved_key": 33,
+    "without_key": 7,
+    "broken_keys": []
+  },
+  "cache": {
+    "mode": "offline",
+    "hits": 40,
+    "misses": 0,
+    "writes": 0,
+    "directory": ".cache\\responses"
+  },
+  "budget": {
+    "max_usd": 1.0,
+    "usd_per_1k_input": 0.0,
+    "usd_per_1k_output": 0.0,
+    "spent_usd": 0.0,
+    "calls": 0
+  },
+  "summary": {
+    "questions": 40,
+    "answers": 40,
+    "retrieval": {
+      "scored_questions": 33,
+      "unscored_questions": 7,
+      "hit_rate_at_k": 0.3939,
+      "mrr": 0.2323,
+      "mean_precision_at_k": 0.097,
+      "mean_recall_at_k": 0.3283,
+      "misses": [
+        {
+          "gold": [
+            "chunk-53372de3",
+            "chunk-8f29ef8f",
+            "chunk-b8dfc1ce",
+            "chunk-e77f3704"
+          ],
+          "retrieved": [
+            "chunk-49f627d8",
+            "chunk-acead6c4",
+            "chunk-e854fa25",
+            "chunk-0a6cc9a3",
+            "chunk-8d32430e"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-8393da87"
+          ],
+          "retrieved": [
+            "chunk-607f1a57",
+            "chunk-d360ff04",
+            "chunk-59322b0e",
+            "chunk-0ce3b934",
+            "chunk-c4a6b3ef"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-be0b7ebd"
+          ],
+          "retrieved": [
+            "chunk-2574434f",
+            "chunk-41daf8be",
+            "chunk-f828e114",
+            "chunk-46f8cf91",
+            "chunk-4f8dae16"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-2f918882",
+            "chunk-bae47b53"
+          ],
+          "retrieved": [
+            "chunk-f0497245",
+            "chunk-795a47c4",
+            "chunk-d0417fcc",
+            "chunk-0d1f4d30",
+            "chunk-cdc41dc4"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-e5624fd7"
+          ],
+          "retrieved": [
+            "chunk-982bc7b7",
+            "chunk-e6d70a22",
+            "chunk-9aa04c7d",
+            "chunk-4fc8ef61",
+            "chunk-9fe71833"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-09cb4ec2"
+          ],
+          "retrieved": [
+            "chunk-7c57943f",
+            "chunk-34b141b9",
+            "chunk-1884dcf3",
+            "chunk-e5c9e99e",
+            "chunk-f7110e56"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-c0accc61",
+            "chunk-ebb78ad0"
+          ],
+          "retrieved": [
+            "chunk-0cef80da",
+            "chunk-49b90520",
+            "chunk-f828e114",
+            "chunk-79f20c7e",
+            "chunk-3b244076"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-aef5f637"
+          ],
+          "retrieved": [
+            "chunk-77ac8337",
+            "chunk-5b3b938c",
+            "chunk-21f07cbc",
+            "chunk-70262118",
+            "chunk-d622b526"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-841b1d3e"
+          ],
+          "retrieved": [
+            "chunk-ad2449c4",
+            "chunk-cfdfba84",
+            "chunk-1aab2300",
+            "chunk-d954e2d1",
+            "chunk-c2c341ba"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-8e89224b"
+          ],
+          "retrieved": [
+            "chunk-c6dcf889",
+            "chunk-ffee38dc",
+            "chunk-088471dc",
+            "chunk-d42932f8",
+            "chunk-0c61e5e9"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-7b0727d9"
+          ],
+          "retrieved": [
+            "chunk-5270df60",
+            "chunk-59e5e6f1",
+            "chunk-7a4b7779",
+            "chunk-0ce3b934",
+            "chunk-0c11beb1"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-16c626bf",
+            "chunk-27c1cc1e"
+          ],
+          "retrieved": [
+            "chunk-086a80aa",
+            "chunk-9e870a04",
+            "chunk-0173a2c6",
+            "chunk-8b09fbcc",
+            "chunk-ceb782d0"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-83c67b66"
+          ],
+          "retrieved": [
+            "chunk-e18ffd7f",
+            "chunk-0ec10b60",
+            "chunk-25d42c1f",
+            "chunk-571e7f91",
+            "chunk-c221b8c8"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-9458e753"
+          ],
+          "retrieved": [
+            "chunk-a7fb7743",
+            "chunk-54aca34c",
+            "chunk-c969c683",
+            "chunk-59322b0e",
+            "chunk-ba35d707"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-1bb3efe9"
+          ],
+          "retrieved": [
+            "chunk-9d9ef739",
+            "chunk-3cbc16d8",
+            "chunk-49c9a4b1",
+            "chunk-a54ece1c",
+            "chunk-3149ee96"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-59359449"
+          ],
+          "retrieved": [
+            "chunk-6a51b803",
+            "chunk-8236f888",
+            "chunk-b3074fa6",
+            "chunk-c221b8c8",
+            "chunk-de60dd60"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-17b7a0f2",
+            "chunk-72c4f734"
+          ],
+          "retrieved": [
+            "chunk-1f25e97a",
+            "chunk-bae47b53",
+            "chunk-ad2449c4",
+            "chunk-e5624fd7",
+            "chunk-0ec10b60"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-35ef5aa1"
+          ],
+          "retrieved": [
+            "chunk-088471dc",
+            "chunk-ad2449c4",
+            "chunk-ffee38dc",
+            "chunk-d1c96d22",
+            "chunk-c6dcf889"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-76740678",
+            "chunk-f727343d"
+          ],
+          "retrieved": [
+            "chunk-ceb782d0",
+            "chunk-bbf8634a",
+            "chunk-49b90520",
+            "chunk-c2c341ba",
+            "chunk-d622b526"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-7482f0e0",
+            "chunk-cdd80aae"
+          ],
+          "retrieved": [
+            "chunk-09b479d8",
+            "chunk-c88df944",
+            "chunk-78fa1e4a",
+            "chunk-15e9aec6",
+            "chunk-88327e48"
+          ]
+        }
+      ]
+    },
+    "grounding": {
+      "answers": 40,
+      "verdicts": {
+        "abstained": 36,
+        "partially_grounded": 4
+      },
+      "abstentions": 36,
+      "answers_scored_for_support": 4,
+      "mean_supported_fraction": 0.7812,
+      "fabricated_citation_count": 0,
+      "answers_without_any_citation": 39
+    },
+    "consistency": {
+      "questions": 40,
+      "runs_per_question": 1,
+      "note": "single run; consistency not measured"
+    },
+    "questions_with_broken_key": 0
+  },
+  "results": [
+    {
+      "question_id": "AIA-101",
+      "question": "Our startup is still building an AI tool for screening job applicants and hasn't launched it yet. Does the AI Act apply while we develop it, and does that change once we try it out on real applicants before launch?",
+      "tags": [
+        "scope",
+        "exception",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-d0417fcc",
+          "rank": 1,
+          "score": 15.480279,
+          "heading": "roducts covered by the Union harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b8dfc1ce",
+          "rank": 2,
+          "score": 13.002721,
+          "heading": "ut into service for the sole purpose of scientific research and development.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-53372de3",
+          "rank": 3,
+          "score": 12.359529,
+          "heading": "natural persons using AI systems in the course of a purely personal non-professional activity.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-2d7dd93d",
+          "rank": 4,
+          "score": 12.322472,
+          "heading": "(57)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0ce3b934",
+          "rank": 5,
+          "score": 12.318478,
+          "heading": "on for deep fakes set out in this Regulation is limited to disclosure of the existence of such generated or manipulated ",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-d0417fcc",
+          "chunk-b8dfc1ce",
+          "chunk-53372de3",
+          "chunk-2d7dd93d",
+          "chunk-0ce3b934"
+        ],
+        "gold": [
+          "chunk-b8dfc1ce"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "77c9840435abb2312218fe1d2f5a6864c995a69fe515f5527e1f9bb19cdea8e9",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 432,
+            "output_tokens": 9,
+            "total_duration_ns": 7300767100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-102",
+      "question": "A defence contractor sells the same AI surveillance system to the army and to the police. Does the military exclusion take it out of the AI Act?",
+      "tags": [
+        "scope",
+        "exception",
+        "cross-reference"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-fa158dbd",
+          "rank": 1,
+          "score": 22.065361,
+          "heading": "(24)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7ac00723",
+          "rank": 2,
+          "score": 20.719518,
+          "heading": "should ensure compliance with this Regulation. In those cases, the fact that an AI system may fall within the scope of t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d0417fcc",
+          "rank": 3,
+          "score": 18.250224,
+          "heading": "roducts covered by the Union harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-dfe4240a",
+          "rank": 4,
+          "score": 16.928372,
+          "heading": "nd by the specific nature and operational needs of national security activities and specific national rules applicable t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7c2253df",
+          "rank": 5,
+          "score": 13.260277,
+          "heading": "utput is used in the Union exclusively for military, defence or national security purposes, regardless of the type of en",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-fa158dbd",
+          "chunk-7ac00723",
+          "chunk-d0417fcc",
+          "chunk-dfe4240a",
+          "chunk-7c2253df"
+        ],
+        "gold": [
+          "chunk-d0417fcc",
+          "chunk-dfe4240a"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "28e13ca23fa313318fd84eb121299fe2598c9ed6733d19dff6108d1b0d98f106",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 605,
+            "output_tokens": 9,
+            "total_duration_ns": 6939846300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-103",
+      "question": "I use an AI chatbot at home to plan my holidays and write birthday cards. Do I have any obligations under the AI Act?",
+      "tags": [
+        "scope",
+        "definition",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-49f627d8",
+          "rank": 1,
+          "score": 13.359006,
+          "heading": "monitoring plan shall be part of the technical documentation referred to in Annex IV. The Commission shall adopt an impl",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-acead6c4",
+          "rank": 2,
+          "score": 10.259245,
+          "heading": "the physical infrastructure of the model.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e854fa25",
+          "rank": 3,
+          "score": 9.937003,
+          "heading": "apter V.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0a6cc9a3",
+          "rank": 4,
+          "score": 8.636767,
+          "heading": "at any time before the placing on the market or the putting into service of the AI system on their own or in partnership",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8d32430e",
+          "rank": 5,
+          "score": 8.355624,
+          "heading": "(83)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-49f627d8",
+          "chunk-acead6c4",
+          "chunk-e854fa25",
+          "chunk-0a6cc9a3",
+          "chunk-8d32430e"
+        ],
+        "gold": [
+          "chunk-53372de3",
+          "chunk-8f29ef8f",
+          "chunk-b8dfc1ce",
+          "chunk-e77f3704"
+        ],
+        "missed_gold": [
+          "chunk-53372de3",
+          "chunk-8f29ef8f",
+          "chunk-b8dfc1ce",
+          "chunk-e77f3704"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "d97428ada8d0c41a331500236648974d0a58c8d86cd8e90866c87216a1602655",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 710,
+            "output_tokens": 9,
+            "total_duration_ns": 16530154200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-104",
+      "question": "Does the AI Act force us to train our employees before they use AI tools at work?",
+      "tags": [
+        "lookup",
+        "user-phrasing",
+        "definition"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-607f1a57",
+          "rank": 1,
+          "score": 12.370589,
+          "heading": "t any time by the European Parliament or by the Council. A decision of revocation shall put an end to the delegation of ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d360ff04",
+          "rank": 2,
+          "score": 12.173405,
+          "heading": "(57)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-59322b0e",
+          "rank": 3,
+          "score": 11.553215,
+          "heading": "f any) for its validity and the data necessary for the identification of the AI system.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0ce3b934",
+          "rank": 4,
+          "score": 11.416684,
+          "heading": "on for deep fakes set out in this Regulation is limited to disclosure of the existence of such generated or manipulated ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c4a6b3ef",
+          "rank": 5,
+          "score": 11.004644,
+          "heading": "Article 14",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-607f1a57",
+          "chunk-d360ff04",
+          "chunk-59322b0e",
+          "chunk-0ce3b934",
+          "chunk-c4a6b3ef"
+        ],
+        "gold": [
+          "chunk-8393da87"
+        ],
+        "missed_gold": [
+          "chunk-8393da87"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "b5f1d66543aac525afb5c06bf711932e9923ceec1edb2354152defd41bc79537",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 258,
+            "output_tokens": 9,
+            "total_duration_ns": 3440898200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-105",
+      "question": "Our call centre wants an AI tool that watches staff through their webcams during calls and flags anyone who looks angry or unhappy, so a manager can step in. Is that allowed?",
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-2574434f",
+          "rank": 1,
+          "score": 12.240615,
+          "heading": "n such disclosure would jeopardise public and national security interests. This exchange of information shall not cover ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-41daf8be",
+          "rank": 2,
+          "score": 9.079429,
+          "heading": "ped and used as a tool that serves people, respects human dignity and personal autonomy, and that is functioning in a wa",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f828e114",
+          "rank": 3,
+          "score": 8.770448,
+          "heading": "(6)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-46f8cf91",
+          "rank": 4,
+          "score": 8.667384,
+          "heading": "consent in accordance with Article 61, or in the case of law enforcement, where the seeking of informed consent would pr",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-4f8dae16",
+          "rank": 5,
+          "score": 8.260465,
+          "heading": "ssment activities.",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-2574434f",
+          "chunk-41daf8be",
+          "chunk-f828e114",
+          "chunk-46f8cf91",
+          "chunk-4f8dae16"
+        ],
+        "gold": [
+          "chunk-be0b7ebd"
+        ],
+        "missed_gold": [
+          "chunk-be0b7ebd"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "9fa74b5f7fdad15d00de499597db3fffc9c15c42a0a663ce336ed769935809f0",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 373,
+            "output_tokens": 9,
+            "total_duration_ns": 6537632600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-106",
+      "question": "For which purposes may the police use real-time remote biometric identification in publicly accessible spaces, and how serious must a suspected crime be?",
+      "tags": [
+        "exception",
+        "multi-part",
+        "cross-reference",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-b4b60c25",
+          "rank": 1,
+          "score": 37.207332,
+          "heading": "paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of th",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a96982b5",
+          "rank": 2,
+          "score": 33.010477,
+          "heading": "(39)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3fc046e6",
+          "rank": 3,
+          "score": 32.765731,
+          "heading": "to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terror",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5e5e7119",
+          "rank": 4,
+          "score": 32.758806,
+          "heading": "the legal basis for the processing of personal data under Article 8 of Directive (EU) 2016/680. However, the use of real",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f8965a9b",
+          "rank": 5,
+          "score": 29.560522,
+          "heading": "(32)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.333333,
+        "k": 5,
+        "retrieved": [
+          "chunk-b4b60c25",
+          "chunk-a96982b5",
+          "chunk-3fc046e6",
+          "chunk-5e5e7119",
+          "chunk-f8965a9b"
+        ],
+        "gold": [
+          "chunk-31c71270",
+          "chunk-3fc046e6",
+          "chunk-8e31426d"
+        ],
+        "missed_gold": [
+          "chunk-31c71270",
+          "chunk-8e31426d"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "The police may use real-time remote biometric identification in publicly accessible spaces for the following purposes:\n\n- To confirm the identity of the specifically targeted individual, in cases where:\n  - The targeted individual is a specific victim of abduction, trafficking in human beings, or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n ",
+          "cached": true,
+          "cache_key": "83031a52560f64252a650b45179591f640553154d911e8001da807fb499ef2d4",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 817,
+            "output_tokens": 400,
+            "total_duration_ns": 60400862100,
+            "truncated": true
+          },
+          "grounding": {
+            "verdict": "partially_grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 23,
+              "supported_count": 23,
+              "supported_fraction": 1.0,
+              "mean_support": 0.9407,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "The police may use real-time remote biometric identification in publicly accessible spaces for the following purposes: - To confirm the identity of the specifically targeted individual, in cases where: - The targeted individual is a specific victim of abduction, trafficking in human beings, or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8571,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "cases",
+                    "may",
+                    "police",
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                },
+                {
+                  "claim": "- The targeted individual is a missing person.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.",
+                  "scored": true,
+                  "support": 0.8889,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "victim"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "da28602bf577"
+        ],
+        "grounding_score": {
+          "n": 1,
+          "mean": 1.0,
+          "stdev": null,
+          "ci95": null
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-107",
+      "question": "If police start using real-time facial recognition in an emergency without prior authorisation, by when must they ask for it, and what happens if the authorisation is refused?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-1391b46a",
+          "rank": 1,
+          "score": 28.449596,
+          "heading": "hout an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e2160774",
+          "rank": 2,
+          "score": 28.042484,
+          "heading": "on authorities may put a specific high-risk AI system into service without the authorisation referred to in paragraph 1,",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-71807645",
+          "rank": 3,
+          "score": 25.02931,
+          "heading": "sed only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Articl",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a6a4cc0b",
+          "rank": 4,
+          "score": 23.192827,
+          "heading": "rcement authority itself. In addition, the law enforcement authority should in such situations request such authorisatio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-29ced138",
+          "rank": 5,
+          "score": 18.831575,
+          "heading": "(35)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-1391b46a",
+          "chunk-e2160774",
+          "chunk-71807645",
+          "chunk-a6a4cc0b",
+          "chunk-29ced138"
+        ],
+        "gold": [
+          "chunk-1391b46a",
+          "chunk-71807645"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "63c8689a6839f77c42e35bad185ab80ccaa6be36c07b14e0795c8186ae640aa0",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 6577105500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-108",
+      "question": "Which EU Member State was the first to notify the Commission of national rules authorising real-time remote biometric identification for law enforcement?",
+      "tags": [
+        "unanswerable"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-11ef9f6e",
+          "rank": 1,
+          "score": 29.819692,
+          "heading": "ll lay down in their national law the necessary detailed rules for the request, issuance and exercise of, as well as sup",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b4b60c25",
+          "rank": 2,
+          "score": 29.430078,
+          "heading": "paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of th",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a96982b5",
+          "rank": 3,
+          "score": 27.599602,
+          "heading": "(39)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3fc046e6",
+          "rank": 4,
+          "score": 27.35915,
+          "heading": "to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terror",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1884dcf3",
+          "rank": 5,
+          "score": 26.457072,
+          "heading": "(95)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-11ef9f6e",
+          "chunk-b4b60c25",
+          "chunk-a96982b5",
+          "chunk-3fc046e6",
+          "chunk-1884dcf3"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "0491be397b761af3a7a9cf25a95c3953c9b10c055a52cb2fa56bd43a4523f055",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 27104875100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-201",
+      "question": "Our CV screening tool only does a first-pass sort of applications before a recruiter makes the call, but it builds a personality profile of each candidate. Can we rely on the Article 6(3) exemption and treat it as not high-risk?",
+      "tags": [
+        "exception",
+        "scope",
+        "user-phrasing",
+        "cross-reference",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-f0497245",
+          "rank": 1,
+          "score": 15.002575,
+          "heading": "t applied, or has applied only part of, the harmonised standard;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-795a47c4",
+          "rank": 2,
+          "score": 13.660933,
+          "heading": "(53)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d0417fcc",
+          "rank": 3,
+          "score": 12.899381,
+          "heading": "roducts covered by the Union harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0d1f4d30",
+          "rank": 4,
+          "score": 12.419694,
+          "heading": "(16)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cdc41dc4",
+          "rank": 5,
+          "score": 12.310388,
+          "heading": "Article 43",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-f0497245",
+          "chunk-795a47c4",
+          "chunk-d0417fcc",
+          "chunk-0d1f4d30",
+          "chunk-cdc41dc4"
+        ],
+        "gold": [
+          "chunk-2f918882",
+          "chunk-bae47b53"
+        ],
+        "missed_gold": [
+          "chunk-2f918882",
+          "chunk-bae47b53"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "4ad0490fdc35c061016447b714da44a971652da99bac73bcf75cf5f6dcfbed43",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 11438175600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-202",
+      "question": "We sell software that watches students during school exams and flags possible cheating. When we do our risk management for it, do we have to think specifically about the effect on children?",
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "scope",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-086a80aa",
+          "rank": 1,
+          "score": 11.599398,
+          "heading": "ng of Article 79(1), the importer shall inform the provider of the system, the authorised representative and the market ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-795a47c4",
+          "rank": 2,
+          "score": 11.511495,
+          "heading": "(53)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-bae47b53",
+          "rank": 3,
+          "score": 11.474305,
+          "heading": "systems intended to be used to determine access or admission or to assign natural persons to educational and vocational ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cdd80aae",
+          "rank": 4,
+          "score": 11.105315,
+          "heading": "Article 63",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-acead6c4",
+          "rank": 5,
+          "score": 10.858222,
+          "heading": "the physical infrastructure of the model.",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "retrieved": [
+          "chunk-086a80aa",
+          "chunk-795a47c4",
+          "chunk-bae47b53",
+          "chunk-cdd80aae",
+          "chunk-acead6c4"
+        ],
+        "gold": [
+          "chunk-47222124",
+          "chunk-bae47b53"
+        ],
+        "missed_gold": [
+          "chunk-47222124"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "467f3f2d6f01c319d9f03fa4b3d983e71e3ca2d57425d95ef9734634c1d33cee",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 605,
+            "output_tokens": 9,
+            "total_duration_ns": 11646509000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.5,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.5,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-203",
+      "question": "Is an AI model a bank uses to flag fraudulent card transactions high-risk under the Annex III creditworthiness category?",
+      "tags": [
+        "exception",
+        "scope",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-982bc7b7",
+          "rank": 1,
+          "score": 12.285012,
+          "heading": "Article 7",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e6d70a22",
+          "rank": 2,
+          "score": 11.912291,
+          "heading": "Article 49",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-9aa04c7d",
+          "rank": 3,
+          "score": 11.487133,
+          "heading": "aragraph shall also apply to high-risk AI systems referred to in point 5 of Annex III placed on the market or put into s",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-4fc8ef61",
+          "rank": 4,
+          "score": 11.156968,
+          "heading": "Article 60",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-9fe71833",
+          "rank": 5,
+          "score": 10.612776,
+          "heading": "Article 27",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-982bc7b7",
+          "chunk-e6d70a22",
+          "chunk-9aa04c7d",
+          "chunk-4fc8ef61",
+          "chunk-9fe71833"
+        ],
+        "gold": [
+          "chunk-e5624fd7"
+        ],
+        "missed_gold": [
+          "chunk-e5624fd7"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "d7ec470480ba47e97395207a216a55f772f0a82f3aff8fd8f14e256ede300cf0",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 6113501200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-204",
+      "question": "When a remote biometric identification system returns a match, how many people have to check it before the deployer can act on it, and is anyone exempt from that rule?",
+      "tags": [
+        "amount",
+        "exception",
+        "multi-part",
+        "cross-reference"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-7c57943f",
+          "rank": 1,
+          "score": 19.777959,
+          "heading": "(43)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-34b141b9",
+          "rank": 2,
+          "score": 17.862361,
+          "heading": "(42)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1884dcf3",
+          "rank": 3,
+          "score": 16.358355,
+          "heading": "(95)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e5c9e99e",
+          "rank": 4,
+          "score": 15.488786,
+          "heading": "(41)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f7110e56",
+          "rank": 5,
+          "score": 15.268349,
+          "heading": "(17)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-7c57943f",
+          "chunk-34b141b9",
+          "chunk-1884dcf3",
+          "chunk-e5c9e99e",
+          "chunk-f7110e56"
+        ],
+        "gold": [
+          "chunk-09cb4ec2"
+        ],
+        "missed_gold": [
+          "chunk-09cb4ec2"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "eb8775d3681fa22a6fd98de318c0d5814b8545d29e904e584fad9da6af91af34",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 6415758200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-205",
+      "question": "We build an AI tool that ranks job applicants. Our fairness team wants to use applicants' ethnicity data to test the model for bias. Are we allowed to, and what strings are attached?",
+      "tags": [
+        "user-phrasing",
+        "exception",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-0cef80da",
+          "rank": 1,
+          "score": 12.264043,
+          "heading": "the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be in",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49b90520",
+          "rank": 2,
+          "score": 12.168728,
+          "heading": "evance of the different parameters; the description of the expected output and output quality of the system; the decisio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f828e114",
+          "rank": 3,
+          "score": 12.162915,
+          "heading": "(6)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-79f20c7e",
+          "rank": 4,
+          "score": 10.772309,
+          "heading": "stem who fulfils eligibility and selection criteria, which shall be transparent and fair, and that national competent au",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3b244076",
+          "rank": 5,
+          "score": 9.924347,
+          "heading": "ol relating to alignment with human intent; chemical, biological, radiological, and nuclear risks, such as the ways in w",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-0cef80da",
+          "chunk-49b90520",
+          "chunk-f828e114",
+          "chunk-79f20c7e",
+          "chunk-3b244076"
+        ],
+        "gold": [
+          "chunk-c0accc61",
+          "chunk-ebb78ad0"
+        ],
+        "missed_gold": [
+          "chunk-c0accc61",
+          "chunk-ebb78ad0"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "6793ddf892afd98df95e9d2e93f54d7600445312b0e957025a0ea7408fc9ddbf",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 595,
+            "output_tokens": 9,
+            "total_duration_ns": 11168891900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-206",
+      "question": "We're a 15-person start-up with a high-risk AI product. Is there a lighter version of the technical file for small companies, or do we have to produce the same paperwork as a big vendor?",
+      "tags": [
+        "near-duplicate",
+        "user-phrasing",
+        "exception",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-7482f0e0",
+          "rank": 1,
+          "score": 18.643157,
+          "heading": "Article 11",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-78fa1e4a",
+          "rank": 2,
+          "score": 11.106685,
+          "heading": "re designed to operate with varying levels of autonomy, meaning that they have some degree of independence of actions fr",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-74cb962a",
+          "rank": 3,
+          "score": 11.097319,
+          "heading": "nisation legislation listed in Section A of Annex I, the product manufacturer shall be considered to be the provider of ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-28327d96",
+          "rank": 4,
+          "score": 11.037605,
+          "heading": "use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity ass",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d622b526",
+          "rank": 5,
+          "score": 10.847298,
+          "heading": "ANNEX IV",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-7482f0e0",
+          "chunk-78fa1e4a",
+          "chunk-74cb962a",
+          "chunk-28327d96",
+          "chunk-d622b526"
+        ],
+        "gold": [
+          "chunk-7482f0e0"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "10e50c37b8c5796c67b2bf165a5d3d3b5943f3d7ac69d181e44348088e9e07bf",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 409,
+            "output_tokens": 9,
+            "total_duration_ns": 2037168300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-207",
+      "question": "Someone could sneak doctored examples into the data we teach our model with, or tamper with an off-the-shelf model we build on top of. Does the Act expect a high-risk system to be protected against that?",
+      "tags": [
+        "user-phrasing",
+        "definition",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-8ac3ff6b",
+          "rank": 1,
+          "score": 18.109618,
+          "heading": "erabilities shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 2,
+          "score": 15.55955,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0a497cb8",
+          "rank": 3,
+          "score": 14.702368,
+          "heading": "(90)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49b90520",
+          "rank": 4,
+          "score": 14.621613,
+          "heading": "evance of the different parameters; the description of the expected output and output quality of the system; the decisio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-de60dd60",
+          "rank": 5,
+          "score": 14.506797,
+          "heading": "imations for model capabilities. The cumulative amount of computation used for training includes the computation used ac",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-8ac3ff6b",
+          "chunk-c221b8c8",
+          "chunk-0a497cb8",
+          "chunk-49b90520",
+          "chunk-de60dd60"
+        ],
+        "gold": [
+          "chunk-8ac3ff6b"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "8043272c9e9fd045d4169a7a27490f475cda70aa1c7f76a7b5fd211f5d850705",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 263,
+            "output_tokens": 9,
+            "total_duration_ns": 3554937800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-208",
+      "question": "What minimum accuracy percentage does the AI Act require a high-risk AI system to reach before it can be placed on the market?",
+      "tags": [
+        "unanswerable",
+        "amount"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-c4a6b3ef",
+          "rank": 1,
+          "score": 15.381266,
+          "heading": "Article 14",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5b10ba79",
+          "rank": 2,
+          "score": 14.720494,
+          "heading": "(65)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7482f0e0",
+          "rank": 3,
+          "score": 14.390481,
+          "heading": "Article 11",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-eefbb492",
+          "rank": 4,
+          "score": 13.930376,
+          "heading": "necessary information and documentation, including that referred to in paragraph 5, to demonstrate the conformity of a h",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8b09fbcc",
+          "rank": 5,
+          "score": 13.701818,
+          "heading": "Article 47",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-c4a6b3ef",
+          "chunk-5b10ba79",
+          "chunk-7482f0e0",
+          "chunk-eefbb492",
+          "chunk-8b09fbcc"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "e628123756af33e885a12f2c4460e0be9e21de54c616596167de4136b159213b",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1034,
+            "output_tokens": 9,
+            "total_duration_ns": 25825108200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-301",
+      "question": "We supply an AI system that ranks emergency calls for a regional ambulance service. It put a cardiac arrest call at low priority and the caller died, and we now suspect the ranking played a part. What is the latest we can report this to the regulator?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-77ac8337",
+          "rank": 1,
+          "score": 19.243722,
+          "heading": "urpose of detecting financial fraud;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5b3b938c",
+          "rank": 2,
+          "score": 13.930608,
+          "heading": "(81)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-21f07cbc",
+          "rank": 3,
+          "score": 11.168163,
+          "heading": "(11)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-70262118",
+          "rank": 4,
+          "score": 10.848452,
+          "heading": "(59)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d622b526",
+          "rank": 5,
+          "score": 10.742826,
+          "heading": "ANNEX IV",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-77ac8337",
+          "chunk-5b3b938c",
+          "chunk-21f07cbc",
+          "chunk-70262118",
+          "chunk-d622b526"
+        ],
+        "gold": [
+          "chunk-aef5f637"
+        ],
+        "missed_gold": [
+          "chunk-aef5f637"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "8989bf6a263a55223dae0cc70a1f490c8d612785f17df2f9ff38af64d7fea7af",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 6351888900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-302",
+      "question": "Our AI system that balances load on a regional electricity grid malfunctioned and caused a major breakdown in how the grid is run, and the damage is permanent. No one was hurt. What is our deadline for reporting it?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 1,
+          "score": 11.614432,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cfdfba84",
+          "rank": 2,
+          "score": 11.198813,
+          "heading": "ns until such mitigation takes place, or otherwise terminate it. The provider or prospective provider shall establish a ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1aab2300",
+          "rank": 3,
+          "score": 11.06054,
+          "heading": "lity with regard to operational decisions on how to ensure compliance of a product that contains one or more AI systems ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d954e2d1",
+          "rank": 4,
+          "score": 10.08258,
+          "heading": "Article 41",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c2c341ba",
+          "rank": 5,
+          "score": 9.820302,
+          "heading": "inference while building an AI system include machine learning approaches that learn from data how to achieve certain ob",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-ad2449c4",
+          "chunk-cfdfba84",
+          "chunk-1aab2300",
+          "chunk-d954e2d1",
+          "chunk-c2c341ba"
+        ],
+        "gold": [
+          "chunk-841b1d3e"
+        ],
+        "missed_gold": [
+          "chunk-841b1d3e"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fc2fb9e97aa070383e3ed339b78fb7454fc1eaa8034ae82925f08ccb151a64ce",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 6153631300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-303",
+      "question": "For how long must a provider of a high-risk AI system keep its EU declaration of conformity and its quality management system documentation available to the national competent authorities?",
+      "tags": [
+        "lookup",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-8b09fbcc",
+          "rank": 1,
+          "score": 36.044661,
+          "heading": "Article 47",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5d41c8b2",
+          "rank": 2,
+          "score": 33.4987,
+          "heading": "Article 18",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-16c626bf",
+          "rank": 3,
+          "score": 30.2461,
+          "heading": "and that an appropriate conformity assessment procedure has been carried out by the provider;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-21a39106",
+          "rank": 4,
+          "score": 27.631211,
+          "heading": "Article 16",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-707f44c4",
+          "rank": 5,
+          "score": 25.373979,
+          "heading": "ANNEX VII",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-8b09fbcc",
+          "chunk-5d41c8b2",
+          "chunk-16c626bf",
+          "chunk-21a39106",
+          "chunk-707f44c4"
+        ],
+        "gold": [
+          "chunk-5d41c8b2"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "dbfe24a327bffc2f55f6a5e4c58b0d6db28638fdd48c9a59994f6ad4156c2c99",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 6528220800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-304",
+      "question": "We're a bank using a vendor's high-risk credit scoring model. How long do we have to hang on to the logs it produces?",
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-c6dcf889",
+          "rank": 1,
+          "score": 13.187785,
+          "heading": "e activities that may be of potential interest for the European Central Bank’s prudential supervisory tasks as specified",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ffee38dc",
+          "rank": 2,
+          "score": 12.563814,
+          "heading": "(52) Council Regulation (EU) No 1024/2013 of 15 October 2013 conferring specific tasks on the European Central Bank conc",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-088471dc",
+          "rank": 3,
+          "score": 11.710021,
+          "heading": "es, and provided that coordination is ensured, another relevant authority may be identified by the Member State as marke",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d42932f8",
+          "rank": 4,
+          "score": 11.654085,
+          "heading": "Article 19",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0c61e5e9",
+          "rank": 5,
+          "score": 10.864428,
+          "heading": "(71)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-c6dcf889",
+          "chunk-ffee38dc",
+          "chunk-088471dc",
+          "chunk-d42932f8",
+          "chunk-0c61e5e9"
+        ],
+        "gold": [
+          "chunk-8e89224b"
+        ],
+        "missed_gold": [
+          "chunk-8e89224b"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fbf4829131286ac9accc44f9306e21ce880465440bc1bc96617d17af2516debf",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 5940957600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-305",
+      "question": "A private company runs a city's water supply and wants to use a high-risk AI system as a safety component for managing the network. Does it have to carry out a fundamental rights impact assessment first?",
+      "tags": [
+        "exception",
+        "cross-reference",
+        "scope"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-35cb4a9e",
+          "rank": 1,
+          "score": 28.043015,
+          "heading": "(96)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-9fe71833",
+          "rank": 2,
+          "score": 23.329041,
+          "heading": "Article 27",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-2f918882",
+          "rank": 3,
+          "score": 20.314356,
+          "heading": "referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to th",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-94b0336d",
+          "rank": 4,
+          "score": 19.069064,
+          "heading": "the high-risk AI system, and should be updated when the deployer considers that any of the relevant factors have changed",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ac7d72da",
+          "rank": 5,
+          "score": 19.036803,
+          "heading": "harm likely to have an impact on the categories of natural persons or groups of persons identified pursuant to point (c)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "retrieved": [
+          "chunk-35cb4a9e",
+          "chunk-9fe71833",
+          "chunk-2f918882",
+          "chunk-94b0336d",
+          "chunk-ac7d72da"
+        ],
+        "gold": [
+          "chunk-411acf09",
+          "chunk-9fe71833"
+        ],
+        "missed_gold": [
+          "chunk-411acf09"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "3bf71ab579ec473a379446875ec87ce00b83cac7f2c42bfba9703bf99af50e9b",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 638,
+            "output_tokens": 9,
+            "total_duration_ns": 13037781100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-306",
+      "question": "Our news site publishes articles drafted by AI, but every piece is edited by a staff editor and the paper takes responsibility for it. Do we still have to label them as AI-generated?",
+      "tags": [
+        "exception",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-5270df60",
+          "rank": 1,
+          "score": 12.566788,
+          "heading": "(79)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-59e5e6f1",
+          "rank": 2,
+          "score": 11.483814,
+          "heading": "3. Distributors shall ensure that, while a high-risk AI system is under their responsibility, storage or transport condi",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7a4b7779",
+          "rank": 3,
+          "score": 11.39126,
+          "heading": "(136)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0ce3b934",
+          "rank": 4,
+          "score": 10.93907,
+          "heading": "on for deep fakes set out in this Regulation is limited to disclosure of the existence of such generated or manipulated ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0c11beb1",
+          "rank": 5,
+          "score": 10.433748,
+          "heading": "(29)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-5270df60",
+          "chunk-59e5e6f1",
+          "chunk-7a4b7779",
+          "chunk-0ce3b934",
+          "chunk-0c11beb1"
+        ],
+        "gold": [
+          "chunk-7b0727d9"
+        ],
+        "missed_gold": [
+          "chunk-7b0727d9"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "f740573008bc20a440164547f30ff2f709b496e65bdad1c29e96b38581b876a3",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 363,
+            "output_tokens": 9,
+            "total_duration_ns": 106874413700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-307",
+      "question": "We're a US startup and want to sell our high-risk AI recruitment tool to EU employers. Do we need someone based in the EU before launch, and what do they have to keep on file for the authorities?",
+      "tags": [
+        "multi-part",
+        "user-phrasing",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-086a80aa",
+          "rank": 1,
+          "score": 19.821039,
+          "heading": "ng of Article 79(1), the importer shall inform the provider of the system, the authorised representative and the market ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-9e870a04",
+          "rank": 2,
+          "score": 18.845497,
+          "heading": "(131)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0173a2c6",
+          "rank": 3,
+          "score": 16.23538,
+          "heading": "or using a high-risk AI system at the workplace, deployers who are employers shall inform workers’ representatives and t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8b09fbcc",
+          "rank": 4,
+          "score": 15.407058,
+          "heading": "Article 47",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ceb782d0",
+          "rank": 5,
+          "score": 14.716861,
+          "heading": "rights over their works or other subject matter to prevent text and data mining, unless this is done for the purposes of",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-086a80aa",
+          "chunk-9e870a04",
+          "chunk-0173a2c6",
+          "chunk-8b09fbcc",
+          "chunk-ceb782d0"
+        ],
+        "gold": [
+          "chunk-16c626bf",
+          "chunk-27c1cc1e"
+        ],
+        "missed_gold": [
+          "chunk-16c626bf",
+          "chunk-27c1cc1e"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "To address your question about selling your high-risk AI recruitment tool to EU employers, you need to appoint an authorised representative in the EU. This representative must be established in the Union, which in this context means the European Union. \n\nThe authorised representative must keep the following on file for the authorities:\n\n- The contact details of the provider that appointed them.\n- A copy of the EU declaration of conformity referred to in Article 47.\n- The technical documentation, if applicable.\n- If applicable, the certificate issued by the notified body.\n\nAdditionally, upon a reasoned request from a competent authority, you must provide them with all the information and documentation necessary to demonstrate the conformity of your high-risk AI system with the requirements set out in Section 2, including access to the logs automatically generated by the system, to the extent such logs are under the control of the provider.\n\nPlease note that these requirements are based on the information provided in the context and do not include all the details or requirements that might be present in the full regulation. It is advisable to consult with legal and regulatory experts for comprehensive guidance.",
+          "cached": true,
+          "cache_key": "9fa015993bf187d7bbee813f791079a925e5a0ce001b71d160b2a4d801f5e905",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 605,
+            "output_tokens": 220,
+            "total_duration_ns": 35888940350400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "partially_grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 8,
+              "supported_count": 5,
+              "supported_fraction": 0.625,
+              "mean_support": 0.6639,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "To address your question about selling your high-risk AI recruitment tool to EU employers, you need to appoint an authorised representative in the EU. This representative must be established in the Union, which in this context means the European Union.",
+                "Please note that these requirements are based on the information provided in the context and do not include all the details or requirements that might be present in the full regulation.",
+                "It is advisable to consult with legal and regulatory experts for comprehensive guidance."
+              ],
+              "claims": [
+                {
+                  "claim": "To address your question about selling your high-risk AI recruitment tool to EU employers, you need to appoint an authorised representative in the EU. This representative must be established in the Union, which in this context means the European Union.",
+                  "scored": true,
+                  "support": 0.3913,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "about",
+                    "address",
+                    "context",
+                    "employers",
+                    "european",
+                    "means",
+                    "must",
+                    "need",
+                    "question",
+                    "recruitment",
+                    "selling",
+                    "tool"
+                  ]
+                },
+                {
+                  "claim": "The authorised representative must keep the following on file for the authorities: - The contact details of the provider that appointed them.",
+                  "scored": true,
+                  "support": 0.75,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "file",
+                    "must",
+                    "them"
+                  ]
+                },
+                {
+                  "claim": "- A copy of the EU declaration of conformity referred to in Article 47.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- The technical documentation, if applicable.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "- If applicable, the certificate issued by the notified body.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Additionally, upon a reasoned request from a competent authority, you must provide them with all the information and documentation necessary to demonstrate the conformity of your high-risk AI system with the requirements set out in Section 2, including access to the logs automatically generated by the system, to the extent such logs are under the control of the provider.",
+                  "scored": true,
+                  "support": 0.8571,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "additionally",
+                    "must",
+                    "them",
+                    "you",
+                    "your"
+                  ]
+                },
+                {
+                  "claim": "Please note that these requirements are based on the information provided in the context and do not include all the details or requirements that might be present in the full regulation.",
+                  "scored": true,
+                  "support": 0.3125,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "based",
+                    "context",
+                    "do",
+                    "full",
+                    "include",
+                    "might",
+                    "not",
+                    "note",
+                    "please",
+                    "present",
+                    "provided"
+                  ]
+                },
+                {
+                  "claim": "It is advisable to consult with legal and regulatory experts for comprehensive guidance.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "advisable",
+                    "comprehensive",
+                    "consult",
+                    "experts",
+                    "guidance",
+                    "legal",
+                    "regulatory"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2995a6c53424"
+        ],
+        "grounding_score": {
+          "n": 1,
+          "mean": 0.625,
+          "stdev": null,
+          "ci95": null
+        },
+        "grounding_score_range": [
+          0.625,
+          0.625
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-308",
+      "question": "What sections does the Commission's official template for the post-market monitoring plan contain?",
+      "tags": [
+        "unanswerable",
+        "lookup"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-49f627d8",
+          "rank": 1,
+          "score": 25.106878,
+          "heading": "monitoring plan shall be part of the technical documentation referred to in Annex IV. The Commission shall adopt an impl",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f15be3f7",
+          "rank": 2,
+          "score": 17.886303,
+          "heading": "system through its lifecycle;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-eabed58e",
+          "rank": 3,
+          "score": 17.419521,
+          "heading": "Article 72",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f0ed72e5",
+          "rank": 4,
+          "score": 13.999903,
+          "heading": "ity with the common specifications referred to in paragraph 1, or parts of those specifications, shall be presumed to be",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a467d2d1",
+          "rank": 5,
+          "score": 13.414826,
+          "heading": "SECTION 1",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-49f627d8",
+          "chunk-f15be3f7",
+          "chunk-eabed58e",
+          "chunk-f0ed72e5",
+          "chunk-a467d2d1"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "573fa1a6024374b5314c9ddf721b236bade1ff6323ac0f144ab455dd3cb3b5ed",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 907,
+            "output_tokens": 9,
+            "total_duration_ns": 14405524800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-401",
+      "question": "We're training a big foundation model. How much training compute makes it presumed to be a systemic-risk model, and how long do we have to tell the Commission once we cross that line?",
+      "tags": [
+        "amount",
+        "deadline",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-e6992b0b",
+          "rank": 1,
+          "score": 28.469839,
+          "heading": "(112)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0cef80da",
+          "rank": 2,
+          "score": 23.438606,
+          "heading": "the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be in",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c1ea2095",
+          "rank": 3,
+          "score": 22.555537,
+          "heading": "Article 51",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 4,
+          "score": 22.067128,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f59d1653",
+          "rank": 5,
+          "score": 21.400339,
+          "heading": "ANNEX XIII",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "retrieved": [
+          "chunk-e6992b0b",
+          "chunk-0cef80da",
+          "chunk-c1ea2095",
+          "chunk-c221b8c8",
+          "chunk-f59d1653"
+        ],
+        "gold": [
+          "chunk-bf989c0d",
+          "chunk-c1ea2095"
+        ],
+        "missed_gold": [
+          "chunk-bf989c0d"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor a general-purpose AI model to be notified to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+          "cached": true,
+          "cache_key": "9d312f4f24fb73f01540f5412c6523505137f617489f88fb5fe2ceb190d65ac2",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 93,
+            "total_duration_ns": 23564171200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "partially_grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For a general-purpose AI model to be notified to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "a92ee9004247"
+        ],
+        "grounding_score": {
+          "n": 1,
+          "mean": 1.0,
+          "stdev": null,
+          "ci95": null
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-402",
+      "question": "If we publish our model as open source and anyone can download the weights, do we still have to do all the paperwork the Act asks of model makers? Does that change if our model is big enough to be flagged as a systemic-risk model?",
+      "tags": [
+        "exception",
+        "scope",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-e18ffd7f",
+          "rank": 1,
+          "score": 42.968002,
+          "heading": "(102)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0ec10b60",
+          "rank": 2,
+          "score": 41.270283,
+          "heading": "(104)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-25d42c1f",
+          "rank": 3,
+          "score": 37.265124,
+          "heading": "authorised representative shall terminate the mandate if it considers or has reason to consider the provider to be actin",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-571e7f91",
+          "rank": 4,
+          "score": 37.018433,
+          "heading": "ionally does not present systemic risks, and that it thus should not be classified as a general-purpose AI model with sy",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 5,
+          "score": 35.654722,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-e18ffd7f",
+          "chunk-0ec10b60",
+          "chunk-25d42c1f",
+          "chunk-571e7f91",
+          "chunk-c221b8c8"
+        ],
+        "gold": [
+          "chunk-83c67b66"
+        ],
+        "missed_gold": [
+          "chunk-83c67b66"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "1e0b3b23581f61b5a8b82b99124377e5c37f7c199782bd0895acb49c80e3e3a4",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 415,
+            "output_tokens": 9,
+            "total_duration_ns": 7125245500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-403",
+      "question": "Our AI is a safety component in a new medical device we're bringing to market, and the device needs a notified body assessment. From what date do the AI Act's high-risk rules actually apply to us?",
+      "tags": [
+        "deadline",
+        "cross-reference",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-a7fb7743",
+          "rank": 1,
+          "score": 27.169869,
+          "heading": "h-risk AI system in accordance with this Regulation. Those provisions should apply without prejudice to more specific pr",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-54aca34c",
+          "rank": 2,
+          "score": 19.820491,
+          "heading": "Article 6",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c969c683",
+          "rank": 3,
+          "score": 17.277418,
+          "heading": "ecessary for the operations of the conformity assessment body, or the use of such high-risk AI systems for personal purp",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-59322b0e",
+          "rank": 4,
+          "score": 17.245111,
+          "heading": "f any) for its validity and the data necessary for the identification of the AI system.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ba35d707",
+          "rank": 5,
+          "score": 17.116605,
+          "heading": "(87)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-a7fb7743",
+          "chunk-54aca34c",
+          "chunk-c969c683",
+          "chunk-59322b0e",
+          "chunk-ba35d707"
+        ],
+        "gold": [
+          "chunk-9458e753"
+        ],
+        "missed_gold": [
+          "chunk-9458e753"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "8c0075cfa94bc1302aca6c40cc5cb9d5052fbc790e6eb7f9282fa3f0482c58e7",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 355,
+            "output_tokens": 9,
+            "total_duration_ns": 6076204600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-404",
+      "question": "What's the maximum fine a company can get for using one of the banned AI practices?",
+      "tags": [
+        "amount",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-9d9ef739",
+          "rank": 1,
+          "score": 7.926286,
+          "heading": "(28)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3cbc16d8",
+          "rank": 2,
+          "score": 7.366108,
+          "heading": "(63)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49c9a4b1",
+          "rank": 3,
+          "score": 7.286277,
+          "heading": "ions for providers and deployers pursuant to Article 50.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a54ece1c",
+          "rank": 4,
+          "score": 7.26295,
+          "heading": "that one of the languages determined and accepted by them for relevant providers’ documentation and for communication wi",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3149ee96",
+          "rank": 5,
+          "score": 7.019501,
+          "heading": "scription of the elements of the model and of the process for its development, including:",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-9d9ef739",
+          "chunk-3cbc16d8",
+          "chunk-49c9a4b1",
+          "chunk-a54ece1c",
+          "chunk-3149ee96"
+        ],
+        "gold": [
+          "chunk-1bb3efe9"
+        ],
+        "missed_gold": [
+          "chunk-1bb3efe9"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fc05307a27731efec6d44caae5ac86ad3bde4107031db2875f70f97c73e1abd3",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 7938916000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-405",
+      "question": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right?",
+      "tags": [
+        "exception",
+        "amount",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-49c9a4b1",
+          "rank": 1,
+          "score": 37.77476,
+          "heading": "ions for providers and deployers pursuant to Article 50.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1bb3efe9",
+          "rank": 2,
+          "score": 23.546927,
+          "heading": "eferred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an under",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-dfb8bba2",
+          "rank": 3,
+          "score": 22.997948,
+          "heading": "Article 101",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7482f0e0",
+          "rank": 4,
+          "score": 15.169673,
+          "heading": "Article 11",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e20ccc9e",
+          "rank": 5,
+          "score": 10.638059,
+          "heading": "more AI systems taking into account the similarity of the intended purpose of the relevant systems.",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-49c9a4b1",
+          "chunk-1bb3efe9",
+          "chunk-dfb8bba2",
+          "chunk-7482f0e0",
+          "chunk-e20ccc9e"
+        ],
+        "gold": [
+          "chunk-49c9a4b1"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right? [chunk-49c9a4b1]",
+          "cached": true,
+          "cache_key": "15ed7742ff82f68ae7da6009f6e0a20ee60791486f71c83dec1540d2705dd946",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 417,
+            "output_tokens": 50,
+            "total_duration_ns": 9300879300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "partially_grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-49c9a4b1"
+              ],
+              "citation_count": 1,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 1,
+              "supported_fraction": 0.5,
+              "mean_support": 0.55,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right?"
+              ],
+              "claims": [
+                {
+                  "claim": "A small start-up gave misleading information to a national authority when asked.",
+                  "scored": true,
+                  "support": 0.6,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "asked",
+                    "authority",
+                    "gave",
+                    "small"
+                  ]
+                },
+                {
+                  "claim": "Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right?",
+                  "scored": true,
+                  "support": 0.5,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "cap",
+                    "euros",
+                    "million",
+                    "right"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "511725b3eb32"
+        ],
+        "grounding_score": {
+          "n": 1,
+          "mean": 0.5,
+          "stdev": null,
+          "ci95": null
+        },
+        "grounding_score_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-406",
+      "question": "If an EU agency itself deploys a prohibited AI system, who can fine it and what is the most it can be fined?",
+      "tags": [
+        "amount",
+        "scope",
+        "near-duplicate",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-46f8cf91",
+          "rank": 1,
+          "score": 13.762018,
+          "heading": "consent in accordance with Article 61, or in the case of law enforcement, where the seeking of informed consent would pr",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-61d698a2",
+          "rank": 2,
+          "score": 12.856774,
+          "heading": "te the damage suffered by affected persons;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e5a28309",
+          "rank": 3,
+          "score": 12.495716,
+          "heading": "(73)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-12b724e4",
+          "rank": 4,
+          "score": 12.363753,
+          "heading": "secrets.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-924f258b",
+          "rank": 5,
+          "score": 11.863347,
+          "heading": "Article 100",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-46f8cf91",
+          "chunk-61d698a2",
+          "chunk-e5a28309",
+          "chunk-12b724e4",
+          "chunk-924f258b"
+        ],
+        "gold": [
+          "chunk-61d698a2",
+          "chunk-924f258b"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "746f844b9a6f93c39e5fb9cfba0622ea442a54d2a882472d63495f4d14b7e178",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 614,
+            "output_tokens": 9,
+            "total_duration_ns": 14031013500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-407",
+      "question": "The general-purpose AI model rules started applying in August 2025. Could the Commission fine a GPAI provider from that date too?",
+      "tags": [
+        "deadline",
+        "exception",
+        "cross-reference",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-6a51b803",
+          "rank": 1,
+          "score": 23.180747,
+          "heading": "May 2025 in view of enabling providers to demonstrate compliance on time. The AI Office should ensure that classificatio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8236f888",
+          "rank": 2,
+          "score": 19.599865,
+          "heading": "ed on the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to sign",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b3074fa6",
+          "rank": 3,
+          "score": 18.889938,
+          "heading": "(179)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 4,
+          "score": 16.870354,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-de60dd60",
+          "rank": 5,
+          "score": 15.825983,
+          "heading": "imations for model capabilities. The cumulative amount of computation used for training includes the computation used ac",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-6a51b803",
+          "chunk-8236f888",
+          "chunk-b3074fa6",
+          "chunk-c221b8c8",
+          "chunk-de60dd60"
+        ],
+        "gold": [
+          "chunk-59359449"
+        ],
+        "missed_gold": [
+          "chunk-59359449"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "e0fad4e59e4d88454663050754ff8f5676c374ef51489e08434aedca9159f8d6",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 6049498000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-408",
+      "question": "Which models are currently on the Commission's list of general-purpose AI models with systemic risk?",
+      "tags": [
+        "unanswerable",
+        "scope"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-88327e48",
+          "rank": 1,
+          "score": 23.178064,
+          "heading": "(173)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b08449d7",
+          "rank": 2,
+          "score": 21.83477,
+          "heading": "(113)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c0f1a72f",
+          "rank": 3,
+          "score": 21.291318,
+          "heading": "hall take the request into account and may decide to reassess whether the general-purpose AI model can still be consider",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-083775d3",
+          "rank": 4,
+          "score": 19.730203,
+          "heading": "Article 55",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cd49e4df",
+          "rank": 5,
+          "score": 19.606842,
+          "heading": "SECTION 3",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-88327e48",
+          "chunk-b08449d7",
+          "chunk-c0f1a72f",
+          "chunk-083775d3",
+          "chunk-cd49e4df"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "2c61328149005c7cac576fee800c6451665cf3279d5bd27c8473c56b68a79c57",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 895,
+            "output_tokens": 9,
+            "total_duration_ns": 19952926000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-501",
+      "question": "We license a vendor's AI tool that ranks job candidates and resell it to our clients under our own brand. We're just reselling it, so the compliance sign-off and the CE mark stay the vendor's problem, right?",
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "scope",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-1f25e97a",
+          "rank": 1,
+          "score": 12.559434,
+          "heading": "(129)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-bae47b53",
+          "rank": 2,
+          "score": 12.556787,
+          "heading": "systems intended to be used to determine access or admission or to assign natural persons to educational and vocational ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 3,
+          "score": 12.260362,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e5624fd7",
+          "rank": 4,
+          "score": 12.179401,
+          "heading": "geted job advertisements, to analyse and filter job applications, and to evaluate candidates;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0ec10b60",
+          "rank": 5,
+          "score": 11.500347,
+          "heading": "(104)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-1f25e97a",
+          "chunk-bae47b53",
+          "chunk-ad2449c4",
+          "chunk-e5624fd7",
+          "chunk-0ec10b60"
+        ],
+        "gold": [
+          "chunk-17b7a0f2",
+          "chunk-72c4f734"
+        ],
+        "missed_gold": [
+          "chunk-17b7a0f2",
+          "chunk-72c4f734"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "a2a464d0f5cccbb178f3fb23ef29be8a0f4f55383c86c28292283389940e8886",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 582,
+            "output_tokens": 9,
+            "total_duration_ns": 12504183000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-502",
+      "question": "Our city council has used an AI tool to decide who qualifies for housing benefit since 2023. Everyone keeps telling us we must be fully compliant by August 2026. Is that really our deadline?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "user-phrasing",
+        "cross-reference"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-4538bbd3",
+          "rank": 1,
+          "score": 17.463118,
+          "heading": "ificant impact on persons’ livelihood and may infringe their fundamental rights, such as the right to social protection,",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 2,
+          "score": 15.91755,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8236f888",
+          "rank": 3,
+          "score": 14.814742,
+          "heading": "ed on the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to sign",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-caea3740",
+          "rank": 4,
+          "score": 13.486713,
+          "heading": "(53) Regulation (EU) 2023/988 of the European Parliament and of the Council of 10 May 2023 on general product safety, am",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-28db6268",
+          "rank": 5,
+          "score": 13.061609,
+          "heading": "(43) Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on ",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-4538bbd3",
+          "chunk-ad2449c4",
+          "chunk-8236f888",
+          "chunk-caea3740",
+          "chunk-28db6268"
+        ],
+        "gold": [
+          "chunk-8236f888"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "60b913defeb3ba18eaddcc29e3933c64dd04995f06351f7c962491c8756f4006",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 6722564700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-503",
+      "question": "My bank's AI turned down my mortgage application. Can I make someone explain why, and do I ask the bank or the company that built the software?",
+      "tags": [
+        "user-phrasing",
+        "cross-reference",
+        "exception",
+        "scope"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-088471dc",
+          "rank": 1,
+          "score": 14.613497,
+          "heading": "es, and provided that coordination is ensured, another relevant authority may be identified by the Member State as marke",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 2,
+          "score": 13.800176,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ffee38dc",
+          "rank": 3,
+          "score": 13.56706,
+          "heading": "(52) Council Regulation (EU) No 1024/2013 of 15 October 2013 conferring specific tasks on the European Central Bank conc",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d1c96d22",
+          "rank": 4,
+          "score": 10.289108,
+          "heading": "ed in such a way that, where relevant, they facilitate cross-border cooperation between national competent authorities.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c6dcf889",
+          "rank": 5,
+          "score": 9.827203,
+          "heading": "e activities that may be of potential interest for the European Central Bank’s prudential supervisory tasks as specified",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-088471dc",
+          "chunk-ad2449c4",
+          "chunk-ffee38dc",
+          "chunk-d1c96d22",
+          "chunk-c6dcf889"
+        ],
+        "gold": [
+          "chunk-35ef5aa1"
+        ],
+        "missed_gold": [
+          "chunk-35ef5aa1"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "4e39d3cca789403f32035cc9911155cc2ce8c148f1daed6018df9242e3c3a7b6",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 369,
+            "output_tokens": 9,
+            "total_duration_ns": 6693598100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-504",
+      "question": "Before launch we want to pilot our AI hiring screener with two real employers on live applicants. Do we need a regulator to sign off first, and how long can the pilot run?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-ceb782d0",
+          "rank": 1,
+          "score": 12.381685,
+          "heading": "rights over their works or other subject matter to prevent text and data mining, unless this is done for the purposes of",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-bbf8634a",
+          "rank": 2,
+          "score": 12.277658,
+          "heading": "aving security access to premises. That exclusion is justified by the fact that such systems are likely to have a minor ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49b90520",
+          "rank": 3,
+          "score": 10.519763,
+          "heading": "evance of the different parameters; the description of the expected output and output quality of the system; the decisio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c2c341ba",
+          "rank": 4,
+          "score": 9.903816,
+          "heading": "inference while building an AI system include machine learning approaches that learn from data how to achieve certain ob",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d622b526",
+          "rank": 5,
+          "score": 9.451034,
+          "heading": "ANNEX IV",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-ceb782d0",
+          "chunk-bbf8634a",
+          "chunk-49b90520",
+          "chunk-c2c341ba",
+          "chunk-d622b526"
+        ],
+        "gold": [
+          "chunk-76740678",
+          "chunk-f727343d"
+        ],
+        "missed_gold": [
+          "chunk-76740678",
+          "chunk-f727343d"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "73daaadb692fadfceb51564b14811cc976b9a8b43a182a4d7c175a59a011b02b",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 13010275700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-505",
+      "question": "We're a four-person startup with no investors or parent company, building an AI product the EU treats as high-risk. Do the breaks for small companies mean we can skip the formal quality process and the full technical paperwork?",
+      "tags": [
+        "exception",
+        "multi-part",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-09b479d8",
+          "rank": 1,
+          "score": 19.051955,
+          "heading": "(51)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c88df944",
+          "rank": 2,
+          "score": 14.509381,
+          "heading": "(46)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-78fa1e4a",
+          "rank": 3,
+          "score": 13.59244,
+          "heading": "re designed to operate with varying levels of autonomy, meaning that they have some degree of independence of actions fr",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-15e9aec6",
+          "rank": 4,
+          "score": 13.136622,
+          "heading": "Article 44",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-88327e48",
+          "rank": 5,
+          "score": 13.062382,
+          "heading": "(173)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-09b479d8",
+          "chunk-c88df944",
+          "chunk-78fa1e4a",
+          "chunk-15e9aec6",
+          "chunk-88327e48"
+        ],
+        "gold": [
+          "chunk-7482f0e0",
+          "chunk-cdd80aae"
+        ],
+        "missed_gold": [
+          "chunk-7482f0e0",
+          "chunk-cdd80aae"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "62fb04338bf44257ea6baf30f47eeb7219e2bd07b315f89b8a9176b65b602b59",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 620,
+            "output_tokens": 9,
+            "total_duration_ns": 13452733000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-506",
+      "question": "How much was Meta fined under the EU AI Act, and what was the breach?",
+      "tags": [
+        "unanswerable",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-12b724e4",
+          "rank": 1,
+          "score": 7.683111,
+          "heading": "secrets.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-6cfd8d08",
+          "rank": 2,
+          "score": 7.578031,
+          "heading": "pact assessment under Article 35 of Regulation (EU) 2016/679 or Article 27 of Directive (EU) 2016/680.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-59c00991",
+          "rank": 3,
+          "score": 7.497916,
+          "heading": "anges thereto. Member States shall make publicly available information on how competent authorities and single points of",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-41fae823",
+          "rank": 4,
+          "score": 7.310954,
+          "heading": "(80)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0cef80da",
+          "rank": 5,
+          "score": 7.013831,
+          "heading": "the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be in",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-12b724e4",
+          "chunk-6cfd8d08",
+          "chunk-59c00991",
+          "chunk-41fae823",
+          "chunk-0cef80da"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "0ff5de4a5b8894f106eb1af71b878b6bff1de5c0a3b02d310c435ed8de704562",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 22285213700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-507",
+      "question": "We're a California startup. In US dollars, what's the biggest fine we could face under the AI Act if one of our products breaks the rules?",
+      "tags": [
+        "unanswerable",
+        "amount",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-8d32430e",
+          "rank": 1,
+          "score": 12.715322,
+          "heading": "(83)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f9b9e23c",
+          "rank": 2,
+          "score": 12.301812,
+          "heading": "lity of the operator taking into account the technical and organisational measures implemented by it;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-163c87d1",
+          "rank": 3,
+          "score": 11.608398,
+          "heading": "(138)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c88df944",
+          "rank": 4,
+          "score": 10.340056,
+          "heading": "(46)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49c9a4b1",
+          "rank": 5,
+          "score": 9.392104,
+          "heading": "ions for providers and deployers pursuant to Article 50.",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-8d32430e",
+          "chunk-f9b9e23c",
+          "chunk-163c87d1",
+          "chunk-c88df944",
+          "chunk-49c9a4b1"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "05705f4e212af5027884af032d7c7a50bbf0d64a4c8f1770980c307a753506ac",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1185,
+            "output_tokens": 9,
+            "total_duration_ns": 25589663400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-508",
+      "question": "I read that the EU agreed in late 2025 to push back the start of the high-risk AI rules. What's the new start date?",
+      "tags": [
+        "unanswerable",
+        "deadline",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-6a51b803",
+          "rank": 1,
+          "score": 16.854202,
+          "heading": "May 2025 in view of enabling providers to demonstrate compliance on time. The AI Office should ensure that classificatio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-4562411d",
+          "rank": 2,
+          "score": 14.841919,
+          "heading": "Article 62",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a6034edd",
+          "rank": 3,
+          "score": 14.276067,
+          "heading": "(178)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-57b81a03",
+          "rank": 4,
+          "score": 14.250401,
+          "heading": "Article 12",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-7482f0e0",
+          "rank": 5,
+          "score": 13.838187,
+          "heading": "Article 11",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-6a51b803",
+          "chunk-4562411d",
+          "chunk-a6034edd",
+          "chunk-57b81a03",
+          "chunk-7482f0e0"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "bf9caee74503ce89a2564d926ece718e327704015ecbc24ebdbe328e582f1715",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1032,
+            "output_tokens": 9,
+            "total_duration_ns": 21596760700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 1,
+        "distinct_answers": 1,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": null,
+        "answer_fingerprints": [
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    }
+  ]
+}

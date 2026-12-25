@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:42:04+00:00",
+  "key": "ae8e86ca2d34b3c48e2a481f70e1dc0d2c9433a8e0c560336e18b17635b394ba",
+  "request": {
+    "model": "llama3.2:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-49c9a4b1]\n4. Non-compliance with any of the following provisions related to operators or notified bodies, other than those laid down in Articles 5, shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:\n\n(a)\n\nobligations of providers pursuant to Article 16;\n\n(b)\n\nobligations of authorised representatives pursuant to Article 22;\n\n(c)\n\nobligations of importers pursuant to Article 23;\n\n(d)\n\nobligations of distributors pursuant to Article 24;\n\n(e)\n\nobligations of deployers pursuant to Article 26;\n\n(f)\n\nrequirements and obligations of notified bodies pursuant to Article 31, Article 33(1), (3) and (4) or Article 34;\n\n(g)\n\ntransparency obligations for providers and deployers pursuant to Article 50.\n\n5. The supply of incorrect, incomplete or misleading information to notified bodies or national competent authorities in reply to a request shall be subject to administrative fines of up to EUR 7 500 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n\n6. In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower.\n\n7. When deciding whether to impose an administrative fine and when deciding on the amount of the administrative fine in each individual case, all relevant circumstances of the specific situation shall be taken into account and, as appropriate, regard shall be given to the following:\n\n(a)\n\nthe nature, gravity and duration of the infringement and of its consequences, taking into account the purpose of the AI system, as well as, where appropriate, the number of affected persons and the level of damage suffered by them;\n\nCLAIM\nThe supply of incorrect, incomplete or misleading information to notified bodies or national competent authorities in reply to a request shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"NOT_SUPPORTED\", \"confidence\": 0.0, \"reason\": \"The claim specifies EUR 15 000 000, while the passage specifies up to EUR 7 500 000.\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 628,
+      "output_tokens": 47,
+      "total_duration_ns": 9842779000,
+      "truncated": false
+    }
+  }
+}

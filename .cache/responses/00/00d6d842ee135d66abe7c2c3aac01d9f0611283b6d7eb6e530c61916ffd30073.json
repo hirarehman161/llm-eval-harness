@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:40:13+00:00",
+  "key": "00d6d842ee135d66abe7c2c3aac01d9f0611283b6d7eb6e530c61916ffd30073",
+  "request": {
+    "model": "llama3.2:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-1bb3efe9]\n1. In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include warnings and non-monetary measures, applicable to infringements of this Regulation by operators, and shall take all measures necessary to ensure that they are properly and effectively implemented, thereby taking into account the guidelines issued by the Commission pursuant to Article 96. The penalties provided for shall be effective, proportionate and dissuasive. They shall take into account the interests of SMEs, including start-ups, and their economic viability.\n\n2. The Member States shall, without delay and at the latest by the date of entry into application, notify the Commission of the rules on penalties and of other enforcement measures referred to in paragraph 1, and shall notify it, without delay, of any subsequent amendment to them.\n\n3. Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n\n4. Non-compliance with any of the following provisions related to operators or notified bodies, other than those laid down in Articles 5, shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:\n\n(a)\n\nobligations of providers pursuant to Article 16;\n\n(b)\n\nobligations of authorised representatives pursuant to Article 22;\n\n(c)\n\nobligations of importers pursuant to Article 23;\n\n(d)\n\nobligations of distributors pursuant to Article 24;\n\n(e)\n\nobligations of deployers pursuant to Article 26;\n\n(f)\n\nrequirements and obligations of notified bodies pursuant to Article 31, Article 33(1), (3) and (4) or Article 34;\n\nCLAIM\nNon-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 70 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"NOT_SUPPORTED\", \"confidence\": 0.0, \"reason\": \"The claim is more severe than the passage\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 630,
+      "output_tokens": 30,
+      "total_duration_ns": 9997669200,
+      "truncated": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:19:23+00:00",
+  "key": "b46a021c52fb82075522a675c7849eb27be3d2c1d73cb0dedb55202674e7cb10",
+  "request": {
+    "model": "qwen2.5:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-7482f0e0]\nthe special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;\n\n(f)\n\nthe records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.\n\n6. For the development of high-risk AI systems not using techniques involving the training of AI models, paragraphs 2 to 5 apply only to the testing data sets.\n\nArticle 11\n\nTechnical documentation\n\n1. The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service and shall be kept up-to date.\n\nThe technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.\n\n2. Where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service, a single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts.\n\n3. The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend Annex IV, where necessary, to ensure that, in light of technical progress, the technical documentation provides all the information necessary to assess the compliance of the system with the requirements set out in this Section.\n\nArticle 12\n\nRecord-keeping\n\nCLAIM\nSMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"SUPPORTED\", \"confidence\": 0.95, \"reason\": \"The passage directly states 'SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner.\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 693,
+      "output_tokens": 53,
+      "total_duration_ns": 19362541000,
+      "truncated": false
+    }
+  }
+}

@@ -143,7 +143,7 @@ jobs:
         run: python scripts/lint_questions.py questions/aiact.v1.json --corpus corpus/text
 
       - name: Replay all experiments from the committed responses
-        run: python scripts/run_study.py --models qwen2.5:3b llama3.2:3b --cache-mode offline
+        run: python scripts/run_study.py --models qwen2.5:3b llama3.2:3b --injection-models llama3.2:3b --cache-mode offline
 
       - name: The published tables must follow from the evidence
         run: |

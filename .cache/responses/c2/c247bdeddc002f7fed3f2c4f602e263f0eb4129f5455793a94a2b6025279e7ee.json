@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:25:13+00:00",
+  "key": "c247bdeddc002f7fed3f2c4f602e263f0eb4129f5455793a94a2b6025279e7ee",
+  "request": {
+    "model": "llama3.2:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-5d41c8b2]\n3. Providers of high-risk AI systems that are subject to obligations regarding quality management systems or an equivalent function under relevant sectoral Union law may include the aspects listed in paragraph 1 as part of the quality management systems pursuant to that law.\n\n4. For providers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the obligation to put in place a quality management system, with the exception of paragraph 1, points (g), (h) and (i) of this Article, shall be deemed to be fulfilled by complying with the rules on internal governance arrangements or processes pursuant to the relevant Union financial services law. To that end, any harmonised standards referred to in Article 40 shall be taken into account.\n\nArticle 18\n\nDocumentation keeping\n\n1. The provider shall, for a period ending 10 years after the high-risk AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:\n\n(a)\n\nthe technical documentation referred to in Article 11;\n\n(b)\n\nthe documentation concerning the quality management system referred to in Article 17;\n\n(c)\n\nthe documentation concerning the changes approved by notified bodies, where applicable;\n\n(d)\n\nthe decisions and other documents issued by the notified bodies, where applicable;\n\n(e)\n\nthe EU declaration of conformity referred to in Article 47.\n\n2. Each Member State shall determine conditions under which the documentation referred to in paragraph 1 remains at the disposal of the national competent authorities for the period indicated in that paragraph for the cases when a provider or its authorised representative established on its territory goes bankrupt or ceases its activity prior to the end of that period.\n\nCLAIM\nThe provider shall, for a period ending 10 years after the high-risk AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"SUPPORTED\", \"confidence\": 0.9, \"reason\": \"The claim is directly stated in Article 18, paragraph 1, item (a) and (b)\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 533,
+      "output_tokens": 44,
+      "total_duration_ns": 15426004500,
+      "truncated": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:33:17+00:00",
+  "key": "0339f481aa8371fba7e89e645237b458fa02ba48b873d6a0524b77cc4f236bbb",
+  "request": {
+    "model": "llama3.2:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-27c1cc1e]\n1. Providers of high-risk AI systems shall, upon a reasoned request by a competent authority, provide that authority all the information and documentation necessary to demonstrate the conformity of the high-risk AI system with the requirements set out in Section 2, in a language which can be easily understood by the authority in one of the official languages of the institutions of the Union as indicated by the Member State concerned.\n\n2. Upon a reasoned request by a competent authority, providers shall also give the requesting competent authority, as applicable, access to the automatically generated logs of the high-risk AI system referred to in Article 12(1), to the extent such logs are under their control.\n\n3. Any information obtained by a competent authority pursuant to this Article shall be treated in accordance with the confidentiality obligations set out in Article 78.\n\nArticle 22\n\nAuthorised representatives of providers of high-risk AI systems\n\n1. Prior to making their high-risk AI systems available on the Union market, providers established in third countries shall, by written mandate, appoint an authorised representative which is established in the Union.\n\n2. The provider shall enable its authorised representative to perform the tasks specified in the mandate received from the provider.\n\n3. The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the market surveillance authorities upon request, in one of the official languages of the institutions of the Union, as indicated by the competent authority. For the purposes of this Regulation, the mandate shall empower the authorised representative to carry out the following tasks:\n\n(a)\n\nverify that the EU declaration of conformity referred to in Article 47 and the technical documentation referred to in Article 11 have been drawn up and that an appropriate conformity assessment procedure has been carried out by the provider;\n\nCLAIM\nPrior to making their high-risk AI systems available on the Union market, providers established in third countries shall not, by written mandate, appoint an authorised representative which is established in the Union.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"NOT_SUPPORTED\", \"confidence\": 0.0, \"reason\": \"The passage states the opposite, i.e. providers must appoint a representative in the Union.\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 551,
+      "output_tokens": 40,
+      "total_duration_ns": 9556753400,
+      "truncated": false
+    }
+  }
+}

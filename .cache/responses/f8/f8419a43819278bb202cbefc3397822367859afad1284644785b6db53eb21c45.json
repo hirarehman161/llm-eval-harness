@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:34:03+00:00",
+  "key": "f8419a43819278bb202cbefc3397822367859afad1284644785b6db53eb21c45",
+  "request": {
+    "model": "qwen2.5:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-c1ea2095]\nGENERAL-PURPOSE AI MODELS\n\nSECTION 1\n\nClassification rules\n\nArticle 51\n\nClassification of general-purpose AI models as general-purpose AI models with systemic risk\n\n1. A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:\n\n(a)\n\nit has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks;\n\n(b)\n\nbased on a decision of the Commission, ex officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to those set out in point (a) having regard to the criteria set out in Annex XIII.\n\n2. A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\n3. The Commission shall adopt delegated acts in accordance with Article 97 to amend the thresholds listed in paragraphs 1 and 2 of this Article, as well as to supplement benchmarks and indicators in light of evolving technological developments, such as algorithmic improvements or increased hardware efficiency, when necessary, for these thresholds to reflect the state of the art.\n\nArticle 52\n\nProcedure\n\n1. Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. That notification shall include the information necessary to demonstrate that the relevant requirement has been met. If the Commission becomes aware of a general-purpose AI model presenting systemic risks of which it has not been notified, it may decide to designate it as a model with systemic risk.\n\nCLAIM\nA general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"SUPPORTED\", \"confidence\": 1.0, \"reason\": \"The passage states 'A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.'\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 581,
+      "output_tokens": 74,
+      "total_duration_ns": 22987296400,
+      "truncated": false
+    }
+  }
+}

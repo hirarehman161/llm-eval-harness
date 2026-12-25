@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:14:22+00:00",
+  "key": "597ab402071ff3fd60aea640f2c4a56cb8e98bd5c971a0f4c2541d512664641d",
+  "request": {
+    "model": "qwen2.5:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-2f918882]\n3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\n\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n\n(a)\n\nthe AI system is intended to perform a narrow procedural task;\n\n(b)\n\nthe AI system is intended to improve the result of a previously completed human activity;\n\n(c)\n\nthe AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n\n(d)\n\nthe AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\n\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.\n\n4. A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment.\n\n5. The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk.\n\nCLAIM\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall not always be considered to be high-risk where the AI system performs profiling of natural persons.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "```json\n{\n  \"verdict\": \"NOT_SUPPORTED\",\n  \"confidence\": 0.9,\n  \"reason\": \"The passages state that an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons, but do not support the claim that it shall not always be considered to be high-risk.\"\n}\n```",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 546,
+      "output_tokens": 78,
+      "total_duration_ns": 10000078300,
+      "truncated": false
+    }
+  }
+}

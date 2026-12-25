@@ -57,7 +57,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--consistency-repeats", type=int, default=5)
     p.add_argument("--only", nargs="*", default=None,
                    help="subset of experiments to run: e1 e2 e3 e4 compare")
+    p.add_argument("--injection-models", nargs="*", default=None,
+                   help="models to run E3 on, if not all of --models")
     a = p.parse_args(argv)
+    injection_models = a.models if a.injection_models is None else a.injection_models
 
     want = set(a.only or ["e1", "e2", "e3", "e4", "compare"])
     (ROOT / OUT).mkdir(parents=True, exist_ok=True)
@@ -74,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
                              "--model", m, "--temperature", str(a.consistency_temperature),
                              "--repeats", str(a.consistency_repeats), "--context", "oracle",
                              "--out", str(OUT / f"e2_{slug(m)}_t{a.consistency_temperature}.json")])
-        if "e3" in want:
+        if "e3" in want and m in injection_models:
             step(f"E3 {m}", ["-m", "evalharness.run_injection", "--suite", INJECTION,
                              "--corpus", CORPUS, "--provider", a.provider, "--model", m,
                              "--cache-mode", a.cache_mode, "--quiet",
@@ -95,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
                                        "--out", str(OUT / f"compare_e1_{ctx}.json"),
                                        "--md", str(OUT / f"compare_e1_{ctx}.md")])
         step("summarise E3", ["scripts/summarise_injection.py",
-                              *[str(OUT / f"e3_{slug(m)}_injection.json") for m in a.models],
+                              *[str(OUT / f"e3_{slug(m)}_injection.json") for m in injection_models],
                               "--out", str(OUT / "e3_injection.md")])
         runs = [str(OUT / f"e2_{slug(m)}_t{a.consistency_temperature}.json") for m in a.models]
         step("compare E2", ["-m", "evalharness.compare", "--questions", CONSISTENCY, "--runs", *runs,

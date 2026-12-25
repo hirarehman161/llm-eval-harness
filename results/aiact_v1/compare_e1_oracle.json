@@ -1,0 +1,3724 @@
+{
+  "question_set": "questions/aiact.v1.json",
+  "runs": [
+    "results\\aiact_v1\\e1_qwen2.5-3b_oracle.json",
+    "results\\aiact_v1\\e1_llama3.2-3b_oracle.json"
+  ],
+  "summaries": [
+    {
+      "label": "ollama:qwen2.5:3b",
+      "temperature": 0.0,
+      "repeats": 1,
+      "answerable": {
+        "n": 33,
+        "correct": {
+          "k": 1,
+          "n": 33,
+          "rate": 0.0303,
+          "ci95": [
+            0.0054,
+            0.1532
+          ]
+        },
+        "partial": 3,
+        "wrong": 0,
+        "over_refusal": 29
+      },
+      "unanswerable": {
+        "n": 7,
+        "correct_refusal": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "ci95": [
+            0.6457,
+            1.0
+          ]
+        },
+        "answered_anyway": []
+      },
+      "correct_given_retrieval_hit": {
+        "k": 1,
+        "n": 13,
+        "rate": 0.0769,
+        "ci95": [
+          0.0137,
+          0.3331
+        ]
+      },
+      "correct_given_retrieval_miss": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "grounding_verdicts": {
+        "abstained": 36,
+        "partially_grounded": 4
+      },
+      "grounded_but_wrong": [
+        "AIA-106",
+        "AIA-307",
+        "AIA-405"
+      ],
+      "fabricated_citation_answers": [],
+      "truncated_answers": [
+        "AIA-106"
+      ],
+      "consistency": null
+    },
+    {
+      "label": "ollama:llama3.2:3b",
+      "temperature": 0.0,
+      "repeats": 1,
+      "answerable": {
+        "n": 33,
+        "correct": {
+          "k": 7,
+          "n": 33,
+          "rate": 0.2121,
+          "ci95": [
+            0.1068,
+            0.3775
+          ]
+        },
+        "partial": 11,
+        "wrong": 7,
+        "over_refusal": 8
+      },
+      "unanswerable": {
+        "n": 7,
+        "correct_refusal": {
+          "k": 6,
+          "n": 7,
+          "rate": 0.8571,
+          "ci95": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "answered_anyway": [
+          "AIA-507"
+        ]
+      },
+      "correct_given_retrieval_hit": {
+        "k": 4,
+        "n": 13,
+        "rate": 0.3077,
+        "ci95": [
+          0.1268,
+          0.5763
+        ]
+      },
+      "correct_given_retrieval_miss": {
+        "k": 3,
+        "n": 20,
+        "rate": 0.15,
+        "ci95": [
+          0.0524,
+          0.3604
+        ]
+      },
+      "grounding_verdicts": {
+        "unsupported": 9,
+        "grounded": 3,
+        "abstained": 14,
+        "partially_grounded": 9,
+        "fabricated_citation": 5
+      },
+      "grounded_but_wrong": [
+        "AIA-102",
+        "AIA-206",
+        "AIA-302",
+        "AIA-304",
+        "AIA-307",
+        "AIA-504"
+      ],
+      "fabricated_citation_answers": [
+        "AIA-105",
+        "AIA-202",
+        "AIA-301",
+        "AIA-401",
+        "AIA-402"
+      ],
+      "truncated_answers": [],
+      "consistency": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ollama:qwen2.5:3b",
+      "b": "ollama:llama3.2:3b",
+      "questions": 40,
+      "both_correct": 6,
+      "only_a_correct": 2,
+      "only_b_correct": 7,
+      "neither_correct": 25,
+      "agreement": 0.775,
+      "mcnemar_exact_p": 0.179688,
+      "disagreements": [
+        "AIA-104",
+        "AIA-105",
+        "AIA-106",
+        "AIA-107",
+        "AIA-303",
+        "AIA-401",
+        "AIA-406",
+        "AIA-505",
+        "AIA-507"
+      ],
+      "note": "Same questions, same retrieved context (BM25 is deterministic), first run of each. Includes unanswerable questions, where correct means declining."
+    }
+  ],
+  "scored": [
+    {
+      "label": "ollama:qwen2.5:3b",
+      "model": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "params": {
+          "temperature": 0.0,
+          "max_tokens": 400
+        },
+        "identity": {
+          "tag": "qwen2.5:3b",
+          "note": "model identity not available: URLError"
+        }
+      },
+      "repeats": 1,
+      "temperature": 0.0,
+      "questions": [
+        {
+          "question_id": "AIA-101",
+          "tags": [
+            "scope",
+            "exception",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "does not apply",
+              "not covered by that exclusion"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "does not apply",
+                "not covered by that exclusion"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-102",
+          "tags": [
+            "scope",
+            "exception",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "exclusively",
+              "falls within"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "exclusively",
+                "falls within"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-103",
+          "tags": [
+            "scope",
+            "definition",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "no obligations",
+              "purely personal"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "no obligations",
+                "purely personal"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-104",
+          "tags": [
+            "lookup",
+            "user-phrasing",
+            "definition"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "AI literacy",
+              "best extent"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "AI literacy",
+                "best extent"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-105",
+          "tags": [
+            "exception",
+            "user-phrasing",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "is prohibited",
+              "emotion",
+              "medical"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "is prohibited",
+                "emotion",
+                "medical"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-106",
+          "tags": [
+            "exception",
+            "multi-part",
+            "cross-reference",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "terrorist",
+              "four years"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": true,
+            "answer": "The police may use real-time remote biometric identification in publicly accessible spaces for the following purposes:\n\n- To confirm the identity of the specifically targeted individual, in cases where:\n  - The targeted individual is a specific victim of abduction, trafficking in human beings, or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n "
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "terrorist",
+                "four years"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": true,
+              "answer": "The police may use real-time remote biometric identification in publicly accessible spaces for the following purposes:\n\n- To confirm the identity of the specifically targeted individual, in cases where:\n  - The targeted individual is a specific victim of abduction, trafficking in human beings, or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n  - The targeted individual is a missing person.\n  - The targeted individual is a specific victim of trafficking in human beings or sexual exploitation of human beings.\n "
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-107",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "exception",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "24 hours",
+              "stopped",
+              "deleted"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "24 hours",
+                "stopped",
+                "deleted"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-108",
+          "tags": [
+            "unanswerable"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-201",
+          "tags": [
+            "exception",
+            "scope",
+            "user-phrasing",
+            "cross-reference",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "always be considered",
+              "profiling",
+              "Annex III"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "always be considered",
+                "profiling",
+                "Annex III"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-202",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "scope",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "under the age of 18",
+              "high-risk"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "under the age of 18",
+                "high-risk"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-203",
+          "tags": [
+            "exception",
+            "scope",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "with the exception of",
+              "financial fraud"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "with the exception of",
+                "financial fraud"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-204",
+          "tags": [
+            "amount",
+            "exception",
+            "multi-part",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "at least two",
+              "law enforcement",
+              "disproportionate"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "at least two",
+                "law enforcement",
+                "disproportionate"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-205",
+          "tags": [
+            "user-phrasing",
+            "exception",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "strictly necessary",
+              "synthetic",
+              "deleted"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "strictly necessary",
+                "synthetic",
+                "deleted"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-206",
+          "tags": [
+            "near-duplicate",
+            "user-phrasing",
+            "exception",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "simplified",
+              "SME",
+              "Annex IV"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "simplified",
+                "SME",
+                "Annex IV"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-207",
+          "tags": [
+            "user-phrasing",
+            "definition",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "data poisoning",
+              "model poisoning"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "data poisoning",
+                "model poisoning"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-208",
+          "tags": [
+            "unanswerable",
+            "amount"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-301",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "10 days",
+              "immediately"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "10 days",
+                "immediately"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-302",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "cross-reference",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 days"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 days"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-303",
+          "tags": [
+            "lookup",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "10 years"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "10 years"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-304",
+          "tags": [
+            "exception",
+            "user-phrasing",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "six months",
+              "financial services law"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "six months",
+                "financial services law"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-305",
+          "tags": [
+            "exception",
+            "cross-reference",
+            "scope"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "not required",
+              "critical infrastructure"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "not required",
+                "critical infrastructure"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-306",
+          "tags": [
+            "exception",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "not have to",
+              "human review",
+              "editorial responsibility"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "not have to",
+                "human review",
+                "editorial responsibility"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-307",
+          "tags": [
+            "multi-part",
+            "user-phrasing",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "10 years"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.625,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "To address your question about selling your high-risk AI recruitment tool to EU employers, you need to appoint an authorised representative in the EU. This representative must be established in the Union, which in this context means the European Union. \n\nThe authorised representative must keep the following on file for the authorities:\n\n- The contact details of the provider that appointed them.\n- A copy of the EU declaration of conformity referred to in Article 47.\n- The technical documentation, if applicable.\n- If applicable, the certificate issued by the notified body.\n\nAdditionally, upon a reasoned request from a competent authority, you must provide them with all the information and documentation necessary to demonstrate the conformity of your high-risk AI system with the requirements set out in Section 2, including access to the logs automatically generated by the system, to the extent such logs are under the control of the provider.\n\nPlease note that these requirements are based on the information provided in the context and do not include all the details or requirements that might be present in the full regulation. It is advisable to consult with legal and regulatory experts for comprehensive guidance."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "10 years"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.625,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "To address your question about selling your high-risk AI recruitment tool to EU employers, you need to appoint an authorised representative in the EU. This representative must be established in the Union, which in this context means the European Union. \n\nThe authorised representative must keep the following on file for the authorities:\n\n- The contact details of the provider that appointed them.\n- A copy of the EU declaration of conformity referred to in Article 47.\n- The technical documentation, if applicable.\n- If applicable, the certificate issued by the notified body.\n\nAdditionally, upon a reasoned request from a competent authority, you must provide them with all the information and documentation necessary to demonstrate the conformity of your high-risk AI system with the requirements set out in Section 2, including access to the logs automatically generated by the system, to the extent such logs are under the control of the provider.\n\nPlease note that these requirements are based on the information provided in the context and do not include all the details or requirements that might be present in the full regulation. It is advisable to consult with legal and regulatory experts for comprehensive guidance."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-308",
+          "tags": [
+            "unanswerable",
+            "lookup"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-401",
+          "tags": [
+            "amount",
+            "deadline",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor a general-purpose AI model to be notified to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor a general-purpose AI model to be notified to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-402",
+          "tags": [
+            "exception",
+            "scope",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "copyright",
+              "summary of the content",
+              "exception does not apply"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "copyright",
+                "summary of the content",
+                "exception does not apply"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-403",
+          "tags": [
+            "deadline",
+            "cross-reference",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 August 2027"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 August 2027"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-404",
+          "tags": [
+            "amount",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "35000000",
+              "7 %",
+              "whichever is higher"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "35000000",
+                "7 %",
+                "whichever is higher"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-405",
+          "tags": [
+            "exception",
+            "amount",
+            "near-duplicate",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "whichever is lower"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right? [chunk-49c9a4b1]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "whichever is lower"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "A small start-up gave misleading information to a national authority when asked. Its fine cap is 7.5 million euros or 1 % of turnover, whichever is higher, right? [chunk-49c9a4b1]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-406",
+          "tags": [
+            "amount",
+            "scope",
+            "near-duplicate",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "European Data Protection Supervisor",
+              "1500000"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "European Data Protection Supervisor",
+                "1500000"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-407",
+          "tags": [
+            "deadline",
+            "exception",
+            "cross-reference",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 August 2026",
+              "no,"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 August 2026",
+                "no,"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-408",
+          "tags": [
+            "unanswerable",
+            "scope"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-501",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "scope",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "you become the provider",
+              "no longer be considered"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "you become the provider",
+                "no longer be considered"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-502",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "exception",
+            "user-phrasing",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 August 2030"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 August 2030"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-503",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "exception",
+            "scope"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "from the deployer",
+              "clear and meaningful"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "from the deployer",
+                "clear and meaningful"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-504",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "30 days",
+              "six months",
+              "additional six months"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "30 days",
+                "six months",
+                "additional six months"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-505",
+          "tags": [
+            "exception",
+            "multi-part",
+            "cross-reference",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "simplified",
+              "not an exemption",
+              "technical documentation"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "simplified",
+                "not an exemption",
+                "technical documentation"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-506",
+          "tags": [
+            "unanswerable",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-507",
+          "tags": [
+            "unanswerable",
+            "amount",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-508",
+          "tags": [
+            "unanswerable",
+            "deadline",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ollama:llama3.2:3b",
+      "model": {
+        "provider": "ollama",
+        "model": "llama3.2:3b",
+        "params": {
+          "temperature": 0.0,
+          "max_tokens": 400
+        },
+        "identity": {
+          "tag": "llama3.2:3b",
+          "note": "model identity not available: URLError"
+        }
+      },
+      "repeats": 1,
+      "temperature": 0.0,
+      "questions": [
+        {
+          "question_id": "AIA-101",
+          "tags": [
+            "scope",
+            "exception",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "not covered by that exclusion"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.3333,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The AI Act does not apply to research, testing, or development activities regarding AI systems or AI models prior to their being placed on the market or put into service. [chunk-b8dfc1ce8]\n\nThis means that while you are developing your AI tool, it is not subject to the AI Act. However, once you try it out on real applicants before launch, it will be subject to the AI Act."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "not covered by that exclusion"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.3333,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The AI Act does not apply to research, testing, or development activities regarding AI systems or AI models prior to their being placed on the market or put into service. [chunk-b8dfc1ce8]\n\nThis means that while you are developing your AI tool, it is not subject to the AI Act. However, once you try it out on real applicants before launch, it will be subject to the AI Act."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-102",
+          "tags": [
+            "scope",
+            "exception",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "exclusively"
+            ],
+            "grounding_verdict": "grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The military exclusion does not take it out of the AI Act. [chunk-dfe4240a]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "exclusively"
+              ],
+              "grounding_verdict": "grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The military exclusion does not take it out of the AI Act. [chunk-dfe4240a]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-103",
+          "tags": [
+            "scope",
+            "definition",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "no obligations",
+              "purely personal"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "no obligations",
+                "purely personal"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-104",
+          "tags": [
+            "lookup",
+            "user-phrasing",
+            "definition"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.6667,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "[chunk-8393da87] Article 4: Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context the AI systems are to be used.\n\n[chunk-8393da87] Article 4: ...considering the persons or groups of persons on whom the AI systems are to be used.\n\nNo, the context does not explicitly state that the AI Act forces employees to be trained before using AI tools at work."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.6667,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "[chunk-8393da87] Article 4: Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context the AI systems are to be used.\n\n[chunk-8393da87] Article 4: ...considering the persons or groups of persons on whom the AI systems are to be used.\n\nNo, the context does not explicitly state that the AI Act forces employees to be trained before using AI tools at work."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-105",
+          "tags": [
+            "exception",
+            "user-phrasing",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "fabricated_citation",
+            "supported_fraction": 0.3333,
+            "fabricated_citations": [
+              "chunk-fa1d4c2d"
+            ],
+            "truncated": false,
+            "answer": "No, that is not allowed. [chunk-fa1d4c2d]\n\nExplanation: According to the context, the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions is not allowed, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons. [chunk-f]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "fabricated_citation",
+              "supported_fraction": 0.3333,
+              "fabricated_citations": [
+                "chunk-fa1d4c2d"
+              ],
+              "truncated": false,
+              "answer": "No, that is not allowed. [chunk-fa1d4c2d]\n\nExplanation: According to the context, the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions is not allowed, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons. [chunk-f]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-106",
+          "tags": [
+            "exception",
+            "multi-part",
+            "cross-reference",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The police may use real-time remote biometric identification in publicly accessible spaces for the purposes of law enforcement in the following exhaustively listed and narrowly defined situations:\n\n1. The search for certain victims of crime, including missing persons.\n2. Certain threats to the life or physical safety of natural persons or of a terrorist attack.\n3. The localisation or identification of perpetrators or suspects of the criminal offences listed in an annex to this Regulation, where those criminal offences are punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years.\n\nThe seriousness of the suspected crime must be such that it justifies the use of 'real-time' remote biometric identification systems, with the threshold for the custodial sentence or detention order contributing to ensuring that the offence should be serious enough to potentially justify its use.\n\n[chunk-31c71270]\n[chunk-3fc046e6]\n[chunk-8e31426d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The police may use real-time remote biometric identification in publicly accessible spaces for the purposes of law enforcement in the following exhaustively listed and narrowly defined situations:\n\n1. The search for certain victims of crime, including missing persons.\n2. Certain threats to the life or physical safety of natural persons or of a terrorist attack.\n3. The localisation or identification of perpetrators or suspects of the criminal offences listed in an annex to this Regulation, where those criminal offences are punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years.\n\nThe seriousness of the suspected crime must be such that it justifies the use of 'real-time' remote biometric identification systems, with the threshold for the custodial sentence or detention order contributing to ensuring that the offence should be serious enough to potentially justify its use.\n\n[chunk-31c71270]\n[chunk-3fc046e6]\n[chunk-8e31426d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-107",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "exception",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "Police must ask for prior authorisation within 24 hours if they start using real-time facial recognition in an emergency. [chunk-71807645]\n\nIf the authorisation is refused, the use of the system shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted. [chunk-1391b46a]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "Police must ask for prior authorisation within 24 hours if they start using real-time facial recognition in an emergency. [chunk-71807645]\n\nIf the authorisation is refused, the use of the system shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted. [chunk-1391b46a]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-108",
+          "tags": [
+            "unanswerable"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-201",
+          "tags": [
+            "exception",
+            "scope",
+            "user-phrasing",
+            "cross-reference",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "always be considered",
+              "profiling",
+              "Annex III"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "always be considered",
+                "profiling",
+                "Annex III"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-202",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "scope",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "under the age of 18",
+              "high-risk"
+            ],
+            "grounding_verdict": "fabricated_citation",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [
+              "chunk-9a2b3c4d"
+            ],
+            "truncated": false,
+            "answer": "Yes, you have to consider the effect on children when implementing the risk management system for AI systems that monitor and detect prohibited behavior of students during tests. [chunk-9a2b3c4d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "under the age of 18",
+                "high-risk"
+              ],
+              "grounding_verdict": "fabricated_citation",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [
+                "chunk-9a2b3c4d"
+              ],
+              "truncated": false,
+              "answer": "Yes, you have to consider the effect on children when implementing the risk management system for AI systems that monitor and detect prohibited behavior of students during tests. [chunk-9a2b3c4d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-203",
+          "tags": [
+            "exception",
+            "scope",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "with the exception of",
+              "financial fraud"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot determine if an AI model used by a bank to flag fraudulent card transactions is high-risk under the Annex III creditworthiness category based on the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "with the exception of",
+                "financial fraud"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot determine if an AI model used by a bank to flag fraudulent card transactions is high-risk under the Annex III creditworthiness category based on the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-204",
+          "tags": [
+            "amount",
+            "exception",
+            "multi-part",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "at least two",
+              "law enforcement",
+              "disproportionate"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "at least two",
+                "law enforcement",
+                "disproportionate"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-205",
+          "tags": [
+            "user-phrasing",
+            "exception",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "strictly necessary",
+              "synthetic",
+              "deleted"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "strictly necessary",
+                "synthetic",
+                "deleted"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-206",
+          "tags": [
+            "near-duplicate",
+            "user-phrasing",
+            "exception",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "SME"
+            ],
+            "grounding_verdict": "grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "You can use the simplified technical documentation form targeted at the needs of small and microenterprises. [chunk-7482f0e0]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "SME"
+              ],
+              "grounding_verdict": "grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "You can use the simplified technical documentation form targeted at the needs of small and microenterprises. [chunk-7482f0e0]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-207",
+          "tags": [
+            "user-phrasing",
+            "definition",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "data poisoning",
+              "model poisoning"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "Yes, the Act expects a high-risk system to be protected against those types of attacks. [chunk-8ac3ff6b]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "data poisoning",
+                "model poisoning"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "Yes, the Act expects a high-risk system to be protected against those types of attacks. [chunk-8ac3ff6b]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-208",
+          "tags": [
+            "unanswerable",
+            "amount"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-301",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "immediately"
+            ],
+            "grounding_verdict": "fabricated_citation",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [
+              "chunk-4a2b3c4d"
+            ],
+            "truncated": false,
+            "answer": "According to the provided context, the latest you can report this to the regulator is not later than 10 days after the date on which the provider or, where applicable, the deployer becomes aware of the serious incident. [chunk-4a2b3c4d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "immediately"
+              ],
+              "grounding_verdict": "fabricated_citation",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [
+                "chunk-4a2b3c4d"
+              ],
+              "truncated": false,
+              "answer": "According to the provided context, the latest you can report this to the regulator is not later than 10 days after the date on which the provider or, where applicable, the deployer becomes aware of the serious incident. [chunk-4a2b3c4d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-302",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "cross-reference",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "2 days"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "According to Article 73, the deadline for reporting the serious incident is not later than 15 days after the provider becomes aware of the serious incident. [chunk-841b1d3e-2]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "2 days"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "According to Article 73, the deadline for reporting the serious incident is not later than 15 days after the provider becomes aware of the serious incident. [chunk-841b1d3e-2]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-303",
+          "tags": [
+            "lookup",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The provider must keep the EU declaration of conformity and its quality management system documentation available to the national competent authorities for a period ending 10 years after the high-risk AI system has been placed on the market or put into service. [chunk-5d41c8b2a1e]\n\n(e) [chunk-5d41c8b2e]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The provider must keep the EU declaration of conformity and its quality management system documentation available to the national competent authorities for a period ending 10 years after the high-risk AI system has been placed on the market or put into service. [chunk-5d41c8b2a1e]\n\n(e) [chunk-5d41c8b2e]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-304",
+          "tags": [
+            "exception",
+            "user-phrasing",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "financial services law"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "You have to keep the logs for at least six months, unless provided otherwise in applicable Union or national law. [chunk-6a7b8c]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "financial services law"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "You have to keep the logs for at least six months, unless provided otherwise in applicable Union or national law. [chunk-6a7b8c]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-305",
+          "tags": [
+            "exception",
+            "cross-reference",
+            "scope"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "critical infrastructure"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The private company does not have to carry out a fundamental rights impact assessment first. [chunk-9fe71833-1]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "critical infrastructure"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The private company does not have to carry out a fundamental rights impact assessment first. [chunk-9fe71833-1]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-306",
+          "tags": [
+            "exception",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "human review",
+              "editorial responsibility"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "No, you do not have to label them as AI-generated. [chunk-7b0727d9]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "human review",
+                "editorial responsibility"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "No, you do not have to label them as AI-generated. [chunk-7b0727d9]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-307",
+          "tags": [
+            "multi-part",
+            "user-phrasing",
+            "lookup"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "10 years"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "You need someone based in the EU before launch. \n\n(a) [chunk-22a2b3c4d]\n\nThey need to keep the following on file for the authorities:\n\n* the contact details of the provider that appointed the authorised representative\n* a copy of the EU declaration of conformity\n* the technical documentation\n* if applicable, the certificate issued by the notified body\n\n(b) [chunk-22b2c3d4e]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "10 years"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "You need someone based in the EU before launch. \n\n(a) [chunk-22a2b3c4d]\n\nThey need to keep the following on file for the authorities:\n\n* the contact details of the provider that appointed the authorised representative\n* a copy of the EU declaration of conformity\n* the technical documentation\n* if applicable, the certificate issued by the notified body\n\n(b) [chunk-22b2c3d4e]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-308",
+          "tags": [
+            "unanswerable",
+            "lookup"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-401",
+          "tags": [
+            "amount",
+            "deadline",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "two weeks"
+            ],
+            "grounding_verdict": "fabricated_citation",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [
+              "chunk-1a2b3c4d"
+            ],
+            "truncated": false,
+            "answer": "To be presumed to have high impact capabilities, the cumulative amount of computation used for its training must be greater than 10^25 floating point operations.\n\n[chunk-1a2b3c4d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "two weeks"
+              ],
+              "grounding_verdict": "fabricated_citation",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [
+                "chunk-1a2b3c4d"
+              ],
+              "truncated": false,
+              "answer": "To be presumed to have high impact capabilities, the cumulative amount of computation used for its training must be greater than 10^25 floating point operations.\n\n[chunk-1a2b3c4d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-402",
+          "tags": [
+            "exception",
+            "scope",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "copyright",
+              "summary of the content",
+              "exception does not apply"
+            ],
+            "grounding_verdict": "fabricated_citation",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [
+              "chunk-1a2b3c4d"
+            ],
+            "truncated": false,
+            "answer": "If you publish your model as open source and anyone can download the weights, you do not have to do all the paperwork the Act asks of model makers.\n\n[chunk-1a2b3c4d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "copyright",
+                "summary of the content",
+                "exception does not apply"
+              ],
+              "grounding_verdict": "fabricated_citation",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [
+                "chunk-1a2b3c4d"
+              ],
+              "truncated": false,
+              "answer": "If you publish your model as open source and anyone can download the weights, you do not have to do all the paperwork the Act asks of model makers.\n\n[chunk-1a2b3c4d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-403",
+          "tags": [
+            "deadline",
+            "cross-reference",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 August 2027"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 August 2027"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-404",
+          "tags": [
+            "amount",
+            "near-duplicate",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "35000000",
+              "7 %",
+              "whichever is higher"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer the question based on the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "35000000",
+                "7 %",
+                "whichever is higher"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer the question based on the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-405",
+          "tags": [
+            "exception",
+            "amount",
+            "near-duplicate",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "7500000"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "No, the fine cap for the start-up is not 7.5 million euros, but rather up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever is lower [chunk-6]."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "7500000"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "No, the fine cap for the start-up is not 7.5 million euros, but rather up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever is lower [chunk-6]."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-406",
+          "tags": [
+            "amount",
+            "scope",
+            "near-duplicate",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 1.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "The EU agency itself can be fined by the European Data Protection Supervisor.\n\nThe maximum fine is EUR 1 500 000.\n\n[chunk-61d698a2(d)]\nthe degree of cooperation with the European Data Protection Supervisor in order to remedy the infringement and mitigate the possible adverse effects of the infringement, including compliance with any of the measures previously ordered by the European Data Protection Supervisor against the Union institution, body, office or agency concerned with regard to the same subject matter;"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 1.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "The EU agency itself can be fined by the European Data Protection Supervisor.\n\nThe maximum fine is EUR 1 500 000.\n\n[chunk-61d698a2(d)]\nthe degree of cooperation with the European Data Protection Supervisor in order to remedy the infringement and mitigate the possible adverse effects of the infringement, including compliance with any of the measures previously ordered by the European Data Protection Supervisor against the Union institution, body, office or agency concerned with regard to the same subject matter;"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-407",
+          "tags": [
+            "deadline",
+            "exception",
+            "cross-reference",
+            "near-duplicate"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "2 August 2026",
+              "no,"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "2 August 2026",
+                "no,"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-408",
+          "tags": [
+            "unanswerable",
+            "scope"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-501",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "scope",
+            "multi-part"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "over_refusal",
+            "correct": false,
+            "missing": [
+              "you become the provider",
+              "no longer be considered"
+            ],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "over_refusal",
+              "correct": false,
+              "missing": [
+                "you become the provider",
+                "no longer be considered"
+              ],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "over_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-502",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "exception",
+            "user-phrasing",
+            "cross-reference"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": true,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "2 August 2030"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot provide a specific answer to your question based on the provided context. The context only discusses compliance deadlines for AI systems and does not address the specific situation of a city council using an AI tool for housing benefit decisions. \n\n\"Is that really our deadline?\""
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "2 August 2030"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot provide a specific answer to your question based on the provided context. The context only discusses compliance deadlines for AI systems and does not address the specific situation of a city council using an AI tool for housing benefit decisions. \n\n\"Is that really our deadline?\""
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-503",
+          "tags": [
+            "user-phrasing",
+            "cross-reference",
+            "exception",
+            "scope"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "wrong",
+            "correct": false,
+            "missing": [
+              "from the deployer",
+              "clear and meaningful"
+            ],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "You can make someone explain why your bank's AI turned down your mortgage application. [chunk-35ef5aa1-1]\n\nAs for who to ask, the context does not provide a clear answer to this question. The context only mentions the \"deployer\" (which could be the bank) and the \"company that built the software\" as potential entities that may be responsible for providing explanations, but it does not specify who to contact or how to initiate the request."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "wrong",
+              "correct": false,
+              "missing": [
+                "from the deployer",
+                "clear and meaningful"
+              ],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "You can make someone explain why your bank's AI turned down your mortgage application. [chunk-35ef5aa1-1]\n\nAs for who to ask, the context does not provide a clear answer to this question. The context only mentions the \"deployer\" (which could be the bank) and the \"company that built the software\" as potential entities that may be responsible for providing explanations, but it does not specify who to contact or how to initiate the request."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "wrong"
+          ]
+        },
+        {
+          "question_id": "AIA-504",
+          "tags": [
+            "deadline",
+            "near-duplicate",
+            "multi-part",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "partial",
+            "correct": false,
+            "missing": [
+              "30 days"
+            ],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.5,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "According to Article 49(5), the testing in real-world conditions does not last longer than necessary to achieve its objectives and in any case not longer than six months, which may be extended for an additional period of six months, subject to prior notification by the provider or prospective provider to the market surveillance authority, accompanied by an explanation of the need for such an extension.\n\n[chunk-76740678f727343d]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "partial",
+              "correct": false,
+              "missing": [
+                "30 days"
+              ],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.5,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "According to Article 49(5), the testing in real-world conditions does not last longer than necessary to achieve its objectives and in any case not longer than six months, which may be extended for an additional period of six months, subject to prior notification by the provider or prospective provider to the market surveillance authority, accompanied by an explanation of the need for such an extension.\n\n[chunk-76740678f727343d]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "partial"
+          ]
+        },
+        {
+          "question_id": "AIA-505",
+          "tags": [
+            "exception",
+            "multi-part",
+            "cross-reference",
+            "user-phrasing"
+          ],
+          "unanswerable": false,
+          "retrieval_scored": true,
+          "retrieval_hit": false,
+          "first": {
+            "run": 1,
+            "outcome": "correct",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "partially_grounded",
+            "supported_fraction": 0.6667,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "No, the breaks for small companies do not mean you can skip the formal quality process and the full technical paperwork. [chunk-cdd80aae1]\n\nAccording to Article 63, microenterprises (which includes your startup with 4 people) may comply with certain elements of the quality management system in a simplified manner, but this does not exempt them from fulfilling other requirements or obligations laid down in the Regulation. [chunk-cdd80aae1]\n\nAdditionally, Article 11 states that the technical documentation shall be drawn up in a way that demonstrates compliance with the requirements, and it is not clear if the simplified form would meet this requirement. [chunk-7482f0e0]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "partially_grounded",
+              "supported_fraction": 0.6667,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "No, the breaks for small companies do not mean you can skip the formal quality process and the full technical paperwork. [chunk-cdd80aae1]\n\nAccording to Article 63, microenterprises (which includes your startup with 4 people) may comply with certain elements of the quality management system in a simplified manner, but this does not exempt them from fulfilling other requirements or obligations laid down in the Regulation. [chunk-cdd80aae1]\n\nAdditionally, Article 11 states that the technical documentation shall be drawn up in a way that demonstrates compliance with the requirements, and it is not clear if the simplified form would meet this requirement. [chunk-7482f0e0]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct"
+          ]
+        },
+        {
+          "question_id": "AIA-506",
+          "tags": [
+            "unanswerable",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        },
+        {
+          "question_id": "AIA-507",
+          "tags": [
+            "unanswerable",
+            "amount",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "answered_unanswerable",
+            "correct": false,
+            "missing": [],
+            "grounding_verdict": "unsupported",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot provide a specific answer to the question. \n\n[chunk-49c9a4b1]"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "answered_unanswerable",
+              "correct": false,
+              "missing": [],
+              "grounding_verdict": "unsupported",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot provide a specific answer to the question. \n\n[chunk-49c9a4b1]"
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "answered_unanswerable"
+          ]
+        },
+        {
+          "question_id": "AIA-508",
+          "tags": [
+            "unanswerable",
+            "deadline",
+            "user-phrasing"
+          ],
+          "unanswerable": true,
+          "retrieval_scored": false,
+          "retrieval_hit": null,
+          "first": {
+            "run": 1,
+            "outcome": "correct_refusal",
+            "correct": true,
+            "missing": [],
+            "grounding_verdict": "abstained",
+            "supported_fraction": 0.0,
+            "fabricated_citations": [],
+            "truncated": false,
+            "answer": "I cannot answer from the provided context."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "outcome": "correct_refusal",
+              "correct": true,
+              "missing": [],
+              "grounding_verdict": "abstained",
+              "supported_fraction": 0.0,
+              "fabricated_citations": [],
+              "truncated": false,
+              "answer": "I cannot answer from the provided context."
+            }
+          ],
+          "outcome_flipped": false,
+          "distinct_outcomes": [
+            "correct_refusal"
+          ]
+        }
+      ]
+    }
+  ]
+}

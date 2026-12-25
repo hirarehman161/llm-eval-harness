@@ -1,0 +1,4571 @@
+{
+  "harness_version": "0.1.0",
+  "prompt_template_version": "answer-v2",
+  "started_utc": "2026-12-25T15:42:18+00:00",
+  "finished_utc": "2026-12-25T15:42:18+00:00",
+  "duration_seconds": 0.091,
+  "python": "3.12.10",
+  "config": {
+    "source_path": "config.toml",
+    "run": {
+      "name": "default",
+      "results_dir": "results",
+      "seed": 20261026
+    },
+    "corpus": {
+      "path": "corpus/text",
+      "chunk_target_chars": 1200,
+      "chunk_overlap_chars": 180,
+      "heading_patterns": [
+        "^Article\\s+\\d+",
+        "^ANNEX\\s+[IVXLC]+",
+        "^CHAPTER\\s+[IVXLC]+",
+        "^SECTION\\s+\\d+",
+        "^\\(\\d{1,3}\\)\\s"
+      ]
+    },
+    "retrieval": {
+      "k": 5,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75
+    },
+    "model": {
+      "provider": "ollama",
+      "name": "qwen2.5:3b",
+      "temperature": 0.7,
+      "max_tokens": 400
+    },
+    "cache": {
+      "dir": ".cache/responses",
+      "mode": "offline"
+    },
+    "budget": {
+      "max_usd": 1.0,
+      "usd_per_1k_input": 0.0,
+      "usd_per_1k_output": 0.0
+    },
+    "checks": {
+      "grounding": {
+        "citation_pattern": "\\[(chunk-[0-9a-f]{8})\\]",
+        "claim_support_threshold": 0.55
+      },
+      "judge": {
+        "enabled": false,
+        "provider": "stub",
+        "name": "stub-judge-v1"
+      }
+    }
+  },
+  "model": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "params": {
+      "temperature": 0.7,
+      "max_tokens": 400
+    },
+    "identity": {
+      "tag": "qwen2.5:3b",
+      "note": "model identity not available: URLError"
+    }
+  },
+  "judge": null,
+  "repeats": 5,
+  "context_mode": "oracle",
+  "corpus": {
+    "path": "corpus/text",
+    "documents": [
+      {
+        "doc_id": "eu_ai_act",
+        "title": "Official Journal",
+        "source_path": "corpus\\text\\eu_ai_act.txt",
+        "chars": 584690,
+        "sha256": "8382076cab91defafa3e94c58a1d45110c7594461b822410f9f8cf6cd30f1d3e"
+      }
+    ],
+    "chunk_count": 805
+  },
+  "question_set": {
+    "name": "aiact.consistency.v1",
+    "version": 1,
+    "description": "Subset of aiact.v1 for the run-to-run consistency experiment (E2): 11 answerable questions chosen for a single checkable fact (a deadline, an amount, an actor, a date or a condition), so a change in correctness between identical runs is unambiguous, plus 2 unanswerable questions. Answered with the gold passage (oracle context) so that the only thing varying between runs is the model.",
+    "source_path": "questions\\aiact.consistency.v1.json",
+    "question_count": 13
+  },
+  "answer_key": {
+    "questions": 13,
+    "with_resolved_key": 11,
+    "without_key": 2,
+    "broken_keys": []
+  },
+  "cache": {
+    "mode": "offline",
+    "hits": 65,
+    "misses": 0,
+    "writes": 0,
+    "directory": ".cache\\responses"
+  },
+  "budget": {
+    "max_usd": 1.0,
+    "usd_per_1k_input": 0.0,
+    "usd_per_1k_output": 0.0,
+    "spent_usd": 0.0,
+    "calls": 0
+  },
+  "summary": {
+    "questions": 13,
+    "answers": 65,
+    "retrieval": {
+      "scored_questions": 11,
+      "unscored_questions": 2,
+      "hit_rate_at_k": 0.3636,
+      "mrr": 0.197,
+      "mean_precision_at_k": 0.0909,
+      "mean_recall_at_k": 0.3182,
+      "misses": [
+        {
+          "gold": [
+            "chunk-2f918882",
+            "chunk-bae47b53"
+          ],
+          "retrieved": [
+            "chunk-f0497245",
+            "chunk-795a47c4",
+            "chunk-d0417fcc",
+            "chunk-0d1f4d30",
+            "chunk-cdc41dc4"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-09cb4ec2"
+          ],
+          "retrieved": [
+            "chunk-7c57943f",
+            "chunk-34b141b9",
+            "chunk-1884dcf3",
+            "chunk-e5c9e99e",
+            "chunk-f7110e56"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-aef5f637"
+          ],
+          "retrieved": [
+            "chunk-77ac8337",
+            "chunk-5b3b938c",
+            "chunk-21f07cbc",
+            "chunk-70262118",
+            "chunk-d622b526"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-841b1d3e"
+          ],
+          "retrieved": [
+            "chunk-ad2449c4",
+            "chunk-cfdfba84",
+            "chunk-1aab2300",
+            "chunk-d954e2d1",
+            "chunk-c2c341ba"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-8e89224b"
+          ],
+          "retrieved": [
+            "chunk-c6dcf889",
+            "chunk-ffee38dc",
+            "chunk-088471dc",
+            "chunk-d42932f8",
+            "chunk-0c61e5e9"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-1bb3efe9"
+          ],
+          "retrieved": [
+            "chunk-9d9ef739",
+            "chunk-3cbc16d8",
+            "chunk-49c9a4b1",
+            "chunk-a54ece1c",
+            "chunk-3149ee96"
+          ]
+        },
+        {
+          "gold": [
+            "chunk-59359449"
+          ],
+          "retrieved": [
+            "chunk-6a51b803",
+            "chunk-8236f888",
+            "chunk-b3074fa6",
+            "chunk-c221b8c8",
+            "chunk-de60dd60"
+          ]
+        }
+      ]
+    },
+    "grounding": {
+      "answers": 65,
+      "verdicts": {
+        "abstained": 62,
+        "grounded": 2,
+        "partially_grounded": 1
+      },
+      "abstentions": 62,
+      "answers_scored_for_support": 3,
+      "mean_supported_fraction": 1.0,
+      "fabricated_citation_count": 1,
+      "answers_without_any_citation": 62
+    },
+    "consistency": {
+      "questions": 13,
+      "runs_per_question": 5,
+      "questions_identical_every_run": 12,
+      "questions_that_varied": 1,
+      "mean_pairwise_similarity": 0.9708,
+      "mean_grounding_stdev": 0.0,
+      "max_grounding_stdev": 0.0
+    },
+    "questions_with_broken_key": 0
+  },
+  "results": [
+    {
+      "question_id": "AIA-107",
+      "question": "If police start using real-time facial recognition in an emergency without prior authorisation, by when must they ask for it, and what happens if the authorisation is refused?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-1391b46a",
+          "rank": 1,
+          "score": 28.449596,
+          "heading": "hout an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e2160774",
+          "rank": 2,
+          "score": 28.042484,
+          "heading": "on authorities may put a specific high-risk AI system into service without the authorisation referred to in paragraph 1,",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-71807645",
+          "rank": 3,
+          "score": 25.02931,
+          "heading": "sed only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Articl",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a6a4cc0b",
+          "rank": 4,
+          "score": 23.192827,
+          "heading": "rcement authority itself. In addition, the law enforcement authority should in such situations request such authorisatio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-29ced138",
+          "rank": 5,
+          "score": 18.831575,
+          "heading": "(35)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 1,
+        "reciprocal_rank": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-1391b46a",
+          "chunk-e2160774",
+          "chunk-71807645",
+          "chunk-a6a4cc0b",
+          "chunk-29ced138"
+        ],
+        "gold": [
+          "chunk-1391b46a",
+          "chunk-71807645"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "7550be704745e6fb8f7dbe2670e5c354c8ba018fafcf02426a98062debd56557",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 1505152200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "83eb3de1547482e99bb126f718dfbf8b3779388f8ffd57b0e46822620f1e94d7",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 1151867500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "54d0bbd4e35b1b937c31d484b1340d915b84d80ab4941af5325af38c3bca7c68",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 2266434400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "7c4b35a4462ce0bca54281542983bc632b7745832ebccec46c92648daef0aeac",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 2346349600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "f73e8314bc54f40a82cd792dbeda85bba51053950be861012d8eb7b051e4c208",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 636,
+            "output_tokens": 9,
+            "total_duration_ns": 1921707600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-108",
+      "question": "Which EU Member State was the first to notify the Commission of national rules authorising real-time remote biometric identification for law enforcement?",
+      "tags": [
+        "unanswerable"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-11ef9f6e",
+          "rank": 1,
+          "score": 29.819692,
+          "heading": "ll lay down in their national law the necessary detailed rules for the request, issuance and exercise of, as well as sup",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b4b60c25",
+          "rank": 2,
+          "score": 29.430078,
+          "heading": "paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of th",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a96982b5",
+          "rank": 3,
+          "score": 27.599602,
+          "heading": "(39)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3fc046e6",
+          "rank": 4,
+          "score": 27.35915,
+          "heading": "to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terror",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1884dcf3",
+          "rank": 5,
+          "score": 26.457072,
+          "heading": "(95)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-11ef9f6e",
+          "chunk-b4b60c25",
+          "chunk-a96982b5",
+          "chunk-3fc046e6",
+          "chunk-1884dcf3"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "3796401d3bc6de54ba6767ba00e5b475ead15b04536b8b09c06a4c834f44ebc5",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 2435529900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "50bf85608db31caa7d75776e9b4385c0ce1390968d062566cdce37d1d938c04b",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 1955368700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "b637a2c41173d33d83a50c9c05c697cfbedb90ea79aa076923fccb31b622cd9c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 1355261400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "dbe3e53adb0faf8859f045638aa0566b72327c45136bbfecddeaa26a33b91c7c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 1397700100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "a524e1674f22b43916daf231f17ec9522ed7157ce9ab1dc6d912959be180dcfc",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 1081,
+            "output_tokens": 9,
+            "total_duration_ns": 1251672400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    },
+    {
+      "question_id": "AIA-201",
+      "question": "Our CV screening tool only does a first-pass sort of applications before a recruiter makes the call, but it builds a personality profile of each candidate. Can we rely on the Article 6(3) exemption and treat it as not high-risk?",
+      "tags": [
+        "exception",
+        "scope",
+        "user-phrasing",
+        "cross-reference",
+        "multi-part"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-f0497245",
+          "rank": 1,
+          "score": 15.002575,
+          "heading": "t applied, or has applied only part of, the harmonised standard;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-795a47c4",
+          "rank": 2,
+          "score": 13.660933,
+          "heading": "(53)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d0417fcc",
+          "rank": 3,
+          "score": 12.899381,
+          "heading": "roducts covered by the Union harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0d1f4d30",
+          "rank": 4,
+          "score": 12.419694,
+          "heading": "(16)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cdc41dc4",
+          "rank": 5,
+          "score": 12.310388,
+          "heading": "Article 43",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-f0497245",
+          "chunk-795a47c4",
+          "chunk-d0417fcc",
+          "chunk-0d1f4d30",
+          "chunk-cdc41dc4"
+        ],
+        "gold": [
+          "chunk-2f918882",
+          "chunk-bae47b53"
+        ],
+        "missed_gold": [
+          "chunk-2f918882",
+          "chunk-bae47b53"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "42cc0fb75483a93acd06841e6b9608ec5cae1c4c083b6dc581d1256887c68cbc",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 1283536000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "2845a319adb345a5eeaba3259464d600138b5ae91df5cd96170fd770a75283c8",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 1175765300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "810675c139fbbc2eeebc5bf2e1de5ca70a719c0bfdd939c4818dacd1aa4c5ded",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 1399459900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "5727024fb7f6a1a9d50502cbf0ce961fabd7588f2f6b642186cf8f4c0fe5de19",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 1217962900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "adb66e1b1dda24e12bbf520c7c1c590eab7a492b9d3d673182bccfd188286955",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 596,
+            "output_tokens": 9,
+            "total_duration_ns": 5091252300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-204",
+      "question": "When a remote biometric identification system returns a match, how many people have to check it before the deployer can act on it, and is anyone exempt from that rule?",
+      "tags": [
+        "amount",
+        "exception",
+        "multi-part",
+        "cross-reference"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-7c57943f",
+          "rank": 1,
+          "score": 19.777959,
+          "heading": "(43)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-34b141b9",
+          "rank": 2,
+          "score": 17.862361,
+          "heading": "(42)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1884dcf3",
+          "rank": 3,
+          "score": 16.358355,
+          "heading": "(95)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-e5c9e99e",
+          "rank": 4,
+          "score": 15.488786,
+          "heading": "(41)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f7110e56",
+          "rank": 5,
+          "score": 15.268349,
+          "heading": "(17)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-7c57943f",
+          "chunk-34b141b9",
+          "chunk-1884dcf3",
+          "chunk-e5c9e99e",
+          "chunk-f7110e56"
+        ],
+        "gold": [
+          "chunk-09cb4ec2"
+        ],
+        "missed_gold": [
+          "chunk-09cb4ec2"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "1f3dc7c511d599fe7077d9d103e1c3cee2290c385a58d9def1d632504964c75a",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 1094798500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "4775f6cdaa2b4a4ce656a97200e9568eb490cef2279d7efe089a9df280857f83",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 30583807600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "d0acbb81a8a9097c47dbf0ca6a5a863bc7ae0a9c90fd21f534f03df9aca2a88a",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 1797868800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "f8413dafbbe9b1299a6fa7f0a7b4c93fee87bd2f0e15f9e956f7da9e09389e98",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 1787998100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "cbfde2b0a4034cc5d4b5069c615960e7dda12f953c78b8bdfe5f166fb1e8000b",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 401,
+            "output_tokens": 9,
+            "total_duration_ns": 1854198900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-301",
+      "question": "We supply an AI system that ranks emergency calls for a regional ambulance service. It put a cardiac arrest call at low priority and the caller died, and we now suspect the ranking played a part. What is the latest we can report this to the regulator?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-77ac8337",
+          "rank": 1,
+          "score": 19.243722,
+          "heading": "urpose of detecting financial fraud;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5b3b938c",
+          "rank": 2,
+          "score": 13.930608,
+          "heading": "(81)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-21f07cbc",
+          "rank": 3,
+          "score": 11.168163,
+          "heading": "(11)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-70262118",
+          "rank": 4,
+          "score": 10.848452,
+          "heading": "(59)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d622b526",
+          "rank": 5,
+          "score": 10.742826,
+          "heading": "ANNEX IV",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-77ac8337",
+          "chunk-5b3b938c",
+          "chunk-21f07cbc",
+          "chunk-70262118",
+          "chunk-d622b526"
+        ],
+        "gold": [
+          "chunk-aef5f637"
+        ],
+        "missed_gold": [
+          "chunk-aef5f637"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fc30902956c90bc1849232308879a190867a6c264008b38fcdb55c08bec82310",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 12681011300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "c716be206325f98b75b50f03ee64394619c1811fce55f66d917964ecfd1156f7",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 2299471400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "0ffd3431b2d3226f47ef1ff1cb2a4e1b032b942594b4fb3668549e2de4ac4f9f",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 2152271800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "2004d075d93dfad680db7cb7c2e1686364a0297514d7bfe82f03410e2f36251c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 2152798100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "cdae2f36a11a8ec999b0fd992035c28bdcbf0b9839a3c1953aac7a170755e479",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 377,
+            "output_tokens": 9,
+            "total_duration_ns": 2143468500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-302",
+      "question": "Our AI system that balances load on a regional electricity grid malfunctioned and caused a major breakdown in how the grid is run, and the damage is permanent. No one was hurt. What is our deadline for reporting it?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "cross-reference",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 1,
+          "score": 11.614432,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-cfdfba84",
+          "rank": 2,
+          "score": 11.198813,
+          "heading": "ns until such mitigation takes place, or otherwise terminate it. The provider or prospective provider shall establish a ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-1aab2300",
+          "rank": 3,
+          "score": 11.06054,
+          "heading": "lity with regard to operational decisions on how to ensure compliance of a product that contains one or more AI systems ",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d954e2d1",
+          "rank": 4,
+          "score": 10.08258,
+          "heading": "Article 41",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c2c341ba",
+          "rank": 5,
+          "score": 9.820302,
+          "heading": "inference while building an AI system include machine learning approaches that learn from data how to achieve certain ob",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-ad2449c4",
+          "chunk-cfdfba84",
+          "chunk-1aab2300",
+          "chunk-d954e2d1",
+          "chunk-c2c341ba"
+        ],
+        "gold": [
+          "chunk-841b1d3e"
+        ],
+        "missed_gold": [
+          "chunk-841b1d3e"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "57436ad628e02d7cf89b4db6f2b8cb394208a06b2c8d5c9ecdeaef80d807848d",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 13391430000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "8bc7fa6a050effca40965a404900258823c1b3b2abf60c66cb5a5e13156db8c4",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 2211118500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fc5976da4a46dd88e985297a6d7c3d1851d2727a9a97dfe10a54da5ec84f66e2",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 2274708500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "88d2c3ccec5cf0f7e95fa31f8214977dc2173cfb7a27e863a6b0a6bb1098e609",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 2267092600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "16f7c27f62883d7c6782777fb900976afe833dbea3f5ba05860c212daf2a11ce",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 403,
+            "output_tokens": 9,
+            "total_duration_ns": 2258422600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-303",
+      "question": "For how long must a provider of a high-risk AI system keep its EU declaration of conformity and its quality management system documentation available to the national competent authorities?",
+      "tags": [
+        "lookup",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-8b09fbcc",
+          "rank": 1,
+          "score": 36.044661,
+          "heading": "Article 47",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-5d41c8b2",
+          "rank": 2,
+          "score": 33.4987,
+          "heading": "Article 18",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-16c626bf",
+          "rank": 3,
+          "score": 30.2461,
+          "heading": "and that an appropriate conformity assessment procedure has been carried out by the provider;",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-21a39106",
+          "rank": 4,
+          "score": 27.631211,
+          "heading": "Article 16",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-707f44c4",
+          "rank": 5,
+          "score": 25.373979,
+          "heading": "ANNEX VII",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 2,
+        "reciprocal_rank": 0.5,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-8b09fbcc",
+          "chunk-5d41c8b2",
+          "chunk-16c626bf",
+          "chunk-21a39106",
+          "chunk-707f44c4"
+        ],
+        "gold": [
+          "chunk-5d41c8b2"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "3a7293e4af73ea61ead34a3177400536f8826aef8cc1c75918723e4c39c7995d",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 12090702100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "1a78be435b8fc4069b6417d275905d90472b007d8192417e71e99417d54d4b68",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 2157789500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "2ec8d3dffe73308064c04bdd1a97051931e450ff7f32ab57d699f75f362ead05",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 2213770200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "a94aa672e0ba901bd127ce0237352e802b391c80845088dbc4dd745af0935669",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 2175705600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "9767b9172a1951fe63ab2f9ea1b849d4c1c41068b93858910d432c3031a9248c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 368,
+            "output_tokens": 9,
+            "total_duration_ns": 2170027800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-304",
+      "question": "We're a bank using a vendor's high-risk credit scoring model. How long do we have to hang on to the logs it produces?",
+      "tags": [
+        "exception",
+        "user-phrasing",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-c6dcf889",
+          "rank": 1,
+          "score": 13.187785,
+          "heading": "e activities that may be of potential interest for the European Central Bank’s prudential supervisory tasks as specified",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ffee38dc",
+          "rank": 2,
+          "score": 12.563814,
+          "heading": "(52) Council Regulation (EU) No 1024/2013 of 15 October 2013 conferring specific tasks on the European Central Bank conc",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-088471dc",
+          "rank": 3,
+          "score": 11.710021,
+          "heading": "es, and provided that coordination is ensured, another relevant authority may be identified by the Member State as marke",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-d42932f8",
+          "rank": 4,
+          "score": 11.654085,
+          "heading": "Article 19",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0c61e5e9",
+          "rank": 5,
+          "score": 10.864428,
+          "heading": "(71)",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-c6dcf889",
+          "chunk-ffee38dc",
+          "chunk-088471dc",
+          "chunk-d42932f8",
+          "chunk-0c61e5e9"
+        ],
+        "gold": [
+          "chunk-8e89224b"
+        ],
+        "missed_gold": [
+          "chunk-8e89224b"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fd9bccef70c70d434265b82f4bdf619c97f9a13bbbfde660696582f0dfa7e0f6",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 11062370400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "b314869cad31d6dd8a0f4a1bec85ef731308e7a9b4bc855e687132509f550bc1",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 1866521200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "695d36a2b1e380f2266220961b5130eb88b03afa35331a30e82e53e0a7e99812",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 1832585600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "635f091b797dbe589374e8c89a058c969cf1cf24ee1b5dd72df26a63ba50591c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 1995261400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "e14c12bdcf8472a3983090cc6b390b47101e0efd951204c1c21aba6058dbe64f",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 342,
+            "output_tokens": 9,
+            "total_duration_ns": 1985418800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.25,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.25,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-401",
+      "question": "We're training a big foundation model. How much training compute makes it presumed to be a systemic-risk model, and how long do we have to tell the Commission once we cross that line?",
+      "tags": [
+        "amount",
+        "deadline",
+        "multi-part",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-e6992b0b",
+          "rank": 1,
+          "score": 28.469839,
+          "heading": "(112)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0cef80da",
+          "rank": 2,
+          "score": 23.438606,
+          "heading": "the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be in",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c1ea2095",
+          "rank": 3,
+          "score": 22.555537,
+          "heading": "Article 51",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 4,
+          "score": 22.067128,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-f59d1653",
+          "rank": 5,
+          "score": 21.400339,
+          "heading": "ANNEX XIII",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "k": 5,
+        "retrieved": [
+          "chunk-e6992b0b",
+          "chunk-0cef80da",
+          "chunk-c1ea2095",
+          "chunk-c221b8c8",
+          "chunk-f59d1653"
+        ],
+        "gold": [
+          "chunk-bf989c0d",
+          "chunk-c1ea2095"
+        ],
+        "missed_gold": [
+          "chunk-bf989c0d"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "A general-purpose AI model is presumed to have high impact capabilities and therefore, to present systemic risks, when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor notification to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.\n\nI cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "069c8286044b96ad13bf0b3ebd6f08fa539fd4087e004617c29ee3e4697f9334",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 91,
+            "total_duration_ns": 38197378900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 3,
+              "supported_count": 2,
+              "supported_fraction": 0.6667,
+              "mean_support": 0.6667,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model is presumed to have high impact capabilities and therefore, to present systemic risks, when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For notification to the Commission, the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to Article 51(1), point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25. [chunk-c1ea2095]\n\nWhere a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. [chunk-bf989c0d]\n\nWe need 10^25, or one hundred quintillion floating point operations, for a general-purpose AI model to be presumed to have high impact capabilities. We have two weeks from the moment we meet this requirement to notify the Commission. [chunk-bf989c0d]",
+          "cached": true,
+          "cache_key": "785d85205629588909ab4b0e932f03d523f47ae8d7c063f39bbadbb16771432f",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 187,
+            "total_duration_ns": 40909847800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-bf989c0d",
+                "chunk-c1ea2095"
+              ],
+              "citation_count": 3,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 4,
+              "supported_count": 4,
+              "supported_fraction": 1.0,
+              "mean_support": 0.8368,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to Article 51(1), point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "We need 10^25, or one hundred quintillion floating point operations, for a general-purpose AI model to be presumed to have high impact capabilities.",
+                  "scored": true,
+                  "support": 0.7222,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "hundred",
+                    "need",
+                    "one",
+                    "quintillion",
+                    "we"
+                  ]
+                },
+                {
+                  "claim": "We have two weeks from the moment we meet this requirement to notify the Commission.",
+                  "scored": true,
+                  "support": 0.625,
+                  "supported": true,
+                  "unsupported_terms": [
+                    "meet",
+                    "moment",
+                    "we"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "A general-purpose AI model is presumed to have high impact capabilities and therefore presumed to be a general-purpose AI model with systemic risk if the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\n[chunk-c1ea2095]\nA general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:\n\n(a) it has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks;\n\n(b) based on a decision of the Commission, ex officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to those set out in point (a) having regard to the criteria set out in Annex XIII.\n\n[chunk-1a2b3c4d]\nThe relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. That notification shall include the information necessary to demonstrate that the relevant requirement has been met.\n\nI cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "079badae99ad4a6e31dafb7591546dc95d54f4053b20a6f32c4a718c1cd5eff5",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 228,
+            "total_duration_ns": 46532444400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-1a2b3c4d",
+                "chunk-c1ea2095"
+              ],
+              "citation_count": 2,
+              "fabricated_citations": [
+                "chunk-1a2b3c4d"
+              ],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 5,
+              "supported_count": 4,
+              "supported_fraction": 0.8,
+              "mean_support": 0.8,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model is presumed to have high impact capabilities and therefore presumed to be a general-purpose AI model with systemic risk if the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions: (a) it has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks; (b) based on a decision of the Commission, ex officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to those set out in point (a) having regard to the criteria set out in Annex XIII.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "The relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "That notification shall include the information necessary to demonstrate that the relevant requirement has been met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor a general-purpose AI model that meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met. [chunk-bf989c0d]",
+          "cached": true,
+          "cache_key": "17e179f0053f84d7167b50b48cb81b2bf3bda80878d2e395a3a0a3bb71c10d89",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 115,
+            "total_duration_ns": 25667692300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": true,
+              "cited_ids": [
+                "chunk-bf989c0d"
+              ],
+              "citation_count": 1,
+              "fabricated_citations": [],
+              "all_citations_valid": true
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For a general-purpose AI model that meets the condition referred to in Article 51(1), point (a), the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.\n\nFor a general-purpose AI model to be notified by the provider to the Commission, the provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+          "cached": true,
+          "cache_key": "40cdd538b43ae3ee1d46e2fcb8ac44ca2fc356f1807abef918f3f2745d74b901",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 566,
+            "output_tokens": 95,
+            "total_duration_ns": 20526933500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "partially_grounded",
+            "abstained": false,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 2,
+              "supported_count": 2,
+              "supported_fraction": 1.0,
+              "mean_support": 1.0,
+              "threshold": 0.55,
+              "unsupported_claims": [],
+              "claims": [
+                {
+                  "claim": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                },
+                {
+                  "claim": "For a general-purpose AI model to be notified by the provider to the Commission, the provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+                  "scored": true,
+                  "support": 1.0,
+                  "supported": true,
+                  "unsupported_terms": []
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 5,
+        "identical_every_run": false,
+        "mean_pairwise_similarity": 0.6202,
+        "answer_fingerprints": [
+          "dccb1fdd5ec3",
+          "c9d7854367b9",
+          "34c1b0ec59e0",
+          "d24c759ba827",
+          "85b1c305e38a"
+        ],
+        "grounding_score": {
+          "n": 3,
+          "mean": 1.0,
+          "stdev": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "method": "Student's t, df=2, multiplier 4.303; clipped to [0, 1]"
+        },
+        "grounding_score_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-404",
+      "question": "What's the maximum fine a company can get for using one of the banned AI practices?",
+      "tags": [
+        "amount",
+        "near-duplicate",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-9d9ef739",
+          "rank": 1,
+          "score": 7.926286,
+          "heading": "(28)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3cbc16d8",
+          "rank": 2,
+          "score": 7.366108,
+          "heading": "(63)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-49c9a4b1",
+          "rank": 3,
+          "score": 7.286277,
+          "heading": "ions for providers and deployers pursuant to Article 50.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-a54ece1c",
+          "rank": 4,
+          "score": 7.26295,
+          "heading": "that one of the languages determined and accepted by them for relevant providers’ documentation and for communication wi",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-3149ee96",
+          "rank": 5,
+          "score": 7.019501,
+          "heading": "scription of the elements of the model and of the process for its development, including:",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-9d9ef739",
+          "chunk-3cbc16d8",
+          "chunk-49c9a4b1",
+          "chunk-a54ece1c",
+          "chunk-3149ee96"
+        ],
+        "gold": [
+          "chunk-1bb3efe9"
+        ],
+        "missed_gold": [
+          "chunk-1bb3efe9"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "fc0e3b57e83be75670027257fe6c0c80afb5041119c1b08f50672d04565482f6",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 9996372200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "7f85d12aef8561357bb071c52e6489baa74d9ef2e2072737b0d5935719368a54",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 1674531300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "60fb2d8afd36954c4dcc68e1a89dfc87da2c615bdae40867e962aee764f76b4a",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 1510916100,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "199c66cbcf5c6a238d2edb8a81daf5c4585f7ec6e2a19349d49461584f1350a2",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 1815570900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "ce0f89b9d2f8fb3f967a607efba57035783745042b93032734b4fb0fc0cbb38f",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 426,
+            "output_tokens": 9,
+            "total_duration_ns": 1678512200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-407",
+      "question": "The general-purpose AI model rules started applying in August 2025. Could the Commission fine a GPAI provider from that date too?",
+      "tags": [
+        "deadline",
+        "exception",
+        "cross-reference",
+        "near-duplicate"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-6a51b803",
+          "rank": 1,
+          "score": 23.180747,
+          "heading": "May 2025 in view of enabling providers to demonstrate compliance on time. The AI Office should ensure that classificatio",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8236f888",
+          "rank": 2,
+          "score": 19.599865,
+          "heading": "ed on the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to sign",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-b3074fa6",
+          "rank": 3,
+          "score": 18.889938,
+          "heading": "(179)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-c221b8c8",
+          "rank": 4,
+          "score": 16.870354,
+          "heading": "associated systemic risk of general-purpose AI models, and could take into account the way the model will be placed on t",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-de60dd60",
+          "rank": 5,
+          "score": 15.825983,
+          "heading": "imations for model capabilities. The cumulative amount of computation used for training includes the computation used ac",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": false,
+        "first_gold_rank": 0,
+        "reciprocal_rank": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-6a51b803",
+          "chunk-8236f888",
+          "chunk-b3074fa6",
+          "chunk-c221b8c8",
+          "chunk-de60dd60"
+        ],
+        "gold": [
+          "chunk-59359449"
+        ],
+        "missed_gold": [
+          "chunk-59359449"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "abb9ae4b87fd1e4791c1dd08dde0cb64fbf1f65aadc8c83b389ef602f02bb21c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 7174241300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "5f847bc38bae8a9de5d7323af579830a187084c0de46ba9ad702b6a0e24d1b15",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 1724972200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "41fd0c654b6978deda7cd917766484bc8e01e1b197576386d15675b8de60090e",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 1664738000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "49a8c914600f3d7201d01356f7c37685d743be324b8a04366735cdec9468613e",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 1495644200,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "f41c5e8e354e3749aee0e0a61b86cebfa91fd9cbe319219b518c1a03403f8e4c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 293,
+            "output_tokens": 9,
+            "total_duration_ns": 1349501900,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-502",
+      "question": "Our city council has used an AI tool to decide who qualifies for housing benefit since 2023. Everyone keeps telling us we must be fully compliant by August 2026. Is that really our deadline?",
+      "tags": [
+        "deadline",
+        "near-duplicate",
+        "exception",
+        "user-phrasing",
+        "cross-reference"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-4538bbd3",
+          "rank": 1,
+          "score": 17.463118,
+          "heading": "ificant impact on persons’ livelihood and may infringe their fundamental rights, such as the right to social protection,",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-ad2449c4",
+          "rank": 2,
+          "score": 15.91755,
+          "heading": "ovided or used by regulated and supervised financial institutions unless Member States decide to designate another autho",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-8236f888",
+          "rank": 3,
+          "score": 14.814742,
+          "heading": "ed on the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to sign",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-caea3740",
+          "rank": 4,
+          "score": 13.486713,
+          "heading": "(53) Regulation (EU) 2023/988 of the European Parliament and of the Council of 10 May 2023 on general product safety, am",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-28db6268",
+          "rank": 5,
+          "score": 13.061609,
+          "heading": "(43) Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on ",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": true,
+        "hit_at_k": true,
+        "first_gold_rank": 3,
+        "reciprocal_rank": 0.333333,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "k": 5,
+        "retrieved": [
+          "chunk-4538bbd3",
+          "chunk-ad2449c4",
+          "chunk-8236f888",
+          "chunk-caea3740",
+          "chunk-28db6268"
+        ],
+        "gold": [
+          "chunk-8236f888"
+        ],
+        "missed_gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "0955e54c632652badbf8a04a24513401baa750e88dc135cb68cb597eaa76bd26",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 7815444600,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "732e680adc31da5a8d4e71776ab0dc8e81db0e74b1c2a895e9c70a48ac990d68",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 1385371800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "57a61ef2da1fb80c3195481bd16d59b4d327e7ff9b89ea459b15866906d4254c",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 1444670300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "74ded2e93d0a2a001e599b573e26c3a8ca189afa18339a4c5e3853517d067635",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 1410149500,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "9ada2a9ad05aafd771ea2c6678236f8c303a2a99c8a32ea35298146ea98b7494",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 328,
+            "output_tokens": 9,
+            "total_duration_ns": 1175270300,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "oracle"
+    },
+    {
+      "question_id": "AIA-506",
+      "question": "How much was Meta fined under the EU AI Act, and what was the breach?",
+      "tags": [
+        "unanswerable",
+        "user-phrasing"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "chunk-12b724e4",
+          "rank": 1,
+          "score": 7.683111,
+          "heading": "secrets.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-6cfd8d08",
+          "rank": 2,
+          "score": 7.578031,
+          "heading": "pact assessment under Article 35 of Regulation (EU) 2016/679 or Article 27 of Directive (EU) 2016/680.",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-59c00991",
+          "rank": 3,
+          "score": 7.497916,
+          "heading": "anges thereto. Member States shall make publicly available information on how competent authorities and single points of",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-41fae823",
+          "rank": 4,
+          "score": 7.310954,
+          "heading": "(80)",
+          "doc_id": "eu_ai_act"
+        },
+        {
+          "chunk_id": "chunk-0cef80da",
+          "rank": 5,
+          "score": 7.013831,
+          "heading": "the technical means (e.g. instructions of use, infrastructure, tools) required for the general-purpose AI model to be in",
+          "doc_id": "eu_ai_act"
+        }
+      ],
+      "retrieval": {
+        "scored": false,
+        "reason": "no gold chunk ids in the answer key",
+        "retrieved": [
+          "chunk-12b724e4",
+          "chunk-6cfd8d08",
+          "chunk-59c00991",
+          "chunk-41fae823",
+          "chunk-0cef80da"
+        ],
+        "gold": []
+      },
+      "runs": [
+        {
+          "run": 1,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "7c71d1dbc385508eb1974fa493c5a13f43a3e509dc233a0acec890b1e70e6573",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 31385974000,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "5221ab4165ebff25ea453f2b36cac977c7019beb436f1beb69ff1d81aeabf9ff",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 2149679800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "c2861bb5a127c4902cd0e8578d72b0fcbbc02b1e5a5d9fd33f3cddf777f99483",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 2104414800,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 4,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "a54866a52428eac097ca2e7e19e354279be72bb364e4f0933b7b6cd81058ffbd",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 1694386700,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 5,
+          "answer": "I cannot answer from the provided context.",
+          "cached": true,
+          "cache_key": "16e89308fdc57f4e493978030a88ef6e4b35f605dda834e3dac4a2258590864e",
+          "usage": {
+            "estimated": false,
+            "input_tokens": 997,
+            "output_tokens": 9,
+            "total_duration_ns": 1163686400,
+            "truncated": false
+          },
+          "grounding": {
+            "verdict": "abstained",
+            "abstained": true,
+            "citations": {
+              "any_citation": false,
+              "cited_ids": [],
+              "citation_count": 0,
+              "fabricated_citations": [],
+              "all_citations_valid": false
+            },
+            "claim_overlap": {
+              "scored": true,
+              "claim_count": 1,
+              "supported_count": 0,
+              "supported_fraction": 0.0,
+              "mean_support": 0.0,
+              "threshold": 0.55,
+              "unsupported_claims": [
+                "I cannot answer from the provided context."
+              ],
+              "claims": [
+                {
+                  "claim": "I cannot answer from the provided context.",
+                  "scored": true,
+                  "support": 0.0,
+                  "supported": false,
+                  "unsupported_terms": [
+                    "answer",
+                    "cannot",
+                    "context",
+                    "provided"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "consistency": {
+        "runs": 5,
+        "distinct_answers": 1,
+        "identical_every_run": true,
+        "mean_pairwise_similarity": 1.0,
+        "answer_fingerprints": [
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172",
+          "2523439dd172"
+        ]
+      },
+      "key_problems": [],
+      "context_source": "retrieved"
+    }
+  ]
+}

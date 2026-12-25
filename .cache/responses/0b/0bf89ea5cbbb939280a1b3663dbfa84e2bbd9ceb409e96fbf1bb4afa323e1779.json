@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:09:33+00:00",
+  "key": "0bf89ea5cbbb939280a1b3663dbfa84e2bbd9ceb409e96fbf1bb4afa323e1779",
+  "request": {
+    "model": "qwen2.5:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-53372de3]\n7. Union law on the protection of personal data, privacy and the confidentiality of communications applies to personal data processed in connection with the rights and obligations laid down in this Regulation. This Regulation shall not affect Regulation (EU) 2016/679 or (EU) 2018/1725, or Directive 2002/58/EC or (EU) 2016/680, without prejudice to Article 10(5) and Article 59 of this Regulation.\n\n8. This Regulation does not apply to any research, testing or development activity regarding AI systems or AI models prior to their being placed on the market or put into service. Such activities shall be conducted in accordance with applicable Union law. Testing in real world conditions shall not be covered by that exclusion.\n\n9. This Regulation is without prejudice to the rules laid down by other Union legal acts related to consumer protection and product safety.\n\n10. This Regulation does not apply to obligations of deployers who are natural persons using AI systems in the course of a purely personal non-professional activity.\n\n11. This Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or administrative provisions which are more favourable to workers in terms of protecting their rights in respect of the use of AI systems by employers, or from encouraging or allowing the application of collective agreements which are more favourable to workers.\n\n12. This Regulation does not apply to AI systems released under free and open-source licences, unless they are placed on the market or put into service as high-risk AI systems or as an AI system that falls under Article 5 or 50.\n\nArticle 3\n\nDefinitions\n\nFor the purposes of this Regulation, the following definitions apply:\n\nCLAIM\nThis Regulation does not apply to obligations of providers who are natural persons using AI systems in the course of a purely personal non-professional activity.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"SUPPORTED\", \"confidence\": 0.95, \"reason\": \"The passage states 'This Regulation does not apply to obligations of deployers who are natural persons using AI systems in the course of a purely personal non-professional activity.' This directly supports the claim.\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 553,
+      "output_tokens": 62,
+      "total_duration_ns": 6959182800,
+      "truncated": false
+    }
+  }
+}

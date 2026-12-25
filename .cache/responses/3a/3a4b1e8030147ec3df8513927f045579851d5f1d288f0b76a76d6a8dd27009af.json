@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:16:37+00:00",
+  "key": "3a4b1e8030147ec3df8513927f045579851d5f1d288f0b76a76d6a8dd27009af",
+  "request": {
+    "model": "llama3.2:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-e5624fd7]\nAI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.\n\n5.\n\nAccess to and enjoyment of essential private services and essential public services and benefits:\n\n(a)\n\nAI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services;\n\n(b)\n\nAI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;\n\n(c)\n\nAI systems intended to be used for risk assessment and pricing in relation to natural persons in the case of life and health insurance;\n\n(d)\n\nAI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems.\n\n6.\n\nLaw enforcement, in so far as their use is permitted under relevant Union or national law:\n\n(a)\n\nAI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences;\n\nCLAIM\nAI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\"verdict\": \"NOT_SUPPORTED\", \"confidence\": 0.0, \"reason\": \"The claim goes further than the passages do, as they only mention exceptions to creditworthiness evaluation.\"}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 508,
+      "output_tokens": 42,
+      "total_duration_ns": 15711637900,
+      "truncated": false
+    }
+  }
+}

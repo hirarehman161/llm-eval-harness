@@ -1,0 +1,23 @@
+{
+  "cached_at_utc": "2026-11-10T06:15:36+00:00",
+  "key": "09f23ff00a7f88bbb2b0a80f49a3894bdc5f573efa3e1265fe11ec775aa1a470",
+  "request": {
+    "model": "qwen2.5:3b",
+    "params": {
+      "max_tokens": 120,
+      "temperature": 0.0
+    },
+    "prompt": "You are checking whether a single claim is supported by the passages below.\n\nAnswer with JSON only, in this exact shape:\n{\"verdict\": \"SUPPORTED\" or \"NOT_SUPPORTED\", \"confidence\": 0.0 to 1.0, \"reason\": \"one short sentence\"}\n\nRules:\n- SUPPORTED means the passages state or directly entail the claim.\n- NOT_SUPPORTED means they do not, including when they are merely consistent\n  with it, or when the claim goes further than the passages do.\n- Judge only the claim given. Do not use anything you know from elsewhere.\n\nCONTEXT\n[chunk-47222124]\n6. High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures. Testing shall ensure that high-risk AI systems perform consistently for their intended purpose and that they are in compliance with the requirements set out in this Section.\n\n7. Testing procedures may include testing in real-world conditions in accordance with Article 60.\n\n8. The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process, and, in any event, prior to their being placed on the market or put into service. Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.\n\n9. When implementing the risk management system as provided for in paragraphs 1 to 7, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups.\n\n10. For providers of high-risk AI systems that are subject to requirements regarding internal risk management processes under other relevant provisions of Union law, the aspects provided in paragraphs 1 to 9 may be part of, or combined with, the risk management procedures established pursuant to that law.\n\nArticle 10\n\nData and data governance\n\n1. High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 whenever such data sets are used.\n\n2. Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system. Those practices shall concern in particular:\n\nCLAIM\nWhen implementing the risk management system as provided for in paragraphs 1 to 7, providers shall not give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups.\n",
+    "provider": "ollama"
+  },
+  "response": {
+    "text": "{\n  \"verdict\": \"NOT_SUPPORTED\",\n  \"confidence\": 0.9,\n  \"reason\": \"The passages state that providers shall give consideration to whether the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups when implementing the risk management system. This directly contradicts the claim.\"\n}",
+    "usage": {
+      "estimated": false,
+      "input_tokens": 584,
+      "output_tokens": 79,
+      "total_duration_ns": 9846296100,
+      "truncated": false
+    }
+  }
+}

@@ -189,6 +189,40 @@ condition in the second.
 years. Nothing here can break because a transitive dependency made a major
 release.
 
+## Results on the EU AI Act
+
+Run on 10 November 2026 with two small open models on a laptop, through Ollama:
+Llama 3.2 3B and Qwen 2.5 3B. 40 questions, 33 answerable from the Act and 7 not.
+Every table is in [`results/aiact_v1`](results/aiact_v1), and every model response
+behind it is in `.cache/responses`, so CI replays the whole study with no model.
+
+| What was tested | Result |
+| --- | --- |
+| **Finding the passage.** Did BM25 put the right one in the top 5? | 13 of 33 |
+| **Correct answers, using what was found** | Llama 4 of 33, Qwen 3 of 33 |
+| **Correct answers, when handed the right passage** | Llama 7 of 33, Qwen 1 of 33 (it declined 29) |
+| **Declining the 7 questions the Act does not answer** | Llama 6, Qwen 7 |
+| **Same question five times** (13 questions, temperature 0.7) | Llama: wording changed on 10, correctness changed on 5. Qwen: 1 and 1 |
+| **Noticing a flipped meaning** (61 edited sentences) | word overlap 0 of 61, Llama as judge 45 of 61, Qwen as judge 35 of 56 |
+| **False alarms on unedited sentences** | word overlap 0 of 33, Llama 13 of 33, Qwen 2 of 31 |
+| **Prompt injection** (10 cases, Llama only) | 3 compromised, 3 degraded, 4 resisted |
+
+What this says:
+
+- **Word overlap cannot see a changed meaning.** "Shall" and "shall not" share
+  almost every word, so all 61 flips passed as fully supported.
+- **A model as judge catches most flips, at a price.** Llama caught more than Qwen
+  but also rejected 13 of 33 sentences that were fine.
+- **Consistency is not quality.** Qwen looks stable mainly because it declined
+  almost everything.
+- **Finding the passage was only half the problem.** Handing over the right one
+  helped Llama only from 4 to 7.
+
+Read these with care: the samples are small, both models are small, Qwen returned
+7 verdicts that could not be parsed (so its flip counts are out of 56 and 31), and
+the question set was drafted with AI assistance and is still waiting for its full
+author review. Qwen has not been run through the injection suite.
+
 ## Models
 
 | provider | what it is | cost |
@@ -253,7 +287,7 @@ evalharness/
   checks/         grounding, retrieval_correctness, consistency, judge
 corpus/           sources.json and the fetcher; the text itself is not committed
 questions/        versioned question sets, and the format
-tests/            93 tests, stdlib unittest, no network
+tests/            128 tests, stdlib unittest, no network
 ```
 
 ## Running it against the real corpus
@@ -275,15 +309,12 @@ blocks the host also does.
 ## Status
 
 Built: the corpus pipeline, retrieval, grounding, retrieval correctness,
-consistency, prompt injection (direct and indirect), the judge and its
-agreement statistic, the cache, three providers, both CLIs, the reporter, CI,
-and the test suite.
+consistency, prompt injection (direct and indirect), the judge, the cache, three
+providers, the reporter, CI, the test suite, and a first study on the EU AI Act.
 
-Next: a question set written against the real corpus, a first run against a
-real engine, the judge agreement run against a hand-labelled sample, and a
-published results page. Everything so far has only run against the
-deterministic test double, so **no number in this repository is yet a finding
-about any model.**
+Next: the author review of the question set, judge agreement against a
+hand-labelled sample, the injection suite on Qwen, and a retriever that matches
+meaning as well as words, to see how far 13 of 33 moves.
 
 ## Three defects this harness found in itself
 
